@@ -205,20 +205,24 @@ When auditing any web, mobile, or API codebase, systematically verify and harden
 - **Conditional Supabase Security Checks** *(auto-enabled whenever Supabase is detected)*: RLS enabled on every exposed table with strict `USING` and `WITH CHECK` policies, no overly permissive `USING (true)` rules, `SUPABASE_SERVICE_ROLE_KEY` quarantined from client bundles, `SECURITY INVOKER` views/functions, and authorized Storage/Realtime channel filters.
 
 ### Finding Template (Required for `docs/reports/FINDINGS-DETAIL.md`)
-Every reported finding must use this structured template:
+Every reported finding must use this structured template aligned with [report-schema.json](report-schema.json) (`verdict` is strictly `confirmed`, `needs_validation`, or `rejected`):
 
 ```markdown
-### [ID] <Title>
-- **Status:** `confirmed` | `needs_validation` | `false_positive`
-- **Confidence:** `high` | `medium` | `low` *(only `confirmed` findings receive severity)*
-- **Affected Location:** `<relative/path/to/file.ext>:<line>`
+### [<fingerprint>] <title>
+- **Verdict (`verdict`):** `confirmed` | `needs_validation` | `rejected`
+- **Severity (`severity.overall_severity`):** `critical` | `high` | `medium` | `low` | `informational` *(confirmed only — omit for `needs_validation` and `rejected`)*
+- **Confidence (`confidence.score`):** `high` | `medium` | `low` *(confirmed only)*
+- **Affected Location (`trace` / `evidence`):** `<relative/path/to/file.ext>:<line>`
+- **Root Cause (`root_cause` / `claimed_root_cause`):** <concise source-grounded root cause>
 - **Evidence Snippet (Redacted):**
   ```text
   <minimal source snippet; redact any secret values to prefix + ...[REDACTED]>
   ```
-- **Preconditions:** <required principal, state, or configuration>
-- **Exploit Scenario:** <concrete step-by-step path from untrusted input to boundary violation>
-- **Suggested Fix:** <smallest effective source change at the last trusted decision point>
+- **Preconditions (`conditions`):** <required principal, state, or configuration>
+- **Exploit Scenario (`execution`):** <concrete step-by-step path from untrusted input to boundary violation and observed result>
+- **Suggested Fix (`remediation.strategy`):** <smallest effective source change at the last trusted decision point>
+- **Blockers / Validation Plan (`blockers`, `validation_plan`):** *(required for `needs_validation` only)*
+- **Rejection Reason (`reason`):** *(required for `rejected` only)*
 - **Fix Verification (Regression Test):** `<path/to/test-file>` — <test case added or updated once fixed>
 ```
 
