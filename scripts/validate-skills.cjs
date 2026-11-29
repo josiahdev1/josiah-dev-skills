@@ -10,6 +10,7 @@
  * 4. Both security-audit/audit-all.cjs and the enterprise template audit-all.cjs pass cleanly.
  */
 
+const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
@@ -81,14 +82,16 @@ if (fs.existsSync(rootSkillPath)) {
     errors.push("[Routing Matrix] Missing '## Skill Routing Matrix' section in root SKILL.md");
   } else {
     const matrixLinks = new Set();
-    const matrixLinkRegex = /\[[^\]]+\]\(([^)]+SKILL\.md)\)/g;
+    const allMatrixLinkRegex = /\[[^\]]+\]\(([^)]+)\)/g;
     let mm;
-    while ((mm = matrixLinkRegex.exec(matrixSectionMatch[1])) !== null) {
-      const target = mm[1].trim();
-      matrixLinks.add(target.replace(/\\/g, "/"));
+    while ((mm = allMatrixLinkRegex.exec(matrixSectionMatch[1])) !== null) {
+      const target = mm[1].trim().split("#")[0];
+      if (!target || target.startsWith("http://") || target.startsWith("https://")) continue;
+      const normalized = target.replace(/\\/g, "/");
+      if (normalized.endsWith("SKILL.md")) matrixLinks.add(normalized);
       const resolved = path.resolve(REPO_ROOT, target);
       if (!fs.existsSync(resolved)) {
-        errors.push(`[Routing Matrix] Referenced skill does not exist: ${target}`);
+        errors.push(`[Routing Matrix] Referenced target does not exist: ${target}`);
       }
     }
     for (const skillFile of skillFiles) {
@@ -256,6 +259,45 @@ for (const wfFile of workflowFiles) {
   });
 }
 checks.push(`Workflow YAML check: ${workflowFiles.length} workflow file(s) validated`);
+
+// 7. Reject byte-identical duplicate files outside LICENSE files
+const fileHashes = new Map();
+for (const file of allFiles) {
+  if (path.basename(file) === "LICENSE") continue;
+  const rel = path.relative(REPO_ROOT, file).replace(/\\/g, "/");
+  const hash = crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  if (fileHashes.has(hash)) {
+    errors.push(`[Duplicate File] Byte-identical files found: ${fileHashes.get(hash)} === ${rel}`);
+  } else {
+    fileHashes.set(hash, rel);
+  }
+}
+checks.push(`Duplicate file check: ${fileHashes.size} non-LICENSE files have unique content`);
+
+// 8. Reject invalid finding verdict `false_positive` in SKILL.md files
+for (const skillFile of skillFiles) {
+  const rel = path.relative(REPO_ROOT, skillFile).replace(/\\/g, "/");
+  const content = fs.readFileSync(skillFile, "utf8");
+  if (/\bfalse_positive\b/.test(content)) {
+    errors.push(`[Schema Status] Invalid status 'false_positive' found in ${rel} (use 'rejected')`);
+  }
+}
+checks.push(`Schema status check: ${skillFiles.length} SKILL.md files free of invalid 'false_positive' verdict`);
+
+// 9. Reject CRLF line endings on shebang lines
+let shebangCount = 0;
+for (const file of allFiles) {
+  const buf = fs.readFileSync(file);
+  if (buf.length >= 2 && buf[0] === 0x23 && buf[1] === 0x21) {
+    shebangCount++;
+    const nlIndex = buf.indexOf(0x0a);
+    if (nlIndex > 0 && buf[nlIndex - 1] === 0x0d) {
+      const rel = path.relative(REPO_ROOT, file).replace(/\\/g, "/");
+      errors.push(`[Shebang CRLF] CRLF line ending on shebang line in ${rel}`);
+    }
+  }
+}
+checks.push(`Shebang LF check: ${shebangCount} shebang file(s) verified LF-only`);
 
 console.log("=== Next.js + Supabase Skills Repository Validation ===");
 for (const c of checks) {
