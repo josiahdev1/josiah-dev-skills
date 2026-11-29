@@ -1,11 +1,20 @@
 ---
 name: frontend-design
-description: "Frontend design and UI engineering standards for Next.js 16, Tailwind CSS v4 (OKLCH tokens), and shadcn/ui. Read this skill BEFORE creating or modifying any .tsx UI component, page, layout, card grid, form, or dashboard."
+description: "UI/UX architecture, responsive web and mobile layouts, accessibility, component craft, and visual polish authored by Josiah Danielle Gallenero (Josiah). Covers Next.js, React, Vue, Svelte, Tailwind CSS v4 (OKLCH tokens), shadcn/ui, and cross-platform design systems. Read this skill BEFORE creating or modifying any UI component, page, layout, card grid, form, or dashboard."
+metadata:
+  author: "Josiah Danielle Gallenero (Josiah)"
 ---
 
-# Frontend Design & shadcn/ui Architecture Skill
+# Frontend Design & UI Architecture Skill
 
-This skill defines the mandatory frontend architecture and UI rules for building clean, accessible, responsive interfaces in this Next.js 16 + Tailwind CSS v4 + **shadcn/ui** starter pack.
+> **Author:** Josiah Danielle Gallenero (**Josiah**)
+
+This skill defines universal UI/UX engineering standards for responsive **web and mobile** interfaces across frameworks (Next.js, React, Vue, Svelte, React Native/Expo), plus mandatory `shadcn/ui` and Tailwind CSS v4 (OKLCH) rules when working in Next.js + Tailwind projects.
+
+## 0. Universal UI/UX Standards (All Web & Mobile Frameworks)
+- **Design System & Token Discipline**: Use semantic design tokens (`background`, `surface`, `foreground`, `muted`, `border`, `primary`, `destructive`) rather than hardcoded hex colors so light/dark themes and high-contrast modes stay consistent.
+- **Accessibility (WCAG AA+)**: Use semantic landmarks, keyboard-navigable interactive controls, visible focus rings, `aria-label` on icon-only buttons, and sufficient color contrast (`>= 4.5:1` for body text).
+- **Zero-CLS & Responsive Layout**: Prevent layout shift with structural skeleton loaders matching content dimensions, fluid grids that adapt from `360px` mobile to `1440px+` desktop without horizontal overflow, and touch-friendly targets (`>= 44x44px` on mobile).
 
 ---
 
@@ -88,5 +97,7 @@ Multi-column grids (`md:grid-cols-2`, `lg:grid-cols-3`, `lg:grid-cols-4`) have c
 
 ## Related Skills
 - Master Router: [../SKILL.md](../SKILL.md)
-- Full-Stack Engineering & Security Boundaries: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
+- Universal Engineering Standards: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
+- Web & Backend Engineering: [../web-backend-engineering/SKILL.md](../web-backend-engineering/SKILL.md)
+- Mobile Engineering & Safe-Area Layouts: [../mobile-engineering/SKILL.md](../mobile-engineering/SKILL.md)
 - Supabase Realtime & SSR Hydration: [../supabase-realtime-data/SKILL.md](../supabase-realtime-data/SKILL.md)

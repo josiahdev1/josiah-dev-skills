@@ -1,0 +1,101 @@
+name: Sync Cloudflare Security Audit Skill
+
+on:
+  schedule:
+    # Run every Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout skills repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone upstream cloudflare/security-audit-skill
+        run: |
+          rm -rf /tmp/upstream-security-audit
+          git clone --depth 1 --branch main https://github.com/cloudflare/security-audit-skill.git /tmp/upstream-security-audit
+          UPSTREAM_SHA=$(git -C /tmp/upstream-security-audit rev-parse --short HEAD)
+          echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
+
+      - name: Preserve custom Next.js + Supabase companion section from SKILL.md
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const content = fs.readFileSync("security-audit/SKILL.md", "utf8");
+            const marker = "\n## Next.js + Supabase Companions & Automation";
+            const idx = content.indexOf(marker);
+            if (idx !== -1) {
+              fs.writeFileSync("/tmp/custom-skill-footer.md", content.slice(idx), "utf8");
+            }
+          '
+
+      - name: Sync upstream files into security-audit/ (preserving custom extensions)
+        run: |
+          if [ -d /tmp/upstream-security-audit/skills/security-audit ]; then
+            UPSTREAM_SRC="/tmp/upstream-security-audit/skills/security-audit/"
+          else
+            UPSTREAM_SRC="/tmp/upstream-security-audit/"
+          fi
+
+          rsync -av --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='templates/' \
+            --exclude='audit-all.cjs' \
+            --exclude='engine-scanner.cjs' \
+            --exclude='README.md' \
+            "$UPSTREAM_SRC" security-audit/
+
+          if [ -f /tmp/custom-skill-footer.md ]; then
+            node -e '
+              const fs = require("node:fs");
+              const skillPath = "security-audit/SKILL.md";
+              const footer = fs.readFileSync("/tmp/custom-skill-footer.md", "utf8");
+              let content = fs.readFileSync(skillPath, "utf8").replace(/\s+$/, "");
+              if (!content.includes("## Next.js + Supabase Companions & Automation")) {
+                fs.writeFileSync(skillPath, content + "\n" + footer.trimStart() + "\n", "utf8");
+              }
+            '
+          fi
+
+      - name: Run repository validators and security-audit test suite
+        run: node scripts/validate-skills.cjs
+
+      - name: Create Pull Request if upstream changes were detected
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/sync-cloudflare-security-audit
+          delete-branch: true
+          commit-message: "chore(security-audit): sync upstream cloudflare/security-audit-skill (${{ env.UPSTREAM_SHA }})"
+          title: "chore(security-audit): sync upstream cloudflare/security-audit-skill (${{ env.UPSTREAM_SHA }})"
+          body: |
+            Automated weekly sync from [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (`main` @ `${{ env.UPSTREAM_SHA }}`).
+
+            ### Preserved Local Customizations
+            - `security-audit/templates/` (Next.js + Supabase Enterprise Engine)
+            - `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs`
+            - `security-audit/README.md`
+            - `## Next.js + Supabase Companions & Automation` section in `security-audit/SKILL.md`
+            - All sibling skill directories (`engineering-skills/`, `frontend-design/`, `web-backend-engineering/`, `mobile-engineering/`, `supabase/`, `supabase-postgres-best-practices/`, `supabase-realtime-data/`, `github-writing-templates/`, `github-stacked-prs/`)
+
+            ### Validation
+            - `node scripts/validate-skills.cjs` passed on `ubuntu-latest`.
+            - Please review any diffs to `validate-findings.cjs` or `validate-coverage-ledger.cjs` (e.g., Windows `win32` compatibility) before merging.
+          labels: |
+            automated-sync
+            security-audit

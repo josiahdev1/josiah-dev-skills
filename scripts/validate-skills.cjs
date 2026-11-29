@@ -101,11 +101,12 @@ for (const docFile of docFiles) {
 }
 checks.push(`Markdown link check: ${checkedLinks} relative links verified across ${docFiles.length} docs`);
 
-// 3. Secret hygiene check (no leaked live Supabase publishable keys or hardcoded project refs)
+// 3. Secret & stale-project hygiene check (no leaked keys or project-specific references)
 const secretPatterns = [
   { name: "Hardcoded Supabase publishable key", regex: /sb_publishable_[A-Za-z0-9_-]{10,}/ },
   { name: "Hardcoded Supabase secret key", regex: /sb_secret_[A-Za-z0-9_-]{10,}/ },
   { name: "Hardcoded project ref URL", regex: /https:\/\/spacfnutrnhzxxbkjrji\.supabase\.co/i },
+  { name: "Stale project-specific reference (iloilo-golf-club)", regex: /iloilo-golf-club/i },
 ];
 
 for (const file of allFiles) {
@@ -161,6 +162,62 @@ for (const cjsFile of cjsFiles) {
   }
 }
 checks.push(`Syntax check: ${cjsFiles.length} .cjs scripts passed node --check`);
+
+// 6. Validate GitHub Actions workflow YAML files
+const workflowFiles = allFiles.filter((f) => {
+  const rel = path.relative(REPO_ROOT, f).replace(/\\/g, "/");
+  return rel.startsWith(".github/workflows/") && /\.(ya?ml)$/i.test(rel);
+});
+
+for (const wfFile of workflowFiles) {
+  const rel = path.relative(REPO_ROOT, wfFile);
+  const content = fs.readFileSync(wfFile, "utf8");
+  const lines = content.split(/\r?\n/);
+
+  if (!/^name:\s*\S+/m.test(content)) errors.push(`[Workflow YAML] Missing top-level 'name:' in ${rel}`);
+  if (!/^on:\s*$/m.test(content) && !/^on:\s*\S+/m.test(content)) {
+    errors.push(`[Workflow YAML] Missing top-level 'on:' in ${rel}`);
+  }
+  if (!/^jobs:\s*$/m.test(content)) errors.push(`[Workflow YAML] Missing top-level 'jobs:' in ${rel}`);
+
+  let inBlockScalar = false;
+  let blockIndent = 0;
+
+  lines.forEach((line, idx) => {
+    const lineNo = idx + 1;
+    if (inBlockScalar) {
+      if (line.trim() === "") return;
+      const indent = line.match(/^ */)[0].length;
+      if (indent > blockIndent) return;
+      inBlockScalar = false;
+    }
+
+    if (/^\t/.test(line)) {
+      errors.push(`[Workflow YAML] Leading tab character at ${rel}:${lineNo}`);
+    }
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) return;
+
+    const indent = line.match(/^ */)[0].length;
+    if (indent % 2 !== 0) {
+      errors.push(`[Workflow YAML] Odd indentation (${indent} spaces) at ${rel}:${lineNo}`);
+    }
+
+    if (/:\s*[|>][-+]?\s*$/.test(trimmed)) {
+      inBlockScalar = true;
+      blockIndent = indent;
+    }
+
+    const cronMatch = trimmed.match(/^-\s*cron:\s*['"]([^'"]+)['"]$/);
+    if (cronMatch) {
+      const fields = cronMatch[1].trim().split(/\s+/);
+      if (fields.length !== 5) {
+        errors.push(`[Workflow YAML] Invalid 5-field cron expression '${cronMatch[1]}' at ${rel}:${lineNo}`);
+      }
+    }
+  });
+}
+checks.push(`Workflow YAML check: ${workflowFiles.length} workflow file(s) validated`);
 
 console.log("=== Next.js + Supabase Skills Repository Validation ===");
 for (const c of checks) {

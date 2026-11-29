@@ -4,6 +4,7 @@ description: "Postgres best practices maintained by Supabase, for Postgres runni
 license: MIT
 metadata:
   author: supabase
+  upstream: "https://github.com/supabase/agent-skills"
   version: "1.1.1"
   organization: Supabase
   date: January 2026

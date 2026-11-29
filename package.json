@@ -1,8 +1,16 @@
 {
-  "name": "next-supabase-agent-skills",
-  "version": "1.0.0",
+  "name": "josiah-dev-skills",
+  "version": "2.0.0",
   "private": true,
-  "description": "Unified repository of Next.js + Supabase engineering, UI, database, Realtime, and defensive security audit agent skills.",
+  "description": "Unified multi-stack agent skills suite for web development, mobile development, full-stack backend engineering, UI/UX design, GitHub workflows, Supabase/Postgres, and defensive security auditing.",
+  "author": "Josiah Danielle Gallenero (Josiah)",
+  "bin": {
+    "josiah-dev-skills": "scripts/cli.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josiahdev1/skills.git"
+  },
   "scripts": {
     "validate": "node scripts/validate-skills.cjs",
     "test": "node scripts/validate-skills.cjs",

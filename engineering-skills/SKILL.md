@@ -1,10 +1,15 @@
 ---
 name: engineering-skills
-description: "Engineering standards for building full-stack apps with Next.js, Supabase, and Vercel. Use when designing application architecture (Server/Client Components, Server Actions, Route Handlers), database models and migrations, backend logic (auth, RBAC, validation, caching, background jobs, uploads), CI/CD and deployment, performance tuning, or writing tests and doing code review."
+description: "Universal full-stack software engineering standards authored by Josiah Danielle Gallenero (Josiah) for web, backend, and mobile applications (Next.js, React/Vue/Svelte, Laravel/PHP, Node.js/NestJS, Python/FastAPI, ASP.NET Core, React Native/Expo, PostgreSQL/MySQL/MongoDB, and Supabase). Use when designing architecture, API/server security, database models, validation, testing, CI/CD, or performance optimization."
+metadata:
+  author: "Josiah Danielle Gallenero (Josiah)"
 ---
 
-# Technical Skills
-Engineering practices, technologies, and tools I use to build applications with **Next.js**, **Supabase**, and **Vercel**.
+# Technical & Full-Stack Engineering Skills
+
+> **Author:** Josiah Danielle Gallenero (**Josiah**)
+
+Universal engineering practices, architecture standards, and security controls for building production **web, backend, mobile, and multi-stack** applications—including **Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/NestJS, Python/FastAPI, ASP.NET Core, React Native/Expo, PostgreSQL/MySQL/MongoDB, Supabase, and Vercel**.
 
 ---
 
@@ -91,8 +96,11 @@ Verification, collaboration, and maintainable code
 
 ## Related Skills
 - Master Router: [../SKILL.md](../SKILL.md)
-- Frontend UI & `shadcn/ui`: [../frontend-design/SKILL.md](../frontend-design/SKILL.md)
+- Web & Backend Engineering: [../web-backend-engineering/SKILL.md](../web-backend-engineering/SKILL.md)
+- Mobile Engineering (React Native / Expo / Native): [../mobile-engineering/SKILL.md](../mobile-engineering/SKILL.md)
+- Frontend UI & Design Systems: [../frontend-design/SKILL.md](../frontend-design/SKILL.md)
 - Supabase Auth, CLI & Security Checklist: [../supabase/SKILL.md](../supabase/SKILL.md)
 - Postgres Indexing, RLS & Query Performance: [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md)
 - Supabase Realtime & SSR Helpers: [../supabase-realtime-data/SKILL.md](../supabase-realtime-data/SKILL.md)
 - Security Audit & Verification Pipeline: [../security-audit/SKILL.md](../security-audit/SKILL.md)
+- GitHub PR & Design Doc Workflows: [../github-writing-templates/SKILL.md](../github-writing-templates/SKILL.md)

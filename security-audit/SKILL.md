@@ -193,10 +193,24 @@ Do not end the run before one of exactly two terminal states: (a) all Phase 6 ar
 
 ## Next.js + Supabase Companions & Automation
 
-When auditing a Next.js + Supabase repository, combine this workflow with:
+> **Upstream Attribution:** Based on and synced with **Cloudflare** ([`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill)), extended with local multi-stack website/system safety checks and automation.
+
+### Website & Full-System Safety Coverage
+When auditing any web, mobile, or API codebase, systematically verify and harden these trust boundaries directly from source code (never hardcode synthetic targets):
+- **Auth, Sessions, OTPs & Rate Limiting**: Server-side identity verification on every protected route/action, OTP expiry/attempt throttling, `HttpOnly`/`Secure`/`SameSite` cookie flags, CSRF/origin validation, and brute-force/abuse rate limiting.
+- **Access Control & Mass Assignment**: Object-level (IDOR/BOLA) and tenant-level authorization on every read/write, RBAC enforced from trusted server/DB claims (never editable user metadata), and strict schema allowlisting to prevent mass assignment.
+- **Injection & XSS**: Parameterized SQL/NoSQL queries, safe command/template execution, and elimination of unsafe `dangerouslySetInnerHTML`, raw SVG/HTML rendering, or unsanitized CSV/PDF export injection.
+- **SSRF, Open Redirects & Client Exposure**: Outbound URL validation against private/metadata IPs, relative-path allowlisting for `next`/`redirectTo` parameters, and zero server secrets or `.env` values leaked into client/mobile bundles.
+- **Headers, CORS, Errors & Dependencies**: Strict CSP/HSTS/`X-Frame-Options`/`X-Content-Type-Options`/`Referrer-Policy`, explicit CORS origin allowlists (never `*` with credentials), sanitized client error responses (no stack traces or raw SQL errors), and dependency advisory/lockfile checks.
+- **Conditional Supabase Security Checks** *(auto-enabled whenever Supabase is detected)*: RLS enabled on every exposed table with strict `USING` and `WITH CHECK` policies, no overly permissive `USING (true)` rules, `SUPABASE_SERVICE_ROLE_KEY` quarantined from client bundles, `SECURITY INVOKER` views/functions, and authorized Storage/Realtime channel filters.
+
+### Companion Skills & Structured `docs/` Reports
 - Master Router: [../SKILL.md](../SKILL.md)
-- Next.js App & Edge Boundaries: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
-- Supabase Auth, RLS & Storage Security Checklist: [../supabase/SKILL.md](../supabase/SKILL.md)
-- Postgres RLS Performance, Privileges & Indexing: [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md)
-- Authorized Realtime Channels & SSR Helpers: [../supabase-realtime-data/SKILL.md](../supabase-realtime-data/SKILL.md)
-- Automated Validation & Scanners: `node security-audit/audit-all.cjs` (runs 65 regression tests, `SUPABASE_SERVICE_ROLE_KEY` quarantine scan, `validate-findings.cjs`, and `validate-coverage-ledger.cjs`) and `node security-audit/engine-scanner.cjs <target-dir>`. When the user requests repo-local documentation reports (e.g., under `docs/`), derive them strictly from validated `findings.json` and `coverage-ledger.json` and preserve `needs_validation` status without assigning severity.
+- Universal Engineering & App/Edge Boundaries: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
+- Multi-Stack Web & Backend Engineering: [../web-backend-engineering/SKILL.md](../web-backend-engineering/SKILL.md)
+- Mobile Security, Storage & Deep Links: [../mobile-engineering/SKILL.md](../mobile-engineering/SKILL.md)
+- Supabase Auth, RLS & Storage Security Checklist *(when Supabase is used)*: [../supabase/SKILL.md](../supabase/SKILL.md)
+- Postgres RLS Performance, Privileges & Indexing *(when Supabase/Postgres is used)*: [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md)
+- Authorized Realtime Channels & SSR Helpers *(when Supabase Realtime is used)*: [../supabase-realtime-data/SKILL.md](../supabase-realtime-data/SKILL.md)
+- Automated Validation & Scanners: `node security-audit/audit-all.cjs` (runs internal regression tests, `SUPABASE_SERVICE_ROLE_KEY` quarantine scan, `validate-findings.cjs`, and `validate-coverage-ledger.cjs`) and `node security-audit/engine-scanner.cjs <target-dir>`.
+- When repo-local audit reports are requested, write structured Markdown reports in `docs/` (`docs/SECURITY_AUDIT_REPORT.md`, `docs/FINDINGS_DETAIL.md`, `docs/NEEDS_VALIDATION.md`) derived strictly from validated `findings.json` and `coverage-ledger.json`, preserving `needs_validation` without assigning severity.
