@@ -60,6 +60,12 @@ Production standards for building secure, responsive, offline-resilient mobile a
 
 ---
 
+## 7. Report-Only Mobile UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)
+
+When auditing mobile screens (safe areas, touch targets `>= 44x44px`, keyboard avoidance, dynamic text scaling, contrast, offline/loading states), **this phase is strictly read-only on UI code**: do **NOT** modify any UI screens, layouts, or styles. Append mobile findings to `docs/reports/UI_UX_AUDIT_REPORT.md` using the fixed template in [../frontend-design/SKILL.md](../frontend-design/SKILL.md) (including `severity`, `location`, `WCAG criterion`, and `recommendation`).
+
+---
+
 ## Related Skills
 - Master Router: [../SKILL.md](../SKILL.md)
 - Universal Engineering Standards: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)

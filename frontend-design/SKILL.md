@@ -95,6 +95,26 @@ Multi-column grids (`md:grid-cols-2`, `lg:grid-cols-3`, `lg:grid-cols-4`) have c
 
 ---
 
+## 4. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)
+
+When auditing an existing application's frontend or mobile UI, **this phase is strictly read-only on UI code**: do **NOT** modify any UI components, layouts, CSS, or styling files. Write all findings to `docs/reports/UI_UX_AUDIT_REPORT.md` using this fixed template:
+
+```markdown
+# UI/UX Audit Report (Report-Only — No UI Code Modified)
+
+## Summary
+- **Scope Inspected:** <routes, screens, and component directories reviewed>
+- **Total Findings:** <count> (High: <n>, Medium: <n>, Low: <n>, Info: <n>)
+
+## Findings
+
+| ID | Severity | Location | WCAG Criterion | Issue & Recommendation |
+| :--- | :--- | :--- | :--- | :--- |
+| UI-001 | `high` \| `medium` \| `low` \| `info` | `src/components/Example.tsx:42` | `WCAG 2.2 AA 1.4.3` *(or `N/A — Layout/CLS`)* | **Issue:** <concrete visual, responsive, or accessibility defect>. **Recommendation:** <specific actionable fix>. |
+```
+
+---
+
 ## Related Skills
 - Master Router: [../SKILL.md](../SKILL.md)
 - Universal Engineering Standards: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
