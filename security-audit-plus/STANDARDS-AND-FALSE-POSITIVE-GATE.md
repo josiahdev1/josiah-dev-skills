@@ -1,6 +1,8 @@
 # Standards Mapping & False-Positive Gate
 
-> Complements [VALIDATION-AND-REPORTING.md](../security-audit/VALIDATION-AND-REPORTING.md) and [report-schema.json](../security-audit/report-schema.json).
+> - **Related upstream files:** [../security-audit/VALIDATION-AND-REPORTING.md](../security-audit/VALIDATION-AND-REPORTING.md), [../security-audit/report-schema.json](../security-audit/report-schema.json)
+> - **Gap filled:** Adds verified-only OWASP ASVS 5.0 mapping, CVSS v4.0 scoring guidance, a 5-point refutation gate, and the `docs/reports/findings-extensions.md` sidecar contract (because upstream `report-schema.json` enforces `additionalProperties: false`).
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Every confirmed finding must survive a mandatory refutation check and be mapped to verifiable security standards without guesswork.
 
@@ -8,15 +10,15 @@ Every confirmed finding must survive a mandatory refutation check and be mapped 
 
 ## 1. Finding Lifecycle & Schema Alignment
 
-Every candidate transitions through exactly one terminal state:
+Use Cloudflare's exact `findings.json` verdict values (`confirmed`, `needs_validation`, `rejected`). Never emit `false_positive` or `refuted` as a verdict value (map any refuted candidate strictly to `"verdict": "rejected"`):
 
-| Lifecycle State | `findings.json` `verdict` | Requirements | Severity Assigned? |
-| :--- | :--- | :--- | :--- |
-| **`confirmed`** | `"confirmed"` | Exploit path traced end-to-end with `file:line` evidence for **source**, **sink**, and **missing control**, plus a concrete boundary violation and observed or owner-observable result. | **Yes** (`critical` \| `high` \| `medium` \| `low` \| `informational`) |
-| **`needs_validation`** | `"needs_validation"` | Source-grounded and plausible, but decisive verification is blocked (e.g., runtime config, external proxy, missing sandbox). Must list exact `blockers` and `validation_plan` stating what evidence would confirm or refute it. | **Never** (omit severity; never auto-fix) |
-| **`refuted`** | `"rejected"` | Checked and disproven during validation. Must record exact `reason` (e.g., upstream guard, framework auto-escaping, RLS policy, or passing test). | **Never** |
+| Verdict (`findings.json`) | Meaning & Requirements | Severity Assigned? |
+| :--- | :--- | :--- |
+| **`confirmed`** | Exploit path traced end-to-end with `file:line` evidence for **source**, **sink**, and **missing control**, plus a concrete boundary violation and observed or owner-observable result. | **Yes** (`critical` \| `high` \| `medium` \| `low` \| `informational`) |
+| **`needs_validation`** | Source-grounded and plausible, but decisive verification is blocked (e.g., runtime config, external proxy, missing sandbox). Must list exact `blockers` and `validation_plan` stating what evidence would confirm or refute it. | **Never** (omit severity; never auto-fix) |
+| **`rejected`** | Checked and disproven (refuted) during validation. Must record exact `reason` (e.g., upstream guard, framework auto-escaping, RLS policy, or passing test). | **Never** |
 
-> **Schema Note:** [report-schema.json](../security-audit/report-schema.json) encodes the `refuted` lifecycle state as `"verdict": "rejected"`. Always emit `"rejected"` in `findings.json` so `validate-findings.cjs` passes, and document the refutation evidence in `reason`.
+> **Schema Preservation Rule:** Vendored [../security-audit/report-schema.json](../security-audit/report-schema.json) sets `"additionalProperties": false` on all verdict objects. Do **not** add ASVS, CVSS, or variant-group keys to `findings.json` and do **not** edit `report-schema.json`. Record ASVS 5.0 IDs, CVSS v4.0 vectors, and variant-group mappings in `docs/reports/FINDINGS-DETAIL.md` and in the sidecar file `docs/reports/findings-extensions.md`.
 
 ---
 
@@ -42,13 +44,13 @@ Map every `confirmed` finding to an **OWASP ASVS 5.0** requirement ID **only whe
   ```text
   ASVS 5.0: unverified (category: <e.g., Access Control / Validation / Authentication>)
   ```
-- When verified against the official ASVS 5.0 text, cite the exact ID and title (e.g., `ASVS 5.0 V<chapter>.<section>.<req> â€” <verified title>`).
+- When verified against the official ASVS 5.0 text, cite the exact ID and title (e.g., `ASVS 5.0 V<chapter>.<section>.<req> — <verified title>`).
 
 ---
 
 ## 4. CVSS v4.0 Scoring Guidance
 
-Score every `confirmed` finding with a **CVSS v4.0** Base vector (`CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`) and numeric score (0.0â€“10.0), calibrated to the demonstrated impact:
+Score every `confirmed` finding with a **CVSS v4.0** Base vector (`CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`) and numeric score (0.0–10.0), calibrated to the demonstrated impact:
 
 | Metric | Values | Guidance |
 | :--- | :--- | :--- |
@@ -60,7 +62,7 @@ Score every `confirmed` finding with a **CVSS v4.0** Base vector (`CVSS:4.0/AV:_
 | `VC`/`VI`/`VA` (Vulnerable System) | `H`, `L`, `N` | Confidentiality, Integrity, Availability impact on the vulnerable app. |
 | `SC`/`SI`/`SA` (Subsequent System) | `H`, `L`, `N` | Impact on other systems (e.g., browser session in XSS, downstream DB/cloud). |
 
-- Severity alignment: `9.0â€“10.0` Critical Â· `7.0â€“8.9` High Â· `4.0â€“6.9` Medium Â· `0.1â€“3.9` Low Â· `0.0` Informational.
+- Severity alignment: `9.0–10.0` Critical · `7.0–8.9` High · `4.0–6.9` Medium · `0.1–3.9` Low · `0.0` Informational.
 - Overall severity must **never** exceed demonstrated impact (see `security-audit/SKILL.md` severity anchors).
 - If you cannot compute the exact CVSS v4.0 lookup table score offline, provide the exact vector string and mark the numeric score as `estimated` (e.g., `CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N (estimated High)`).
 

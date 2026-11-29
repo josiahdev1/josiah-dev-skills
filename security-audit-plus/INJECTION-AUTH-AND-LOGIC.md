@@ -1,6 +1,8 @@
 # Injection, Authentication, Authorization & Business Logic
 
-> Complements [ATTACK-CLASSES.md](../security-audit/ATTACK-CLASSES.md), [CLIENT-SIDE.md](../security-audit/CLIENT-SIDE.md), and [WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md).
+> - **Related upstream files:** [../security-audit/ATTACK-CLASSES.md](../security-audit/ATTACK-CLASSES.md), [../security-audit/CLIENT-SIDE.md](../security-audit/CLIENT-SIDE.md), [../security-audit/WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md), [../security-audit/PROTOCOLS-RPC-AND-MESSAGING.md](../security-audit/PROTOCOLS-RPC-AND-MESSAGING.md)
+> - **Gap filled:** Adds a framework-concrete sink reference, mass-assignment/OAuth checks, and a dedicated money/state-machine business-logic & TOCTOU race-condition checklist with vulnerable-vs-safe examples and grep hints.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 High-impact application vulnerabilities arise where untrusted input reaches a dangerous interpreter or bypasses an authorization/state-machine invariant.
 
@@ -37,7 +39,7 @@ High-impact application vulnerabilities arise where untrusted input reaches a da
 
 ### Checklist
 - [ ] **Double-Spend / Quota Bypass:** Balance debits, coupon redemptions, seat reservations, and one-time tokens execute inside an atomic database transaction with row locking (`SELECT ... FOR UPDATE`) or conditional atomic update (`UPDATE wallets SET balance = balance - $1 WHERE id = $2 AND balance >= $1`).
-- [ ] **Client-Trusted Totals/Prices:** Server recomputes prices, discounts, tax, and quantities from authoritative DB records â€” never trusts `amount`, `price`, `role`, or `status` from the client.
+- [ ] **Client-Trusted Totals/Prices:** Server recomputes prices, discounts, tax, and quantities from authoritative DB records — never trusts `amount`, `price`, `role`, or `status` from the client.
 - [ ] **Workflow State Skipping:** Multi-step flows (checkout, KYC, approval) enforce valid state transitions on the server.
 
 **Vulnerable (TOCTOU double-spend):**

@@ -196,7 +196,7 @@ Do not end the run before one of exactly two terminal states: (a) all Phase 6 ar
 > **Upstream Attribution:** Based on and synced with **Cloudflare** ([`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill)), extended with Trail of Bits-inspired variant analysis, OWASP ASVS 5.0 / CVSS v4.0 standards gating, multi-stack website/system safety handbooks, and read-only automation.
 
 ### Extended Security Handbooks (`../security-audit-plus/`)
-Use these alongside the 14 upstream Cloudflare handbooks during threat modeling, hunting, variant sweeps, and verification:
+Use these alongside the 14 upstream Cloudflare handbooks during threat modeling, hunting, variant sweeps, and verification (see [GAP-MATRIX.md](../security-audit-plus/GAP-MATRIX.md)):
 - [THREAT-MODEL-AND-ATTACK-SURFACE.md](../security-audit-plus/THREAT-MODEL-AND-ATTACK-SURFACE.md) — Assets, trust boundaries, STRIDE per boundary, and role × resource × action authorization matrix.
 - [VARIANT-ANALYSIS.md](../security-audit-plus/VARIANT-ANALYSIS.md) — Mandatory repo-wide sibling sweep after every confirmed finding.
 - [INSECURE-DEFAULTS.md](../security-audit-plus/INSECURE-DEFAULTS.md) — Fail-open audit for auth middleware, JWTs, CORS, webhooks, rate limiters, cookies, CSP, and cloud/Supabase policies.

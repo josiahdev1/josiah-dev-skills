@@ -1,6 +1,8 @@
 # Platform-Specific Security Checklists
 
-> Complements [CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md), [DESKTOP-MOBILE-AND-LOCAL-IPC.md](../security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md), and [AI-AND-LLM.md](../security-audit/AI-AND-LLM.md).
+> - **Related upstream files:** [../security-audit/CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md), [../security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md](../security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md), [../security-audit/AI-AND-LLM.md](../security-audit/AI-AND-LLM.md)
+> - **Gap filled:** Adds stack-concrete checklists for Supabase, Next.js, Cloudflare Workers/Pages, Expo/mobile, Laravel/PHP, and LLM tool-permission scoping (with vulnerable-vs-safe examples and grep hints).
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Apply only the sections matching the **detected stack** from repository manifests.
 
@@ -24,7 +26,7 @@ rg -n 'SECURITY DEFINER|USING\s*\(\s*true\s*\)|WITH CHECK\s*\(\s*true\s*\)|DISAB
 
 ## 2. Next.js (App Router & Pages Router)
 
-- [ ] **Server Actions (`"use server"`):** Every exported Server Action is a public HTTP POST endpoint â€” verify authentication, authorization, and Zod input validation inside every action.
+- [ ] **Server Actions (`"use server"`):** Every exported Server Action is a public HTTP POST endpoint — verify authentication, authorization, and Zod input validation inside every action.
 - [ ] **Middleware bypass defense:** Never rely solely on `middleware.ts` for auth; enforce auth in Server Components, Route Handlers, and Server Actions (defense against matcher gaps and header/path bypasses).
 - [ ] **Route Handlers (`app/api/**/route.ts`):** Verify auth, authorization, and CSRF/Origin checks on state-changing handlers.
 - [ ] **`NEXT_PUBLIC_*` hygiene:** Only non-secret public identifiers (e.g., `NEXT_PUBLIC_SUPABASE_URL`, publishable keys) use `NEXT_PUBLIC_`.
@@ -47,7 +49,7 @@ rg -n 'NEXT_PUBLIC_[A-Z0-9_]*(SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|TOKEN)' .
 
 ## 4. Expo / React Native & Mobile
 
-- [ ] **Secure storage:** Tokens, refresh keys, and sensitive PII stored in `expo-secure-store` / Keychain / Keystore â€” never `AsyncStorage`, `SharedPreferences`, or unencrypted SQLite.
+- [ ] **Secure storage:** Tokens, refresh keys, and sensitive PII stored in `expo-secure-store` / Keychain / Keystore — never `AsyncStorage`, `SharedPreferences`, or unencrypted SQLite.
 - [ ] **Deep links & universal links:** Validate incoming scheme/host/path parameters; never execute privileged actions or navigate to arbitrary WebView URLs from unvalidated deep links.
 - [ ] **Bundle secrets:** `EXPO_PUBLIC_*` contains zero private API secrets; certificate pinning / TLS verification is never disabled in production.
 
@@ -67,4 +69,27 @@ rg -n 'NEXT_PUBLIC_[A-Z0-9_]*(SECRET|PRIVATE|SERVICE_ROLE|PASSWORD|TOKEN)' .
 - [ ] **Prompt injection:** Untrusted user/web/document content is delimited from system instructions and never treated as authoritative policy.
 - [ ] **Tool-permission scope (Excessive Agency):** LLM tools enforce the calling user's identity and least-privilege permissions on the server; destructive/financial/external-send actions require explicit human confirmation.
 - [ ] **Data exfiltration & RAG isolation:** Vector/RAG queries filter by `tenant_id` and user ACLs **before** injecting retrieved chunks into the prompt; disallow arbitrary URL/image markdown rendering that leaks context via query strings.
-- [ ] **Output handling:** Treat LLM output as untrusted â€” sanitize before rendering in HTML/Markdown, parameterize before SQL, and never pass raw model output to `eval`/shell.
+- [ ] **Output handling:** Treat LLM output as untrusted — sanitize before rendering in HTML/Markdown, parameterize before SQL, and never pass raw model output to `eval`/shell.
+
+**Vulnerable (unscoped LLM tool call trusting model-supplied `userId`):**
+```ts
+const deleteAccountTool = tool({
+  execute: async ({ userId }) => {
+    await db.user.delete({ where: { id: userId } }); // Prompt injection can target any userId!
+  },
+});
+```
+
+**Safe (server-bound principal + explicit confirmation for destructive tools):**
+```ts
+const deleteAccountTool = tool({
+  execute: async (_args, { sessionUserId, humanConfirmed }) => {
+    if (!humanConfirmed) throw new Error("Explicit user confirmation required");
+    await db.user.delete({ where: { id: sessionUserId } });
+  },
+});
+```
+
+```bash
+rg -n 'tools\s*:\s*\{|tool\s*\(|function_call|dangerouslyAllowBrowser' src/ app/
+```

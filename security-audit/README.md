@@ -69,6 +69,7 @@ The root directory contains 14 domain-specific security audit handbooks used dur
 
 | Extended Handbook | Domain Coverage |
 | :--- | :--- |
+| [GAP-MATRIX.md](../security-audit-plus/GAP-MATRIX.md) | Topic-by-topic gap matrix against the 14 vendored Cloudflare handbooks (`UPSTREAM_SHA`). |
 | [THREAT-MODEL-AND-ATTACK-SURFACE.md](../security-audit-plus/THREAT-MODEL-AND-ATTACK-SURFACE.md) | Assets, trust boundaries, STRIDE per boundary, and role × resource × action authorization matrix. |
 | [VARIANT-ANALYSIS.md](../security-audit-plus/VARIANT-ANALYSIS.md) | Trail of Bits-inspired sibling variant sweep across routes, actions, RPCs, queries, and policies. |
 | [INSECURE-DEFAULTS.md](../security-audit-plus/INSECURE-DEFAULTS.md) | Fail-open audit for auth middleware, JWTs, CORS, webhooks, rate limiters, cookies, CSP, and policies. |

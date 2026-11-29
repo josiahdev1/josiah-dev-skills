@@ -1,6 +1,8 @@
 # Threat Model & Attack Surface
 
-> Complements [RECONNAISSANCE.md](../security-audit/RECONNAISSANCE.md) and [DATA-ISOLATION-AND-LIFECYCLE.md](../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md).
+> - **Related upstream files:** [../security-audit/RECONNAISSANCE.md](../security-audit/RECONNAISSANCE.md), [../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md](../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md)
+> - **Gap filled:** Adds a concrete STRIDE-per-boundary table and multi-tenant Role × Resource × Action authorization matrix with tenant-isolation grep hints on top of upstream reconnaissance.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Run this structured threat model before hunting so every finding maps to a real asset, trust boundary, and unauthorized principal.
 
@@ -13,11 +15,11 @@ Identify directly from repository manifests, routes, schemas, and configs (never
 - **Assets:** User credentials/sessions, PII, financial/billing records, tenant-private tables, signing/API keys, admin controls, file storage buckets, CI/CD release tokens.
 - **Entry Points:** Public web routes, authenticated API/REST/GraphQL/tRPC endpoints, Next.js Server Actions, webhook receivers, WebSocket/Realtime channels, cron/queue workers, OAuth/SSO callbacks, mobile deep links, file uploads, LLM prompt/tool inputs.
 - **Trust Boundaries:**
-  1. Unauthenticated internet â†’ Edge/Proxy/App server
-  2. Authenticated user (Tenant A) â†’ Multi-tenant data store / Tenant B resources
-  3. Standard user â†’ Admin / Staff / Billing / Moderation functions
-  4. Client/Browser/Mobile bundle â†’ Server-only secrets & privileged APIs
-  5. Third-party webhook / OAuth / LLM output â†’ Internal state & tool execution
+  1. Unauthenticated internet → Edge/Proxy/App server
+  2. Authenticated user (Tenant A) → Multi-tenant data store / Tenant B resources
+  3. Standard user → Admin / Staff / Billing / Moderation functions
+  4. Client/Browser/Mobile bundle → Server-only secrets & privileged APIs
+  5. Third-party webhook / OAuth / LLM output → Internal state & tool execution
 
 ---
 
@@ -36,7 +38,7 @@ Evaluate each boundary against STRIDE and tie every threat to concrete code file
 
 ---
 
-## 3. Authorization Matrix (Role Ã— Resource Ã— Action)
+## 3. Authorization Matrix (Role × Resource × Action)
 
 Build this table from the actual codebase before testing access control. Every `Deny` cell is a testable invariant; any reachable path violating it is an authorization finding.
 

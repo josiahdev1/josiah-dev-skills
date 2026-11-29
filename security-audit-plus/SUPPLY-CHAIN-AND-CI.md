@@ -1,6 +1,8 @@
 # Supply Chain & CI/CD Security
 
-> Complements [SUPPLY-CHAIN-AND-RELEASE.md](../security-audit/SUPPLY-CHAIN-AND-RELEASE.md) and [AI-AND-LLM.md](../security-audit/AI-AND-LLM.md).
+> - **Related upstream files:** [../security-audit/SUPPLY-CHAIN-AND-RELEASE.md](../security-audit/SUPPLY-CHAIN-AND-RELEASE.md), [../security-audit/AI-AND-LLM.md](../security-audit/AI-AND-LLM.md)
+> - **Gap filled:** Delta over upstream supply-chain hunting: concrete GitHub Actions SHA-pinning, `pull_request_target` / `${{ github.event.* }}` script injection, AI-agent workflow prompt-injection vectors, and network-gated lockfile audit rules.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Compromised dependencies and misconfigured CI workflows grant attackers code execution with repository write access and deployment secrets. Audit lockfiles, lifecycle scripts, GitHub Actions, and AI-assisted workflows.
 
@@ -12,11 +14,11 @@ Compromised dependencies and misconfigured CI workflows grant attackers code exe
 - [ ] A lockfile (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `composer.lock`, `poetry.lock`, `uv.lock`) is committed and in sync with manifests.
 - [ ] No suspicious `preinstall`, `install`, or `postinstall` scripts in `package.json` or transitive packages (e.g., `curl | sh`, base64-decoded eval, reading `~/.ssh` or `process.env`).
 - [ ] Package names checked for typosquatting and dependency-confusion signals (private scoped names without `.npmrc` registry pinning).
-- [ ] Vulnerability audits run when tooling is available (read-only):
+- [ ] Vulnerability audits run **only if installed AND only when network use is explicitly allowed by the user for this run** (read-only):
   - Node: `npm audit --json` / `pnpm audit --json`
   - PHP: `composer audit --format=json`
   - Python: `pip-audit --format=json`
-  - If offline or tool unavailable, record as `needs_validation` rather than claiming zero advisories.
+  - If offline, network use is not approved, or tooling is absent, record as `needs_validation` rather than claiming zero advisories.
 
 **Vulnerable (`package.json`):**
 ```json

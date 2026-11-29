@@ -1,6 +1,8 @@
 # Differential Audit & Git History Review
 
-> Complements [RECONNAISSANCE.md](../security-audit/RECONNAISSANCE.md), [SECRETS-AND-DATA-LEAKS.md](SECRETS-AND-DATA-LEAKS.md), and [SUPPLY-CHAIN-AND-CI.md](SUPPLY-CHAIN-AND-CI.md).
+> - **Related upstream files:** [../security-audit/RECONNAISSANCE.md](../security-audit/RECONNAISSANCE.md), [../security-audit/CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md)
+> - **Gap filled:** Adds full Git history secret/.env leak inspection, PR/commit differential security-regression triage, and offline-safe `gitleaks`/`semgrep` detection hooks.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Secrets removed from `HEAD` remain recoverable in Git history, and routine PRs frequently introduce regressions by loosening auth, RLS, or CORS. Audit both the **full commit history** (for leaked credentials and `.env` files) and **recent diffs** (for security regressions).
 
@@ -35,8 +37,8 @@ Detect before running; never install tools without user consent; gracefully skip
 
 ```bash
 # Safe availability checks
-gitleaks version 2>/dev/null || echo "gitleaks not installed â€” skipping"
-semgrep --version 2>/dev/null || echo "semgrep not installed â€” skipping"
+gitleaks version 2>/dev/null || echo "gitleaks not installed — skipping"
+semgrep --version 2>/dev/null || echo "semgrep not installed — skipping"
 ```
 
 When installed:

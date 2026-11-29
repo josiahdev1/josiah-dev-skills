@@ -1,6 +1,8 @@
 # Variant Analysis
 
-> Complements [HUNTING.md](../security-audit/HUNTING.md) and [VALIDATION-AND-REPORTING.md](../security-audit/VALIDATION-AND-REPORTING.md). Inspired by Trail of Bits variant-analysis methodology.
+> - **Related upstream files:** [../security-audit/HUNTING.md](../security-audit/HUNTING.md), [../security-audit/VALIDATION-AND-REPORTING.md](../security-audit/VALIDATION-AND-REPORTING.md)
+> - **Gap filled:** Adds a structured 5-step post-confirmation sibling sweep protocol, finding-family grouping, and repo-wide grep queries not detailed in upstream hunting waves.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit` (inspired by Trail of Bits variant-analysis methodology)
 
 Bugs rarely occur once. After any finding reaches `confirmed`, treat it as a pattern-discovery seed: extract the structural root cause and sweep the entire repository for every sibling path sharing the same flaw before writing the final report.
 
@@ -8,21 +10,21 @@ Bugs rarely occur once. After any finding reaches `confirmed`, treat it as a pat
 
 ## Mandatory 5-Step Variant Sweep Protocol
 
-1. **Abstract the root cause** â€” strip domain names and identify the structural anti-pattern:
+1. **Abstract the root cause** — strip domain names and identify the structural anti-pattern:
    - Missing guard (e.g., Server Action without `getUser()` or role check).
    - Wrong guard (e.g., `getSession()` instead of `getUser()`, or checking `user.user_metadata.role`).
    - Unsafe sink (e.g., raw SQL interpolation, `dangerouslySetInnerHTML`, unvalidated redirect).
    - Policy omission (e.g., Supabase table without `ENABLE ROW LEVEL SECURITY` or missing `WITH CHECK`).
-2. **Enumerate all sibling surfaces** â€” list every file in the same architectural layer:
+2. **Enumerate all sibling surfaces** — list every file in the same architectural layer:
    - HTTP routes (`app/api/**/route.ts`, `pages/api/**`, `routes/**`, `controllers/**`)
    - Server Actions (`"use server"` files)
    - RPCs, GraphQL resolvers, tRPC procedures, WebSocket handlers, background jobs/webhooks
    - Middleware, proxies, auth guards
    - Database migrations, SQL functions (`SECURITY DEFINER`), RLS policies
    - Frontend components consuming untrusted HTML/URLs/storage
-3. **Run targeted repo-wide queries** â€” search with ripgrep/grep for the structural signature and its syntactic variants (async/sync, destructured vs. member access, wrapper helpers).
-4. **Verify each hit against the false-positive gate** â€” apply [STANDARDS-AND-FALSE-POSITIVE-GATE.md](STANDARDS-AND-FALSE-POSITIVE-GATE.md) to every candidate sibling. Record upstream guards or RLS that legitimately protect a sibling rather than blindly flagging it.
-5. **Group under one finding family** â€” report all confirmed variants under a single parent finding group (e.g., `V-01`, `V-01.1`, `V-01.2` or a shared root-cause group with a table of every affected `file:line`) so remediation fixes the entire class in one pass (ideally via a shared helper, middleware, or lint rule).
+3. **Run targeted repo-wide queries** — search with ripgrep/grep for the structural signature and its syntactic variants (async/sync, destructured vs. member access, wrapper helpers).
+4. **Verify each hit against the false-positive gate** — apply [STANDARDS-AND-FALSE-POSITIVE-GATE.md](STANDARDS-AND-FALSE-POSITIVE-GATE.md) to every candidate sibling. Record upstream guards or RLS that legitimately protect a sibling rather than blindly flagging it.
+5. **Group under one finding family** — report all confirmed variants under a single parent finding group (e.g., `V-01`, `V-01.1`, `V-01.2` or a shared root-cause group with a table of every affected `file:line`) so remediation fixes the entire class in one pass (ideally via a shared helper, middleware, or lint rule).
 
 ---
 

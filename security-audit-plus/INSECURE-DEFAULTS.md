@@ -1,6 +1,8 @@
 # Insecure Defaults & Fail-Open Audit
 
-> Complements [WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md) and [CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md).
+> - **Related upstream files:** [../security-audit/WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md), [../security-audit/CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md)
+> - **Gap filled:** Adds explicit fail-open checklists ("what happens when an env var, header, or store is missing/empty/malformed?"), timing-safe webhook verification, and grep hints; links to upstream for HTTP framing, session lifecycle, and federated auth.
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 Security controls must **fail closed** (deny access, reject token, block request) whenever configuration, environment variables, headers, external stores, or cryptographic parameters are missing, empty, or malformed.
 
@@ -15,7 +17,7 @@ Security controls must **fail closed** (deny access, reject token, block request
 - [ ] Missing `Authorization` header or session cookie returns `401`/`403` (never falls through to `next()`).
 - [ ] Missing auth secret or env var throws at startup or fails closed (never skips verification when `!process.env.AUTH_SECRET`).
 - [ ] Middleware matcher covers all protected paths, including trailing slashes, case variations, and Next.js Server Actions (`POST` to page routes).
-- [ ] Auth is re-verified inside each handler/action (defense-in-depth â€” never rely solely on edge middleware).
+- [ ] Auth is re-verified inside each handler/action (defense-in-depth — never rely solely on edge middleware).
 
 **Vulnerable (fail-open on missing secret or catch):**
 ```ts
@@ -49,7 +51,7 @@ export function authMiddleware(req, res, next) {
 ## 2. JWT Verification
 
 ### Checklist
-- [ ] `jwt.verify()` is used â€” never `jwt.decode()` for auth decisions.
+- [ ] `jwt.verify()` is used — never `jwt.decode()` for auth decisions.
 - [ ] Explicit algorithm allowlist is pinned (e.g., `algorithms: ["RS256"]` or `["ES256"]`).
 - [ ] `"none"` algorithm is rejected; `ignoreExpiration: true` is never set.
 - [ ] `exp`, `nbf`, `iss`, and `aud` are explicitly validated.
@@ -106,7 +108,7 @@ app.use(cors({
 
 ### Checklist
 - [ ] Signature is verified against the **raw request body** before JSON parsing.
-- [ ] Comparison uses constant-time `crypto.timingSafeEqual` (equal-length check first) â€” never `===`.
+- [ ] Comparison uses constant-time `crypto.timingSafeEqual` (equal-length check first) — never `===`.
 - [ ] Replay window is enforced using the signed timestamp (e.g., reject if `|now - ts| > 300s`).
 - [ ] Missing webhook secret fails closed (`500`/`503`), never bypasses verification.
 

@@ -378,7 +378,77 @@ if (fs.existsSync(readmePath) && fs.existsSync(pkgPath)) {
     }
     checks.push(`README prompt guard: Run A & Run B blocks valid, pinned to ${expectedTag}, ${skillsDirPaths.size} <skills-dir> paths verified`);
   }
+
+  // 11. Validate README.md <-> index.html Run A / Run B exact parity (after HTML unescaping)
+  const indexPath = path.join(REPO_ROOT, "index.html");
+  if (fs.existsSync(indexPath) && runAMatch && runBMatch) {
+    const indexContent = fs.readFileSync(indexPath, "utf8");
+    const unescapeHtml = (s) =>
+      s
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, "&")
+        .replace(/\r\n/g, "\n");
+
+    const htmlRunAMatch = indexContent.match(/<code id="prompt-run-a">([\s\S]*?)<\/code>/);
+    const htmlRunBMatch = indexContent.match(/<code id="prompt-run-b">([\s\S]*?)<\/code>/);
+
+    if (!htmlRunAMatch) {
+      errors.push("[index.html Parity] Missing <code id=\"prompt-run-a\"> block in index.html");
+    } else if (unescapeHtml(htmlRunAMatch[1]) !== runAMatch[1].replace(/\r\n/g, "\n")) {
+      errors.push("[index.html Parity] Run A prompt in index.html differs from README.md");
+    }
+
+    if (!htmlRunBMatch) {
+      errors.push("[index.html Parity] Missing <code id=\"prompt-run-b\"> block in index.html");
+    } else if (unescapeHtml(htmlRunBMatch[1]) !== runBMatch[1].replace(/\r\n/g, "\n")) {
+      errors.push("[index.html Parity] Run B prompt in index.html differs from README.md");
+    }
+
+    if (
+      htmlRunAMatch &&
+      htmlRunBMatch &&
+      unescapeHtml(htmlRunAMatch[1]) === runAMatch[1].replace(/\r\n/g, "\n") &&
+      unescapeHtml(htmlRunBMatch[1]) === runBMatch[1].replace(/\r\n/g, "\n")
+    ) {
+      checks.push("index.html prompt parity: Run A & Run B are byte-identical to README.md after HTML unescaping");
+    }
+  }
 }
+
+// 12. Reject filename collisions between security-audit-plus/ and security-audit/
+const saDir = path.join(REPO_ROOT, "security-audit");
+const saPlusDir = path.join(REPO_ROOT, "security-audit-plus");
+if (fs.existsSync(saDir) && fs.existsSync(saPlusDir)) {
+  const saNames = new Set(fs.readdirSync(saDir));
+  const plusNames = fs.readdirSync(saPlusDir);
+  for (const name of plusNames) {
+    if (saNames.has(name)) {
+      errors.push(`[Sync Collision] File '${name}' exists in both security-audit-plus/ and security-audit/`);
+    }
+  }
+  checks.push(`Sync collision check: ${plusNames.length} file(s) in security-audit-plus/ have zero filename collisions with security-audit/`);
+}
+
+// 13. Reject Dockerfile / docker-compose files anywhere in the repository
+const dockerFiles = allFiles.filter((f) => /^(dockerfile(\..+)?|docker-compose(\..+)?\.ya?ml)$/i.test(path.basename(f)));
+for (const df of dockerFiles) {
+  errors.push(`[Zero Docker] Forbidden Docker file found: ${path.relative(REPO_ROOT, df)}`);
+}
+checks.push("Zero-Docker check: 0 Dockerfile or docker-compose files present");
+
+// 14. Reject stale v2.0.0 tag in README.md, index.html, and RELEASING.md
+for (const relDoc of ["README.md", "index.html", "RELEASING.md"]) {
+  const full = path.join(REPO_ROOT, relDoc);
+  if (!fs.existsSync(full)) continue;
+  const text = fs.readFileSync(full, "utf8");
+  if (/\bv2\.0\.0\b/.test(text)) {
+    errors.push(`[Stale Tag] Stale tag 'v2.0.0' found in ${relDoc}`);
+  }
+}
+checks.push("Stale-tag check: no 'v2.0.0' references remain in README.md, index.html, or RELEASING.md");
 
 console.log("=== Next.js + Supabase Skills Repository Validation ===");
 for (const c of checks) {

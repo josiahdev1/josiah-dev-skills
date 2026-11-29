@@ -14,6 +14,14 @@ This repository (`josiah-dev-skills`) incorporates and extends open-source agent
   - Added Windows (`win32`) safe file-open fallback (`lstatSync` + `fstatSync` identity/symlink verification) to `validate-findings.cjs` and `validate-coverage-ledger.cjs` while preserving POSIX `O_NOFOLLOW | O_NONBLOCK`, stored as re-applicable patches in `security-audit/patches/`.
   - Added local scripts (`audit-all.cjs`, read-only-by-default `engine-scanner.cjs`, `engine-scanner.test.cjs`), local `security-audit/README.md`, and moved the Next.js + Supabase boilerplate to `examples/next-supabase-enterprise-engine/`.
   - Added `.github/workflows/sync-cloudflare-security-audit.yml` for PR-gated weekly upstream sync with patch re-application.
+  - Added custom delta handbooks in sibling directory `security-audit-plus/` (`custom — not from Cloudflare/CodeRabbit`) so weekly upstream sync never collides with local extensions.
+
+---
+
+## 4. External Tooling & Methodology References (Not Vendored)
+- **CodeRabbit** (`https://github.com/coderabbitai/skills`, `https://docs.coderabbit.ai/cli`, `https://www.coderabbit.ai/verify`) — Referenced externally for opt-in CLI code review (`coderabbit review --agent`) and hosted PR verification (`@coderabbitai verify`). No CodeRabbit skill files are vendored in this repository; `docs/.coderabbit.yaml` is a custom configuration template (`custom — not from Cloudflare/CodeRabbit`).
+- **Trail of Bits** & **OWASP ASVS 5.0 / CVSS v4.0** — Referenced as methodology and standards inspiration in `security-audit-plus/`.
+- No endorsement by Cloudflare, CodeRabbit, Trail of Bits, OWASP, Supabase, or Proyecto 26 is implied.
 
 ---
 

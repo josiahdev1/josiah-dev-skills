@@ -1,6 +1,8 @@
 # Secrets & Sensitive Data Leaks
 
-> Complements [CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md), [DATA-ISOLATION-AND-LIFECYCLE.md](../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md), and [DIFFERENTIAL-AND-HISTORY.md](DIFFERENTIAL-AND-HISTORY.md).
+> - **Related upstream files:** [../security-audit/CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md), [../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md](../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md)
+> - **Gap filled:** Adds web/mobile client-prefix rules (`NEXT_PUBLIC_*`, `VITE_*`, `EXPO_PUBLIC_*`), `SUPABASE_SERVICE_ROLE_KEY` quarantine, over-fetching/serializer leak checks, and mandatory secret redaction formatting (`first4...last2`, length, `file:line`).
+> - **Origin:** `custom — not from Cloudflare/CodeRabbit`
 
 **Mandatory Redaction Rule:** Never print real secret values in reports, findings, logs, or PRs. Redact every match to show only the **first 4 and last 2 characters**, total length, and `file:line` (e.g., `sk_l...9a (len=32) at src/billing.ts:14`).
 
@@ -38,7 +40,7 @@ export const supabaseAdmin = createClient(
 
 ### Checklist
 - [ ] No `SELECT *` or unprojected ORM `findUnique()` / `findMany()` serialized directly to API responses when tables contain `password_hash`, `mfa_secret`, `reset_token`, `api_key`, or internal admin notes.
-- [ ] Error handlers return sanitized messages and opaque request IDs to clients â€” never `err.stack`, raw SQL errors, or internal file paths.
+- [ ] Error handlers return sanitized messages and opaque request IDs to clients — never `err.stack`, raw SQL errors, or internal file paths.
 - [ ] Debug endpoints (`/api/debug`, `/env`, `/phpinfo`, Swagger/GraphiQL in prod, `APP_DEBUG=true`, Django `DEBUG=True`) are disabled in production.
 - [ ] Logs, analytics, and error trackers (Sentry, Datadog) scrub passwords, session tokens, `Authorization` headers, cookies, and regulated PII.
 - [ ] Cloud/Supabase storage buckets holding private user documents are **private** (not `public: true`) and served only via short-lived signed URLs after authorization.

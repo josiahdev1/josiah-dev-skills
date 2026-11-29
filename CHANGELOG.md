@@ -2,6 +2,22 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [v3.0.0]
+
+### Added
+- `security-audit-plus/` (sync-safe sibling directory outside Cloudflare's weekly `rsync --delete` target):
+  - `GAP-MATRIX.md` mapping all 14 vendored Cloudflare handbooks (`c1c8a8c1471069fb0e188eeaff69b8e8db6564a8`) against 9 custom delta handbooks.
+  - `VARIANT-ANALYSIS.md`, `INSECURE-DEFAULTS.md`, `DIFFERENTIAL-AND-HISTORY.md`, `SUPPLY-CHAIN-AND-CI.md`, `STANDARDS-AND-FALSE-POSITIVE-GATE.md`, `THREAT-MODEL-AND-ATTACK-SURFACE.md`, `SECRETS-AND-DATA-LEAKS.md`, `INJECTION-AUTH-AND-LOGIC.md`, and `PLATFORM-SPECIFIC.md` (each with origin header `custom — not from Cloudflare/CodeRabbit`, delta links to Cloudflare, checklists, vulnerable-vs-safe examples, and grep hints).
+- `docs/.coderabbit.yaml`: schema-validated (`schema.v2.json`) optional CodeRabbit configuration template for severity taxonomy, auth/RLS/tenant isolation, fail-open defaults, secrets, N+1/async races, CI hardening, and UI viewport/keyboard checks.
+- Expanded `security-audit/engine-scanner.cjs` (read-only, pure Node.js, zero dependencies) with 15 stable rule IDs (`SEC-AUTH-001`, `SEC-CI-001`, `SEC-CI-002`, `SEC-SECRET-001`..`004`, `SEC-SQL-001`, `SEC-XSS-001`, `SEC-RLS-001`, `SEC-RATE-001`, `SEC-JWT-001`, `SEC-CORS-001`, `SEC-DEBUG-001`, `SEC-SUPPLY-001`), Shannon-entropy secret detection, `first4...last2` redaction, `--format=text|json|sarif`, `--fail-on=<severity>`, `--ignore-file`, `--out`, and opt-in `--run-tools`.
+- Expanded `security-audit/engine-scanner.test.cjs` with 9 fixture-based self-tests proving rule firing, zero false positives on safe fixtures, redaction across text/JSON/SARIF, baseline suppression, and binary-file skipping.
+- Extended `scripts/validate-skills.cjs` with `README.md` ↔ `index.html` Run A/Run B exact parity validation (after HTML unescaping), `security-audit-plus/` vs `security-audit/` filename collision check, zero-Docker check, and stale-tag (`v2.0.0`) check.
+
+### Changed
+- `SKILL.md`: added external **CodeRabbit** routing row (`coderabbitai/skills`, CLI docs, Agent Mode, Verify) and recommended audit/review order without adding conflicting local `code-review/` or `qa-testing/` skill folders.
+- `README.md` & `index.html`: bumped to `v3.0.0`, kept Run A and Run B word-for-word identical, updated privacy wording for opt-in CodeRabbit hosted review, added the `security-audit-plus/` audit order, opt-in CodeRabbit privacy/secret gate, `findings-extensions.md` sidecar, and PR QA handoff checklist (`@coderabbitai verify` + unverified viewport/keyboard/RLS items).
+- `package.json`, `RELEASING.md`, `THIRD_PARTY_NOTICES.md`, `security-audit/README.md`, and `security-audit/SKILL.md` footer updated for `v3.0.0`.
+
 ## [v2.0.0]
 
 ### Added
