@@ -29,7 +29,9 @@ jobs:
           rm -rf /tmp/upstream-security-audit
           git clone --depth 1 --branch main https://github.com/cloudflare/security-audit-skill.git /tmp/upstream-security-audit
           UPSTREAM_SHA=$(git -C /tmp/upstream-security-audit rev-parse --short HEAD)
+          UPSTREAM_SHA_FULL=$(git -C /tmp/upstream-security-audit rev-parse HEAD)
           echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
+          echo "UPSTREAM_SHA_FULL=${UPSTREAM_SHA_FULL}" >> "$GITHUB_ENV"
 
       - name: Preserve custom Next.js + Supabase companion section from SKILL.md
         run: |
@@ -43,8 +45,9 @@ jobs:
             }
           '
 
-      - name: Sync upstream files into security-audit/ (preserving custom extensions)
+      - name: Sync upstream files into security-audit/ and re-apply local patches
         run: |
+          set -euo pipefail
           if [ -d /tmp/upstream-security-audit/skills/security-audit ]; then
             UPSTREAM_SRC="/tmp/upstream-security-audit/skills/security-audit/"
           else
@@ -55,10 +58,19 @@ jobs:
             --exclude='.git' \
             --exclude='.github' \
             --exclude='templates/' \
+            --exclude='patches/' \
+            --exclude='UPSTREAM_SHA' \
             --exclude='audit-all.cjs' \
             --exclude='engine-scanner.cjs' \
             --exclude='README.md' \
             "$UPSTREAM_SRC" security-audit/
+
+          for patch in security-audit/patches/*.patch; do
+            if [ -f "$patch" ]; then
+              echo "Applying local patch: $patch"
+              git apply --verbose "$patch"
+            fi
+          done
 
           if [ -f /tmp/custom-skill-footer.md ]; then
             node -e '
@@ -72,10 +84,20 @@ jobs:
             '
           fi
 
+          printf '%s\n' "$UPSTREAM_SHA_FULL" > security-audit/UPSTREAM_SHA
+
+      - name: Capture diff summary for PR body
+        run: |
+          {
+            echo "DIFF_SUMMARY<<EOF"
+            git diff --stat security-audit/ || true
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
       - name: Run repository validators and security-audit test suite
         run: node scripts/validate-skills.cjs
 
-      - name: Create Pull Request if upstream changes were detected
+      - name: Create Pull Request if upstream changes were detected (PR-only, no auto-merge)
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -86,16 +108,20 @@ jobs:
           body: |
             Automated weekly sync from [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) (`main` @ `${{ env.UPSTREAM_SHA }}`).
 
-            ### Preserved Local Customizations
-            - `security-audit/templates/` (Next.js + Supabase Enterprise Engine)
-            - `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs`
-            - `security-audit/README.md`
-            - `## Next.js + Supabase Companions & Automation` section in `security-audit/SKILL.md`
-            - All sibling skill directories (`engineering-skills/`, `frontend-design/`, `web-backend-engineering/`, `mobile-engineering/`, `supabase/`, `supabase-postgres-best-practices/`, `supabase-realtime-data/`, `github-writing-templates/`, `github-stacked-prs/`)
+            ### Diff Summary
+            ```text
+            ${{ env.DIFF_SUMMARY }}
+            ```
+
+            ### Preserved Local Customizations & Re-Applied Patches
+            - Local patches in `security-audit/patches/*.patch` re-applied cleanly via `git apply` (Windows `win32` safe file-open fallback in `validate-findings.cjs` and `validate-coverage-ledger.cjs`).
+            - `security-audit/UPSTREAM_SHA` updated to `${{ env.UPSTREAM_SHA_FULL }}`.
+            - `security-audit/audit-all.cjs`, `security-audit/engine-scanner.cjs`, `security-audit/README.md`, and the companion section of `security-audit/SKILL.md`.
+            - All sibling skill directories preserved untouched.
 
             ### Validation
             - `node scripts/validate-skills.cjs` passed on `ubuntu-latest`.
-            - Please review any diffs to `validate-findings.cjs` or `validate-coverage-ledger.cjs` (e.g., Windows `win32` compatibility) before merging.
+            - PR-only workflow: review and merge manually.
           labels: |
             automated-sync
             security-audit
