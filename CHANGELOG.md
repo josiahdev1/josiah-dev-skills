@@ -2,9 +2,10 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
-## [Unreleased]
+## [v2.0.0]
 
 ### Added
+- Added copy-paste Run A / Run B prompts pinned to v2.0.0 and RELEASING.md.
 - `.github/workflows/sync-cloudflare-security-audit.yml`: preserves local Win32 validator patches via `security-audit/patches/*.patch`, records `security-audit/UPSTREAM_SHA`, and includes `git diff --stat` in PR bodies (PR-only, no auto-merge).
 - `security-audit/engine-scanner.test.cjs`: unit tests verifying default read-only behavior, zero secret-value printing, and `--generate-blueprint` opt-in.
 - `frontend-design/references/shadcn-nextjs.md`: conditional `shadcn/ui` + Tailwind CSS v4 reference loaded only when `components.json` / `shadcn/ui` is detected.
