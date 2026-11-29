@@ -204,7 +204,35 @@ When auditing any web, mobile, or API codebase, systematically verify and harden
 - **Headers, CORS, Errors & Dependencies**: Strict CSP/HSTS/`X-Frame-Options`/`X-Content-Type-Options`/`Referrer-Policy`, explicit CORS origin allowlists (never `*` with credentials), sanitized client error responses (no stack traces or raw SQL errors), and dependency advisory/lockfile checks.
 - **Conditional Supabase Security Checks** *(auto-enabled whenever Supabase is detected)*: RLS enabled on every exposed table with strict `USING` and `WITH CHECK` policies, no overly permissive `USING (true)` rules, `SUPABASE_SERVICE_ROLE_KEY` quarantined from client bundles, `SECURITY INVOKER` views/functions, and authorized Storage/Realtime channel filters.
 
-### Companion Skills & Structured `docs/` Reports
+### Finding Template (Required for `docs/reports/FINDINGS_DETAIL.md`)
+Every reported finding must use this structured template:
+
+```markdown
+### [ID] <Title>
+- **Status:** `confirmed` | `needs_validation` | `false_positive`
+- **Confidence:** `high` | `medium` | `low` *(only `confirmed` findings receive severity)*
+- **Affected Location:** `<relative/path/to/file.ext>:<line>`
+- **Evidence Snippet (Redacted):**
+  ```text
+  <minimal source snippet; redact any secret values to prefix + ...[REDACTED]>
+  ```
+- **Preconditions:** <required principal, state, or configuration>
+- **Exploit Scenario:** <concrete step-by-step path from untrusted input to boundary violation>
+- **Suggested Fix:** <smallest effective source change at the last trusted decision point>
+- **Fix Verification (Regression Test):** `<path/to/test-file>` — <test case added or updated once fixed>
+```
+
+### False-Positive Checklist (Run Before Marking `confirmed`)
+Before elevating any candidate to `confirmed`, verify all three checks:
+1. **Reachability:** Is the vulnerable sink actually reachable from an untrusted entrypoint (route, Server Action, webhook, deep link, public RPC)?
+2. **Upstream Controls:** Is there upstream validation, sanitization, auth/RBAC middleware, or Postgres RLS that already blocks the exploit path?
+3. **Production Scope:** Is the code test-only, fixture/seed-only, example/docs code, or dead/unreachable code?
+
+### Fix Verification & Scanner Safety
+- **Regression Test Required:** For every fixed confirmed finding, add or update a focused regression test proving the boundary holds, and record the test path/name in `docs/reports/SECURITY_AUDIT_REPORT.md` and `docs/reports/FINDINGS_DETAIL.md`.
+- **Read-Only Scanner Guarantee:** `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs` never execute target project code, never make network calls, and never print secret values. Always skim `.cjs` scripts before running them, and pass `--read-only` to `engine-scanner.cjs` during read-only audits (`node security-audit/engine-scanner.cjs <target-dir> --read-only`).
+
+### Companion Skills & Structured `docs/reports/` Output
 - Master Router: [../SKILL.md](../SKILL.md)
 - Universal Engineering & App/Edge Boundaries: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
 - Multi-Stack Web & Backend Engineering: [../web-backend-engineering/SKILL.md](../web-backend-engineering/SKILL.md)

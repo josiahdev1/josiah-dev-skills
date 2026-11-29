@@ -30,8 +30,10 @@ const color = {
   dim: (text) => (useColor ? `\x1b[2m${text}\x1b[0m` : text),
 };
 
-// 1. Resolve Target Project Directory
-const rawTarget = process.argv[2] || "..";
+// 1. Resolve Target Project Directory & Flags
+const cliArgs = process.argv.slice(2);
+const readOnly = cliArgs.includes("--read-only") || cliArgs.includes("--dry-run");
+const rawTarget = cliArgs.find((a) => !a.startsWith("-")) || "..";
 const targetDir = path.resolve(process.cwd(), rawTarget);
 
 console.log(color.bold(color.cyan("================================================================================")));
@@ -276,6 +278,18 @@ Execute the migration blueprint defined in \`GENERATED_MIGRATION_BLUEPRINT.md\`:
    npm run audit
    \`\`\`
 `;
+
+if (readOnly) {
+  console.log(`  ${color.cyan("ℹ")} Read-only mode enabled (--read-only): skipped writing TARGET_CODEBASE_ASSESSMENT.md and GENERATED_MIGRATION_BLUEPRINT.md.`);
+  console.log(`  ${color.dim("Stack:")} ${stack.languages.join(", ") || "Unknown"} | ${stack.frameworks.join(", ") || "Unknown"} | ${stack.databases.join(", ") || "None detected"}`);
+  console.log(`  ${color.dim("Models:")} ${stack.models.length} | ${color.dim("Hotspots:")} ${stack.vulnerabilities.length}`);
+  if (stack.vulnerabilities.length > 0) {
+    stack.vulnerabilities.forEach((v, i) => {
+      console.log(`    ${i + 1}. [${v.type}] ${v.file} — ${v.description}`);
+    });
+  }
+  process.exit(0);
+}
 
 fs.writeFileSync(assessmentPath, assessmentContent, "utf8");
 console.log(`  ${color.green("✔")} Created ${color.bold(path.relative(process.cwd(), assessmentPath))}`);
