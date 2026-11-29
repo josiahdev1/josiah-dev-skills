@@ -230,7 +230,7 @@ Before elevating any candidate to `confirmed`, verify all three checks:
 
 ### Fix Verification & Scanner Safety
 - **Regression Test Required:** For every fixed confirmed finding, add or update a focused regression test proving the boundary holds, and record the test path/name in `docs/reports/SECURITY_AUDIT_REPORT.md` and `docs/reports/FINDINGS_DETAIL.md`.
-- **Read-Only Scanner Guarantee:** `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs` never execute target project code, never make network calls, and never print secret values. Always skim `.cjs` scripts before running them, and pass `--read-only` to `engine-scanner.cjs` during read-only audits (`node security-audit/engine-scanner.cjs <target-dir> --read-only`).
+- **Read-Only Scanner Guarantee:** `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs` never execute target project code, never make network calls, and never print secret values. Always skim `.cjs` scripts before running them. `engine-scanner.cjs` is **read-only by default** (`node security-audit/engine-scanner.cjs <target-dir>` writes no files unless `--generate-blueprint` is explicitly passed).
 
 ### Companion Skills & Structured `docs/reports/` Output
 - Master Router: [../SKILL.md](../SKILL.md)
