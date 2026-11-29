@@ -2,6 +2,17 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [v3.0.1]
+
+### Added
+- Vendored verified, MIT-licensed upstream CodeRabbit skills (`autofix/`, `code-review/`, `coderabbit-config/`, `coderabbit-secure/`, `coderabbit-setup/`) pinned via `CODERABBIT_UPSTREAM_SHA` (`f0c27e8b1c8f0bf9e51dd30d55ae4d1effef5071`).
+- `.github/workflows/sync-coderabbit-skills.yml`: PR-gated weekly sync workflow with 40-char SHA-pinned actions, dynamic upstream skill discovery, `engine-scanner.cjs` scan, and risky-instruction flags in PR bodies.
+- `.gitignore`: added `skills-lock.json` and `.agents/`.
+
+### Changed
+- `SKILL.md`, `README.md`, `index.html`, `THIRD_PARTY_NOTICES.md`, `RELEASING.md`, and `package.json`: bumped to `v3.0.1`, wired the 5 synced opt-in CodeRabbit skills into routing and Run A Step 5 (`<skills-dir>/code-review/SKILL.md`), and kept Run A / Run B byte-identical between `README.md` and `index.html`.
+- `scripts/cli.cjs`: includes `security-audit-plus` in `--install` and adds `--with-coderabbit` opt-in flag for the 5 synced CodeRabbit skills.
+
 ## [v3.0.0]
 
 ### Added
