@@ -7,51 +7,45 @@ metadata:
 
 # Web & Backend Engineering Skill
 
-> **Author:** Josiah Danielle Gallenero (**Josiah**)
+Backend-specific engineering rules for **REST, RPC, and GraphQL APIs**, server runtimes (**Node.js/Express/NestJS, Laravel/PHP, Python/FastAPI/Django, ASP.NET Core, Next.js Route Handlers/Server Actions**), and **PostgreSQL / MySQL / MongoDB / SQLite** services.
 
-Stack-agnostic engineering standards for building maintainable, high-throughput, secure web applications and backend services across **Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/Express/NestJS, Python/FastAPI/Django, ASP.NET Core**, and **PostgreSQL / MySQL / MongoDB / Supabase**.
-
----
-
-## 1. Frontend Framework Boundaries (Next.js, React, Vue, Svelte, Astro)
-- **Server vs. Client Isolation**: Keep secrets, privileged database calls, and authorization logic on the server (Next.js Server Components/Actions/Route Handlers, Nuxt server routes, SvelteKit `+page.server.ts`, or dedicated backend APIs). Never leak server-only env vars into client bundles (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`).
-- **Predictable State & Data Fetching**: Separate server-cache state (TanStack Query, SWR, SSR loaders) from ephemeral UI state. Avoid redundant client waterfalls; co-locate data requirements and stream or paginate large views.
-- **Resilient UX**: Handle loading (zero-CLS skeletons), empty, and error states explicitly on every async boundary.
+> For canonical build-time security rules (auth verification, IDOR/BOLA, CSRF, open redirects, SSRF, secret quarantine, SQL parameterization, validation, and migrations), follow [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md).
 
 ---
 
-## 2. Backend & API Architecture (REST, RPC, GraphQL)
-- **Strict Boundary Validation**: Validate and coerce every request body, query param, path param, and webhook payload at the API edge using typed schemas (`Zod`, `Pydantic`, Laravel `FormRequest`, `class-validator`, `FluentValidation`). Reject unknown/mass-assigned fields by default.
-- **Consistent Contracts**: Use clear HTTP status codes, versioned or backward-compatible endpoints, structured error responses (never expose stack traces or raw SQL errors to clients), and idempotency keys on financial or side-effecting writes.
-- **Thin Controllers, Cohesive Services**: Keep HTTP controllers/route handlers focused on auth, validation, and response mapping; place business rules and transactions inside testable service/domain modules.
+## 1. API Contracts & Service Boundaries
+- **Explicit DTOs & Schemas:** Validate request bodies, query params, path params, and webhooks at the API edge and map responses through explicit DTOs so internal fields are never leaked.
+- **Consistent Envelopes & Status Codes:** Return predictable HTTP status codes (`400`/`422` validation, `401` unauthenticated, `403` forbidden, `404` not found, `409` conflict, `429` rate-limited) with sanitized error payloads.
+- **Idempotency & Versioning:** Require idempotency keys on non-idempotent side-effecting writes (payments, emails, order creation) and preserve backward compatibility across API versions.
 
 ---
 
-## 3. Databases & Data Access (PostgreSQL, MySQL, MongoDB, SQLite)
-- Follow build-time SQL/NoSQL parameterization, N+1 prevention, and migration rules in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md) (and [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md) for Postgres).
-- Enforce `NOT NULL`, unique constraints, foreign keys, and check constraints at the database layer, and use cursor/keyset pagination with bounded connection pool timeouts for high-volume endpoints.
+## 2. Databases, Pagination & Connection Pooling
+- Follow canonical SQL/NoSQL parameterization, N+1 prevention, and migration rules in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md) (and [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md) for Postgres).
+- Enforce `NOT NULL`, unique constraints, foreign keys, and check constraints at the database layer.
+- Use cursor/keyset pagination for large collections and configure bounded connection pools and statement/idle timeouts.
 
 ---
 
-## 4. Authentication, Sessions & Web Security
-- Follow canonical build-time rules for server-side auth verification, IDOR/BOLA, CSRF, open redirects, SSRF, and secret quarantine in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md).
-- **Backend-Specific Controls**: Configure explicit CORS origin allowlists (never `*` with credentials), enforce `HttpOnly`/`Secure`/`SameSite` cookie attributes on session cookies, and isolate user file uploads in object storage with MIME/size validation.
+## 3. Backend Security Controls
+- **CORS:** Configure explicit origin allowlists; never combine `Access-Control-Allow-Origin: *` with `Access-Control-Allow-Credentials: true`.
+- **Session Cookies:** Set `HttpOnly`, `Secure`, and `SameSite=Lax` (or `Strict`) on all session cookies.
+- **File Uploads:** Store uploads in isolated object storage (never local web-served directories), validate MIME types/magic bytes and size limits, and serve private assets via short-lived signed URLs.
 
 ---
 
-## 5. Caching, Rate Limiting, Queues & Operations
-- **Caching Strategy**: Cache read-heavy, bounded data at the right layer (HTTP `Cache-Control`/ETag, CDN, Redis, framework data cache) with explicit invalidation keys/tags—never cache personalized or private responses in shared caches.
-- **Rate Limiting & Abuse Control**: Protect auth, search, webhook, and write endpoints with sliding-window or token-bucket rate limits (Redis/Upstash/edge WAF) and request payload size caps.
-- **Background Jobs & Queues**: Offload slow work (emails, PDF/image processing, webhooks, reports) to durable queues (BullMQ, Laravel Queues, Celery, Hangfire, Inngest, `pg_cron`) with retry backoff, dead-letter queues, and idempotent consumers.
-- **Observability & CI/CD**: Emit structured JSON logs with request correlation IDs (redacting tokens/passwords/PII), expose health/readiness endpoints, run automated lint/typecheck/test gates in CI, and deploy with zero-downtime migrations and rollback plans.
+## 4. Caching, Rate Limiting, Queues & Observability
+- **Caching Strategy:** Cache read-heavy, bounded data at the right layer (HTTP `Cache-Control`/ETag, CDN, Redis) with explicit invalidation keys/tags—never cache personalized or private responses in shared caches.
+- **Rate Limiting:** Protect auth, OTP, search, webhook, and write endpoints with sliding-window or token-bucket limits (Redis/Upstash/edge WAF) and strict body-size caps.
+- **Background Jobs & Queues:** Offload slow work (emails, PDF/image processing, webhooks, reports) to durable queues (BullMQ, Laravel Queues, Celery, Hangfire, Inngest, `pg_cron`) with exponential backoff, dead-letter queues, and idempotent consumers.
+- **Observability:** Emit structured JSON logs with request correlation IDs (redacting secrets/PII) and expose liveness/readiness health endpoints.
 
 ---
 
 ## Related Skills
 - Master Router: [../SKILL.md](../SKILL.md)
-- Universal Engineering Standards: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
-- Frontend UI & Design Systems: [../frontend-design/SKILL.md](../frontend-design/SKILL.md)
+- Canonical Engineering & Security Rules: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
 - Mobile Engineering: [../mobile-engineering/SKILL.md](../mobile-engineering/SKILL.md)
 - Supabase Platform & Postgres Best Practices: [../supabase/SKILL.md](../supabase/SKILL.md), [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md)
-- Defensive Security Audit Pipeline: [../security-audit/SKILL.md](../security-audit/SKILL.md)
+- Defensive Security Audit: [../security-audit/SKILL.md](../security-audit/SKILL.md)
 - GitHub PR & Design Doc Workflows: [../github-writing-templates/SKILL.md](../github-writing-templates/SKILL.md)
