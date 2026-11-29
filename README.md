@@ -77,3 +77,5 @@ Using the reports already generated in `docs/reports/` from Run A (with https://
 - **Cloudflare** ([`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill)) — `security-audit`, extended locally with multi-stack website-safety checks and automated validators.
 - **Supabase** ([`supabase/agent-skills`](https://github.com/supabase/agent-skills)) — `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data` (auto-activated when Supabase is used).
 - **Proyecto 26** ([`proyecto26/github-skills`](https://github.com/proyecto26/github-skills)) — `github-writing-templates` and `github-stacked-prs` (MIT).
+
+See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for full license terms and upstream modification details.

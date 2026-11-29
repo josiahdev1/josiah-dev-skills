@@ -1,0 +1,34 @@
+# Third-Party Notices & Modifications
+
+This repository (`josiah-dev-skills`) incorporates and extends open-source agent skills from the following upstream projects. All original copyright notices and license terms are preserved.
+
+---
+
+## 1. Cloudflare — `security-audit-skill`
+- **Upstream Repository:** https://github.com/cloudflare/security-audit-skill
+- **License:** MIT License (see [security-audit/LICENSE](security-audit/LICENSE))
+- **Included Files:** `security-audit/` (6-phase audit methodology, 14 threat vector handbooks, `report-schema.json`, `validate-findings.cjs`, `validate-findings.test.cjs`, `validate-coverage-ledger.cjs`, `validate-coverage-ledger.test.cjs`).
+- **Local Modifications:**
+  - Appended a multi-stack website-safety checklist, finding template, false-positive checklist, fix-verification rule, and companion links to `security-audit/SKILL.md`.
+  - Added Windows (`win32`) safe file-open fallback (`lstatSync` + `fstatSync` identity/symlink verification) to `validate-findings.cjs` and `validate-coverage-ledger.cjs` while preserving POSIX `O_NOFOLLOW | O_NONBLOCK`.
+  - Added local scripts (`audit-all.cjs`, `engine-scanner.cjs` with `--read-only` support), local `security-audit/README.md`, and `security-audit/templates/next-supabase-enterprise-engine/`.
+  - Added `.github/workflows/sync-cloudflare-security-audit.yml` for PR-gated weekly upstream sync.
+
+---
+
+## 2. Supabase — `agent-skills`
+- **Upstream Repository:** https://github.com/supabase/agent-skills
+- **License:** MIT License
+- **Included Files:** `supabase/`, `supabase-postgres-best-practices/`, and the foundation for `supabase-realtime-data/`.
+- **Local Modifications:**
+  - Shortened frontmatter `description` fields for crisp, non-overlapping skill triggering and added `metadata.upstream` attribution plus cross-links to sibling skills.
+  - Generalized `supabase-realtime-data/SKILL.md` for any Next.js + Supabase project with placeholder env vars, authorized Realtime channel/subscription filter rules, `@supabase/ssr` setup, and channel cleanup patterns.
+
+---
+
+## 3. Proyecto 26 — `github-skills`
+- **Upstream Repository:** https://github.com/proyecto26/github-skills
+- **License:** MIT License, Copyright (c) 2026 Proyecto 26 (see [github-writing-templates/LICENSE](github-writing-templates/LICENSE) and [github-stacked-prs/LICENSE](github-stacked-prs/LICENSE))
+- **Included Files:** `github-writing-templates/SKILL.md`, `github-stacked-prs/SKILL.md`, and `LICENSE`.
+- **Local Modifications:**
+  - Added `license: MIT` and `metadata` (`author`, `upstream`) fields to YAML frontmatter. All template content and workflow rules are unchanged.

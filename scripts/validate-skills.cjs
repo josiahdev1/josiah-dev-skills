@@ -34,7 +34,9 @@ function walkFiles(dir, results = []) {
 
 const allFiles = walkFiles(REPO_ROOT);
 
-// 1. Validate SKILL.md frontmatter
+// 1. Validate SKILL.md frontmatter (name, description, and description length bounds)
+const MAX_DESCRIPTION_LENGTH = 600;
+const MAX_ROOT_DESCRIPTION_LENGTH = 260;
 const skillFiles = allFiles.filter((f) => path.basename(f) === "SKILL.md");
 let validFrontmatterCount = 0;
 
@@ -58,12 +60,56 @@ for (const skillFile of skillFiles) {
   }
   if (!descVal) {
     errors.push(`[Frontmatter] Missing or empty 'description' in ${rel}`);
+  } else {
+    const limit = rel === "SKILL.md" ? MAX_ROOT_DESCRIPTION_LENGTH : MAX_DESCRIPTION_LENGTH;
+    if (descVal.length > limit) {
+      errors.push(`[Frontmatter] 'description' in ${rel} is ${descVal.length} chars (limit: ${limit})`);
+    }
   }
   if (nameVal && descVal) {
     validFrontmatterCount++;
   }
 }
-checks.push(`Frontmatter check: ${validFrontmatterCount}/${skillFiles.length} SKILL.md files valid`);
+checks.push(`Frontmatter check: ${validFrontmatterCount}/${skillFiles.length} SKILL.md files valid (length bounds enforced)`);
+
+// 1b. Validate root SKILL.md Routing Matrix references
+const rootSkillPath = path.join(REPO_ROOT, "SKILL.md");
+if (fs.existsSync(rootSkillPath)) {
+  const rootContent = fs.readFileSync(rootSkillPath, "utf8");
+  const matrixSectionMatch = rootContent.match(/## Skill Routing Matrix([\s\S]*?)(?:\r?\n---|\r?\n## |$)/);
+  if (!matrixSectionMatch) {
+    errors.push("[Routing Matrix] Missing '## Skill Routing Matrix' section in root SKILL.md");
+  } else {
+    const matrixLinks = new Set();
+    const matrixLinkRegex = /\[[^\]]+\]\(([^)]+SKILL\.md)\)/g;
+    let mm;
+    while ((mm = matrixLinkRegex.exec(matrixSectionMatch[1])) !== null) {
+      const target = mm[1].trim();
+      matrixLinks.add(target.replace(/\\/g, "/"));
+      const resolved = path.resolve(REPO_ROOT, target);
+      if (!fs.existsSync(resolved)) {
+        errors.push(`[Routing Matrix] Referenced skill does not exist: ${target}`);
+      }
+    }
+    for (const skillFile of skillFiles) {
+      const rel = path.relative(REPO_ROOT, skillFile).replace(/\\/g, "/");
+      if (rel === "SKILL.md") continue;
+      if (!matrixLinks.has(rel)) {
+        errors.push(`[Routing Matrix] Sub-skill not referenced in root SKILL.md routing matrix: ${rel}`);
+      }
+    }
+    checks.push(`Routing matrix check: ${matrixLinks.size} referenced sub-skill(s) verified`);
+  }
+}
+
+// 1c. Validate LICENSE and THIRD_PARTY_NOTICES.md presence
+for (const requiredFile of ["LICENSE", "THIRD_PARTY_NOTICES.md"]) {
+  const full = path.join(REPO_ROOT, requiredFile);
+  if (!fs.existsSync(full) || fs.readFileSync(full, "utf8").trim().length === 0) {
+    errors.push(`[License Hygiene] Missing or empty required file: ${requiredFile}`);
+  }
+}
+checks.push("License check: LICENSE and THIRD_PARTY_NOTICES.md present");
 
 // 2. Validate relative markdown links in SKILL.md and README.md
 const docFiles = allFiles.filter((f) => {
