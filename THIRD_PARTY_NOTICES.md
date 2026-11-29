@@ -6,23 +6,25 @@ This repository (`josiah-dev-skills`) incorporates and extends open-source agent
 
 ## 1. Cloudflare — `security-audit-skill`
 - **Upstream Repository:** https://github.com/cloudflare/security-audit-skill
+- **Tracked Upstream Commit:** see [security-audit/UPSTREAM_SHA](security-audit/UPSTREAM_SHA)
 - **License:** MIT License (see [security-audit/LICENSE](security-audit/LICENSE))
 - **Included Files:** `security-audit/` (6-phase audit methodology, 14 threat vector handbooks, `report-schema.json`, `validate-findings.cjs`, `validate-findings.test.cjs`, `validate-coverage-ledger.cjs`, `validate-coverage-ledger.test.cjs`).
 - **Local Modifications:**
-  - Appended a multi-stack website-safety checklist, finding template, false-positive checklist, fix-verification rule, and companion links to `security-audit/SKILL.md`.
-  - Added Windows (`win32`) safe file-open fallback (`lstatSync` + `fstatSync` identity/symlink verification) to `validate-findings.cjs` and `validate-coverage-ledger.cjs` while preserving POSIX `O_NOFOLLOW | O_NONBLOCK`.
-  - Added local scripts (`audit-all.cjs`, `engine-scanner.cjs` read-only by default, `engine-scanner.test.cjs`), local `security-audit/README.md`, and moved the Next.js + Supabase boilerplate to `examples/next-supabase-enterprise-engine/`.
-  - Added `.github/workflows/sync-cloudflare-security-audit.yml` for PR-gated weekly upstream sync.
+  - Appended a multi-stack website-safety checklist, schema-aligned finding template (`confirmed` / `needs_validation` / `rejected`), false-positive checklist, fix-verification rule, canonical `docs/reports/` mapping, and companion links to `security-audit/SKILL.md`.
+  - Added Windows (`win32`) safe file-open fallback (`lstatSync` + `fstatSync` identity/symlink verification) to `validate-findings.cjs` and `validate-coverage-ledger.cjs` while preserving POSIX `O_NOFOLLOW | O_NONBLOCK`, stored as re-applicable patches in `security-audit/patches/`.
+  - Added local scripts (`audit-all.cjs`, read-only-by-default `engine-scanner.cjs`, `engine-scanner.test.cjs`), local `security-audit/README.md`, and moved the Next.js + Supabase boilerplate to `examples/next-supabase-enterprise-engine/`.
+  - Added `.github/workflows/sync-cloudflare-security-audit.yml` for PR-gated weekly upstream sync with patch re-application.
 
 ---
 
 ## 2. Supabase — `agent-skills`
 - **Upstream Repository:** https://github.com/supabase/agent-skills
-- **License:** MIT License
+- **License:** MIT License (per upstream frontmatter)
+- **TODO (Upstream License File):** Add the verbatim upstream `LICENSE` file from `https://github.com/supabase/agent-skills` into `supabase/`, `supabase-postgres-best-practices/`, and `supabase-realtime-data/` (not written from memory offline).
 - **Included Files:** `supabase/`, `supabase-postgres-best-practices/`, and the foundation for `supabase-realtime-data/`.
 - **Local Modifications:**
   - Shortened frontmatter `description` fields for crisp, non-overlapping skill triggering and added `metadata.upstream` attribution plus cross-links to sibling skills.
-  - Generalized `supabase-realtime-data/SKILL.md` for any Next.js + Supabase project with placeholder env vars, authorized Realtime channel/subscription filter rules, `@supabase/ssr` setup, and channel cleanup patterns.
+  - Generalized `supabase-realtime-data/SKILL.md` for any Next.js + Supabase project with placeholder env vars, authorized Realtime channel/subscription filter rules, `@supabase/ssr` setup, channel cleanup patterns, and pointers to canonical security rules in `engineering-skills/SKILL.md`.
 
 ---
 
