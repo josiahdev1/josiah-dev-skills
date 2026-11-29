@@ -16,6 +16,22 @@ When working on any repository, read this routing guide first and load every sub
 
 > **Conditional Supabase Activation:** Load `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data` **automatically whenever the target project uses Supabase** (e.g., `@supabase/supabase-js`, `@supabase/ssr`, `supabase/config.toml`, or Supabase env vars). They are **never required** on non-Supabase projects.
 
+## Grounded Stack Detection
+
+Inspect repository manifests directly—never guess the stack from memory. For **monorepos** (`package.json` `workspaces`, `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, `apps/*`, `packages/*`), run detection **per workspace/package** and map each workspace to its own stack.
+
+| Signal File / Pattern | Detected Stack / Capability |
+| :--- | :--- |
+| `package.json` (`next`, `react`, `vue`, `svelte`, `@nestjs/core` / `nestjs`, `express`, `expo`, `react-native`) | Next.js, React, Vue, Svelte, NestJS, Express, Expo, or React Native |
+| `composer.json` (`laravel/framework`) | Laravel (PHP) |
+| `pyproject.toml`, `requirements.txt` (`django`, `fastapi`) | Django or FastAPI (Python) |
+| `*.csproj` (`Microsoft.NET.Sdk.Web`, `Microsoft.AspNetCore.*`) | ASP.NET Core (.NET) |
+| `pubspec.yaml` (`flutter`) | Flutter (Dart / Mobile) |
+| `app.json`, `eas.json` (`expo`) | Expo (React Native / Mobile) |
+| `supabase/config.toml`, `@supabase/*` dependencies, Supabase env vars (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) | Supabase (Postgres / Auth / RLS / Storage / Realtime) |
+
+**Mandatory Report Header:** Every `docs/reports/SECURITY_AUDIT_REPORT.md` MUST begin with a `## Detected Stack` section listing each detected stack (and each workspace/package in a monorepo) alongside exact evidence file paths (e.g., `apps/web/package.json`, `supabase/config.toml`).
+
 ## Automatic End-to-End Audit & Remediation Flow
 
 1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load every matching sub-skill from the routing matrix below automatically.
