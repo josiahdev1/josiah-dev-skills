@@ -19,10 +19,10 @@ Install & run https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> (and Clou
 
 1. Pinned Local Install & Script Review: Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder). Install or sync only at the pinned tag/commit SHA above—never pull an unpinned default branch. Skim any `.cjs` script before executing it, and run scanners strictly read-only.
 2. Auto-Detect Stack & Load Skills On Demand: Inspect the workspace directly (handling monorepos per workspace/package) to detect web, mobile, backend, full-stack, and Supabase signals. Read the root `SKILL.md` orchestrator first, then load only the sub-skill `SKILL.md` files needed for the current phase.
-3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `coverage-ledger.json` so work can resume across sessions). Include a **Detected Stack** section with file-path evidence at the top of `docs/reports/SECURITY_AUDIT_REPORT.md`, and write:
-   - `docs/reports/SECURITY_AUDIT_REPORT.md`
-   - `docs/reports/FINDINGS_DETAIL.md`
-   - `docs/reports/NEEDS_VALIDATION.md`
+3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `docs/reports/coverage-ledger.json` so work can resume across sessions). Include a **Detected Stack** section with file-path evidence at the top of `docs/reports/REPORT.md`, and write:
+   - `docs/reports/REPORT.md`
+   - `docs/reports/FINDINGS-DETAIL.md`
+   - `docs/reports/NEEDS-VALIDATION.md`
    Definitions & Redaction Rules:
    - A finding is **confirmed** ONLY if it has a concrete `file:line`, a reachable code path, and a clear exploit scenario.
    - Anything lacking source/local proof is `needs_validation` and must NEVER be auto-fixed.
@@ -40,7 +40,7 @@ Using the reports already generated in `docs/reports/` from Run A (with https://
    - Create a dedicated git branch before editing any code (never commit directly to `main`).
    - Record a baseline of all existing lint, typecheck, test, and build failures BEFORE making any edits.
 2. Fix Confirmed Findings Only:
-   - Read `docs/reports/SECURITY_AUDIT_REPORT.md` and `docs/reports/FINDINGS_DETAIL.md`.
+   - Read `docs/reports/REPORT.md` and `docs/reports/FINDINGS-DETAIL.md`.
    - Fix ONLY **confirmed** security vulnerabilities (concrete `file:line`, reachable code path, clear exploit scenario). **NEVER** auto-fix `NEEDS_VALIDATION` items.
    - **Database safety:** Never apply migrations or alter RLS/policies against a live database—only write local migration files for human review.
    - **UI safety:** No visual or styling changes; minimal component code changes are allowed only when required for a security fix (e.g., preventing XSS).

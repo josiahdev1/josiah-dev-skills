@@ -32,12 +32,12 @@ Inspect repository manifests directly—never guess the stack from memory. For *
 | `app.json`, `eas.json` (`expo`) | Expo (React Native / Mobile) |
 | `supabase/config.toml`, `@supabase/*` dependencies, Supabase env vars (`NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) | Supabase (Postgres / Auth / RLS / Storage / Realtime) |
 
-**Mandatory Report Header:** Every `docs/reports/SECURITY_AUDIT_REPORT.md` MUST begin with a `## Detected Stack` section listing each detected stack (and each workspace/package in a monorepo) alongside exact evidence file paths (e.g., `apps/web/package.json`, `supabase/config.toml`).
+**Mandatory Report Header:** Every `docs/reports/REPORT.md` MUST begin with a `## Detected Stack` section listing each detected stack (and each workspace/package in a monorepo) alongside exact evidence file paths (e.g., `apps/web/package.json`, `supabase/config.toml`).
 
 ## Automatic End-to-End Audit & Remediation Flow
 
 1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load sub-skills on demand for each phase from the routing matrix below.
-2. **Security Audit to `docs/reports/`**: Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, and `docs/reports/NEEDS_VALIDATION.md`.
+2. **Security Audit to `docs/reports/`**: First add `docs/reports/` to the target project's `.gitignore` and verify it is ignored. Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/REPORT.md`, `docs/reports/FINDINGS-DETAIL.md`, and `docs/reports/NEEDS-VALIDATION.md`.
 3. **Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)**: Audit frontend/mobile UI against [frontend-design/SKILL.md](frontend-design/SKILL.md) (and [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) when mobile) and write all findings to `docs/reports/UI_UX_AUDIT_REPORT.md` **strictly without modifying any UI/UX, layout, or styling code**.
 4. **Auto-Fix Security Only & Verify**: Read `docs/reports/`, fix **only** confirmed security vulnerabilities cleanly in source code (leaving UI/UX and styling untouched), verify typecheck/lint/tests/build pass with zero errors, and display both the fixed security issues and the reported UI/UX issues in the final response.
 

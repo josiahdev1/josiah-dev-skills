@@ -204,7 +204,7 @@ When auditing any web, mobile, or API codebase, systematically verify and harden
 - **Headers, CORS, Errors & Dependencies**: Strict CSP/HSTS/`X-Frame-Options`/`X-Content-Type-Options`/`Referrer-Policy`, explicit CORS origin allowlists (never `*` with credentials), sanitized client error responses (no stack traces or raw SQL errors), and dependency advisory/lockfile checks.
 - **Conditional Supabase Security Checks** *(auto-enabled whenever Supabase is detected)*: RLS enabled on every exposed table with strict `USING` and `WITH CHECK` policies, no overly permissive `USING (true)` rules, `SUPABASE_SERVICE_ROLE_KEY` quarantined from client bundles, `SECURITY INVOKER` views/functions, and authorized Storage/Realtime channel filters.
 
-### Finding Template (Required for `docs/reports/FINDINGS_DETAIL.md`)
+### Finding Template (Required for `docs/reports/FINDINGS-DETAIL.md`)
 Every reported finding must use this structured template:
 
 ```markdown
@@ -229,10 +229,19 @@ Before elevating any candidate to `confirmed`, verify all three checks:
 3. **Production Scope:** Is the code test-only, fixture/seed-only, example/docs code, or dead/unreachable code?
 
 ### Fix Verification & Scanner Safety
-- **Regression Test Required:** For every fixed confirmed finding, add or update a focused regression test proving the boundary holds, and record the test path/name in `docs/reports/SECURITY_AUDIT_REPORT.md` and `docs/reports/FINDINGS_DETAIL.md`.
+- **Regression Test Required:** For every fixed confirmed finding, add or update a focused regression test proving the boundary holds, and record the test path/name in `docs/reports/REPORT.md` and `docs/reports/FINDINGS-DETAIL.md`.
 - **Read-Only Scanner Guarantee:** `security-audit/audit-all.cjs` and `security-audit/engine-scanner.cjs` never execute target project code, never make network calls, and never print secret values. Always skim `.cjs` scripts before running them. `engine-scanner.cjs` is **read-only by default** (`node security-audit/engine-scanner.cjs <target-dir>` writes no files unless `--generate-blueprint` is explicitly passed).
 
-### Companion Skills & Structured `docs/reports/` Output
+### Canonical Report Location & Naming Scheme
+- **Output Directory:** `docs/reports/` inside the target repository **only when selected by the user**. Before writing any file there, add `docs/reports/` to the **target project's** `.gitignore` and verify it is ignored (`git check-ignore docs/reports/`), satisfying upstream's write-isolation rule. Otherwise default to an external path (`~/security-audit-skill/<repo-name>/run-<N>`).
+- **Canonical Filenames (aligned with upstream Phase 6):**
+  - `docs/reports/REPORT.md` (executive summary, starting with `## Detected Stack`)
+  - `docs/reports/FINDINGS-DETAIL.md` (per-finding evidence and fixes)
+  - `docs/reports/NEEDS-VALIDATION.md` (unverified hypotheses, never assigned severity)
+  - `docs/reports/findings.json` and `docs/reports/coverage-ledger.json` (validated via `validate-findings.cjs` and `validate-coverage-ledger.cjs`)
+  - `docs/reports/UI_UX_AUDIT_REPORT.md` (separate report-only UI/UX audit; see [../frontend-design/SKILL.md](../frontend-design/SKILL.md))
+
+### Companion Skills & Automation
 - Master Router: [../SKILL.md](../SKILL.md)
 - Universal Engineering & App/Edge Boundaries: [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md)
 - Multi-Stack Web & Backend Engineering: [../web-backend-engineering/SKILL.md](../web-backend-engineering/SKILL.md)
@@ -241,4 +250,3 @@ Before elevating any candidate to `confirmed`, verify all three checks:
 - Postgres RLS Performance, Privileges & Indexing *(when Supabase/Postgres is used)*: [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md)
 - Authorized Realtime Channels & SSR Helpers *(when Supabase Realtime is used)*: [../supabase-realtime-data/SKILL.md](../supabase-realtime-data/SKILL.md)
 - Automated Validation & Scanners: `node security-audit/audit-all.cjs` (runs internal regression tests, `SUPABASE_SERVICE_ROLE_KEY` quarantine scan, `validate-findings.cjs`, and `validate-coverage-ledger.cjs`) and `node security-audit/engine-scanner.cjs <target-dir>`.
-- When repo-local audit reports are requested, write structured Markdown reports in `docs/reports/` (`docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, `docs/reports/NEEDS_VALIDATION.md`) derived strictly from validated `findings.json` and `coverage-ledger.json`, preserving `needs_validation` without assigning severity.
