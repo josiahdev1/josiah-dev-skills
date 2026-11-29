@@ -16,11 +16,11 @@ When working on any repository, read this routing guide first and load every sub
 
 > **Conditional Supabase Activation:** Load `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data` **automatically whenever the target project uses Supabase** (e.g., `@supabase/supabase-js`, `@supabase/ssr`, `supabase/config.toml`, or Supabase env vars). They are **never required** on non-Supabase projects.
 
-## Execution Modes
+## Automatic End-to-End Audit & Remediation Flow
 
-- **`MODE = SECURITY_AUDIT_ONLY` (Default for audits)**: Load [security-audit/SKILL.md](security-audit/SKILL.md) to audit and harden the full system (auth, sessions, OTPs, CSRF, cookies, rate limits, IDOR/RBAC, mass assignment, SQL/NoSQL/command injection, XSS/exports, SSRF/redirects, secrets/client bundles, headers/CORS, error leaks, dependencies) and emit structured `docs/` reports (`docs/SECURITY_AUDIT_REPORT.md`, `docs/FINDINGS_DETAIL.md`, `docs/NEEDS_VALIDATION.md`). Auto-include the Supabase skills if Supabase is detected.
-- **`MODE = FULL_STACK_WITH_SUPABASE`**: Activate `engineering-skills`, `frontend-design`, `web-backend-engineering` (and `mobile-engineering` if mobile), `security-audit`, plus `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data`.
-- **`MODE = FULL_STACK_ANY_STACK`**: Activate `engineering-skills`, `frontend-design`, `web-backend-engineering`, `mobile-engineering` (for mobile apps), `security-audit`, and GitHub workflow skills (`github-writing-templates`, `github-stacked-prs`) for any web/mobile stack—activating Supabase skills only if Supabase is present.
+1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load every matching sub-skill from the routing matrix below automatically.
+2. **Audit to `docs/reports/`**: Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, and `docs/reports/NEEDS_VALIDATION.md`.
+3. **Auto-Fix & Verify**: Read `docs/reports/`, fix every confirmed vulnerability cleanly in source code using the matching engineering, frontend/mobile, backend, and Supabase skills, verify typecheck/lint/tests/build pass with zero errors, and display a clear summary of all fixed issues in the final response.
 
 ---
 
