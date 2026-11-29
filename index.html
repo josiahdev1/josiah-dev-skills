@@ -1,11 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>josiah-dev-skills (v3.0.1) — Modular Agent Skills Suite</title>
-  <meta name="description" content="Modular web, mobile, full-stack, and website security audit skills installed locally on any machine for Antigravity, Codex, OpenCode, Cursor, and Claude Code." />
-  <link rel="canonical" href="https://josiahdev1.github.io/josiah-dev-skills/" />
+  <title>josiah-dev-skills — Audit. Verify. Deploy.</title>
+  <meta name="description" content="Local-first security audits before you deploy. Defensive security checks, stack-aware engineering skills, and CodeRabbit CLI verification for Antigravity, Claude Code, Codex, Cursor, and OpenCode." />
+  <meta name="keywords" content="josiah-dev-skills, AI coding agent skills, security audit, OWASP ASVS 5.0, CodeRabbit CLI, Antigravity, Claude Code, Cursor, OpenCode, Codex, defensive security" />
+  <meta name="author" content="Josiah Danielle Gallenero" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://josiah-dev-skills.vercel.app/" />
+
+  <!-- Favicons & App Icons -->
+  <link rel="icon" type="image/png" href="image/image.png" />
+  <link rel="shortcut icon" type="image/png" href="image/image.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="image/image.png" />
+
+  <!-- Open Graph (Facebook / Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="josiah-dev-skills" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://josiah-dev-skills.vercel.app/" />
+  <meta property="og:title" content="josiah-dev-skills — Audit. Verify. Deploy." />
+  <meta property="og:description" content="Local-first security audits before you deploy. Read-only security checks, stack-aware engineering guardrails, and CodeRabbit CLI verification for AI coding agents." />
+  <meta property="og:image" content="https://josiah-dev-skills.vercel.app/image/image.png" />
+  <meta property="og:image:secure_url" content="https://josiah-dev-skills.vercel.app/image/image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="josiah-dev-skills emblem — Audit. Verify. Deploy." />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="josiah-dev-skills — Audit. Verify. Deploy." />
+  <meta name="twitter:description" content="Local-first security audits before you deploy. Read-only security checks, stack-aware engineering guardrails, and CodeRabbit CLI verification for AI coding agents." />
+  <meta name="twitter:image" content="https://josiah-dev-skills.vercel.app/image/image.png" />
+  <meta name="twitter:image:alt" content="josiah-dev-skills emblem — Audit. Verify. Deploy." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      "name": "josiah-dev-skills",
+      "alternateName": "josiah-dev-skills — Audit. Verify. Deploy.",
+      "version": "3.0.1",
+      "description": "Local-first security audits before you deploy. Defensive security checks, stack-aware engineering skills, and CodeRabbit CLI verification for Antigravity, Claude Code, Codex, Cursor, and OpenCode.",
+      "url": "https://josiah-dev-skills.vercel.app/",
+      "codeRepository": "https://github.com/josiahdev1/josiah-dev-skills",
+      "license": "https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/LICENSE",
+      "image": "https://josiah-dev-skills.vercel.app/image/image.png",
+      "author": {
+        "@type": "Person",
+        "name": "Josiah Danielle Gallenero"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cross-platform"
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,193 +73,242 @@
       --color-foreground: var(--fg);
       --color-muted: var(--fg-muted);
       --color-border: var(--border);
+      --color-border-strong: var(--border-strong);
       --color-primary: var(--primary);
       --color-primary-foreground: var(--primary-fg);
       --color-accent-bg: var(--accent-bg);
+      --color-accent-border: var(--accent-border);
       --color-accent-fg: var(--accent-fg);
-      --color-warn-bg: var(--warn-bg);
-      --color-warn-border: var(--warn-border);
-      --color-warn-fg: var(--warn-fg);
     }
 
     :root {
-      --bg: oklch(0.985 0.003 95);
-      --surface: oklch(1 0 0);
-      --surface-subtle: oklch(0.962 0.004 95);
-      --fg: oklch(0.18 0.012 255);
-      --fg-muted: oklch(0.42 0.014 255);
-      --border: oklch(0.87 0.008 255);
-      --primary: oklch(0.24 0.02 255);
-      --primary-fg: oklch(0.985 0 0);
-      --accent-bg: oklch(0.94 0.028 168);
-      --accent-fg: oklch(0.3 0.07 168);
-      --warn-bg: oklch(0.97 0.024 85);
-      --warn-border: oklch(0.82 0.075 75);
-      --warn-fg: oklch(0.32 0.075 65);
+      color-scheme: dark;
+      --bg: oklch(0.135 0.004 260);
+      --surface: oklch(0.175 0.005 260);
+      --surface-subtle: oklch(0.21 0.006 260);
+      --fg: oklch(0.96 0.003 260);
+      --fg-muted: oklch(0.73 0.007 260);
+      --border: oklch(0.28 0.007 260);
+      --border-strong: oklch(0.41 0.009 260);
+      --primary: oklch(0.955 0.003 260);
+      --primary-fg: oklch(0.135 0.004 260);
+      --accent-bg: oklch(0.22 0.03 162);
+      --accent-border: oklch(0.39 0.065 162);
+      --accent-fg: oklch(0.84 0.095 162);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: oklch(0.145 0.008 255);
-        --surface: oklch(0.185 0.01 255);
-        --surface-subtle: oklch(0.22 0.012 255);
-        --fg: oklch(0.955 0.006 255);
-        --fg-muted: oklch(0.74 0.01 255);
-        --border: oklch(0.31 0.014 255);
-        --primary: oklch(0.93 0.01 255);
-        --primary-fg: oklch(0.16 0.01 255);
-        --accent-bg: oklch(0.26 0.04 168);
-        --accent-fg: oklch(0.86 0.06 168);
-        --warn-bg: oklch(0.23 0.03 75);
-        --warn-border: oklch(0.45 0.07 75);
-        --warn-fg: oklch(0.91 0.05 80);
-      }
+    /* Clean CSS 3D isometric fallback when WebGL is unavailable */
+    .css-3d-fallback {
+      perspective: 950px;
+    }
+
+    .css-3d-stack {
+      transform-style: preserve-3d;
+      transform: rotateX(58deg) rotateZ(-36deg);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
-<body class="bg-background text-foreground font-sans antialiased selection:bg-accent-bg selection:text-accent-fg">
-  <a
-    href="#main"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-primary focus:px-4 focus:text-sm focus:font-medium focus:text-primary-foreground"
-  >
-    Skip to main content
-  </a>
-
-  <header class="border-b border-border bg-surface">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <div class="flex min-w-0 items-center gap-2.5">
-        <a
-          href="#main"
-          class="inline-flex min-h-11 items-center text-base font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          josiah-dev-skills
-        </a>
-        <span class="inline-flex items-center rounded border border-border bg-surface-subtle px-2 py-0.5 font-mono text-xs font-medium text-muted">
-          v3.0.1
-        </span>
-      </div>
-
-      <nav aria-label="Primary" class="flex flex-wrap items-center gap-1 sm:gap-2">
-        <a
-          href="#run-a"
-          class="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          Run A
-        </a>
-        <a
-          href="#run-b"
-          class="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          Run B
-        </a>
-        <a
-          href="#skills"
-          class="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          Skills
-        </a>
-        <a
-          href="#credits"
-          class="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-muted transition-colors hover:bg-surface-subtle hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          Credits
-        </a>
-        <a
-          href="https://github.com/josiahdev1/josiah-dev-skills"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex min-h-11 items-center rounded-md border border-border bg-surface px-3 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          GitHub
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main" class="mx-auto max-w-4xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-    <section aria-labelledby="page-title" class="space-y-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center rounded border border-border bg-accent-bg px-2.5 py-1 font-mono text-xs font-medium text-accent-fg">
-          Local-first &middot; No Docker
-        </span>
-        <span class="inline-flex items-center rounded border border-border bg-surface-subtle px-2.5 py-1 font-mono text-xs font-medium text-muted">
-          Pinned tag: v3.0.1
-        </span>
-      </div>
-
-      <h1 id="page-title" class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        Modular engineering &amp; security audit skills for AI coding agents
-      </h1>
-
-      <p class="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-        Works with any AI coding agent that can read files, edit files, and run shell commands:
-        <strong class="font-medium text-foreground">Antigravity, Codex, OpenCode, Cursor, Claude Code</strong>,
-        and similar. Automatically detects web, mobile, backend, full-stack, and Supabase stacks directly from your
-        project. A plain chat website cannot clone repos or scan your project, so it will not work there.
-      </p>
-
-      <div class="grid gap-4 pt-2 sm:grid-cols-2">
-        <div class="rounded-lg border border-border bg-surface p-4 sm:p-5">
-          <h2 class="text-sm font-semibold text-foreground">Before you start</h2>
-          <ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
-            <li>Install <code class="rounded bg-surface-subtle px-1 py-0.5 font-mono text-xs text-foreground">git</code> and Node.js 18 or newer.</li>
-            <li>Open your project in your agent's workspace.</li>
-            <li>Commit or back up your work first.</li>
-            <li>Local audits stay on your machine by default and write reports to <code class="rounded bg-surface-subtle px-1 py-0.5 font-mono text-xs text-foreground">docs/reports/</code>. Optional CodeRabbit CLI/PR review is <strong class="font-medium text-foreground">opt-in only</strong> (default: NO) and sends code to CodeRabbit's hosted service when approved.</li>
-          </ul>
-        </div>
-
-        <div class="rounded-lg border border-border bg-surface p-4 sm:p-5">
-          <h2 class="text-sm font-semibold text-foreground">How it works</h2>
-          <ol class="mt-2.5 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
-            <li>Copy <strong class="font-medium text-foreground">Run A</strong> and paste it into your agent. It only reads your code and writes reports.</li>
-            <li>Read the reports in <code class="rounded bg-surface-subtle px-1 py-0.5 font-mono text-xs text-foreground">docs/reports/</code> yourself.</li>
-            <li>If you agree with the findings, copy <strong class="font-medium text-foreground">Run B</strong> in the same project folder to fix only confirmed security issues on a new branch.</li>
-          </ol>
-        </div>
-      </div>
-
-      <div role="note" class="rounded-lg border border-warn-border bg-warn-bg px-4 py-3 text-sm leading-relaxed text-warn-fg">
-        <strong class="font-semibold">Warning:</strong>
-        <code class="rounded bg-surface/60 px-1 py-0.5 font-mono text-xs">docs/reports/</code> lists your project's
-        vulnerabilities. Never commit it or share it publicly.
-      </div>
-    </section>
-
-    <section id="run-a" aria-labelledby="run-a-heading" class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h2 id="run-a-heading" class="text-lg font-semibold tracking-tight text-foreground">
-            Run A: Audit &amp; Reports Only
-          </h2>
-          <p class="text-sm text-muted">
-            Read-only on application source code. Writes security, optional CodeRabbit &amp; UI/UX reports to <code class="font-mono text-xs text-foreground">docs/reports/</code>.
+<body class="h-dvh w-full overflow-hidden bg-background text-foreground font-sans antialiased selection:bg-accent-bg selection:text-accent-fg">
+  <main class="mx-auto flex h-full w-full max-w-[1440px] items-center px-6 py-4 sm:px-10 sm:py-6 lg:px-14">
+    <div class="grid w-full items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+      <!-- Left: Concise App Intro & GitHub CTA -->
+      <section aria-labelledby="hero-title" class="min-w-0 space-y-3.5 sm:space-y-4 lg:col-span-5">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <img
+              src="image/image.png"
+              alt="josiah-dev-skills emblem"
+              width="36"
+              height="36"
+              class="h-9 w-9 shrink-0 rounded-lg border border-border object-cover"
+            />
+            <span class="inline-flex items-center rounded border border-border bg-surface px-2.5 py-1 font-mono text-xs font-medium text-foreground">
+              josiah-dev-skills
+            </span>
+            <span class="inline-flex items-center rounded border border-accent-border bg-accent-bg px-2.5 py-1 font-mono text-xs font-medium text-accent-fg">
+              Audit. Verify. Deploy.
+            </span>
+            <span class="inline-flex items-center rounded border border-border bg-surface px-2 py-1 font-mono text-xs text-muted">
+              v3.0.1
+            </span>
+          </div>
+          <p class="font-mono text-xs text-muted">
+            01 Codebase <span aria-hidden="true" class="text-accent-fg">&rarr;</span> 02 Audit <span aria-hidden="true" class="text-accent-fg">&rarr;</span> 03 AI Agent
           </p>
         </div>
 
-        <button
-          type="button"
-          data-copy-target="prompt-run-a"
-          class="copy-btn inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <span>Copy Run A</span>
-        </button>
+        <div class="space-y-2.5 sm:space-y-3">
+          <h1 id="hero-title" class="text-xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[2.45rem] xl:text-[2.7rem] lg:leading-[1.12]">
+            Local-first security audits before you deploy.
+          </h1>
+          <p class="max-w-xl text-xs leading-relaxed text-muted sm:text-sm lg:text-base">
+            <strong class="font-medium text-foreground">josiah-dev-skills</strong> auto-detects project stacks, runs read-only Cloudflare + Trail of Bits&ndash;inspired security audits, and pairs with opt-in CodeRabbit CLI verification for Antigravity, Claude Code, Codex, Cursor, and OpenCode.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a
+            href="https://github.com/josiahdev1/josiah-dev-skills"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 text-xs font-medium text-primary-foreground transition-transform active:scale-95 hover:opacity-90 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span>Open on GitHub</span>
+            <span aria-hidden="true" class="font-mono text-xs">&#8599;</span>
+          </a>
+          <button
+            id="btn-open-prompts"
+            type="button"
+            class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-border bg-surface px-4 text-xs font-medium text-foreground transition-colors active:scale-95 hover:border-border-strong hover:bg-surface-subtle sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Copy Run A / Run B
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 font-mono text-xs text-muted">
+          <span>Read-only Run A</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Branch-isolated Run B</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Node.js 18+</span>
+        </div>
+      </section>
+
+      <!-- Right: Interactive Three.js PBR 3-Layer Trust Architecture -->
+      <section aria-label="Interactive 3D 3-layer trust architecture" class="min-w-0 lg:col-span-7">
+        <div class="relative flex h-[21rem] max-h-[calc(100dvh-3rem)] w-full flex-col overflow-hidden rounded-xl border border-border bg-surface sm:h-[26rem] lg:h-[36rem] xl:h-[39rem]">
+          <!-- Top viewport bar -->
+          <div class="relative z-10 flex items-center justify-between gap-2 border-b border-border bg-surface/95 px-3 py-1.5 font-mono text-xs">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="truncate text-foreground">3-Layer Trust Architecture</span>
+              <span class="hidden text-muted sm:inline">&middot; Drag to orbit</span>
+            </div>
+            <button
+              id="btn-explode"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex min-h-9 shrink-0 cursor-pointer items-center rounded border border-border bg-surface-subtle px-2.5 font-mono text-xs font-medium text-foreground transition-colors active:scale-95 hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Explode
+            </button>
+          </div>
+
+          <!-- 3D WebGL Canvas Stage -->
+          <div class="relative flex-1 w-full bg-background/40">
+            <canvas
+              id="purpose-3d-canvas"
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full cursor-grab touch-none active:cursor-grabbing"
+            ></canvas>
+
+            <!-- CSS 3D Isometric Fallback (hidden automatically when WebGL initializes) -->
+            <div
+              id="purpose-3d-fallback"
+              aria-hidden="true"
+              class="css-3d-fallback absolute inset-0 flex items-center justify-center"
+            >
+              <div class="css-3d-stack relative h-32 w-32 sm:h-40 sm:w-40">
+                <div class="absolute inset-0 rounded border border-border-strong bg-surface-subtle/75" style="transform: translateZ(-36px);"></div>
+                <div class="absolute inset-0 rounded border border-accent-border bg-accent-bg/55" style="transform: translateZ(0px);"></div>
+                <div class="absolute inset-4 rounded border border-primary/80 bg-surface/90" style="transform: translateZ(38px);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact 1-line dynamic readout (no layout shift) -->
+          <div class="relative z-10 flex items-center justify-between gap-2 border-t border-border bg-background/80 px-3 py-1.5 font-mono text-xs">
+            <p id="layer-readout" aria-live="polite" class="truncate text-muted">
+              <span class="text-accent-fg">02 Audit</span> &mdash; Read-only scanner + Cloudflare 6-phase + delta gates filter unverified paths.
+            </p>
+            <span id="stage-mode" class="hidden shrink-0 text-muted sm:inline">WebGL PBR</span>
+          </div>
+
+          <!-- Interactive Layer Tabs -->
+          <div role="group" aria-label="Select architecture layer" class="relative z-10 grid grid-cols-3 divide-x divide-border border-t border-border bg-surface">
+            <button
+              type="button"
+              data-layer="0"
+              aria-pressed="false"
+              class="layer-tab flex min-h-11 cursor-pointer flex-col items-center justify-center px-2 py-1.5 font-mono text-xs transition-colors active:scale-95 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary"
+            >
+              <span class="text-muted">01</span>
+              <span class="font-medium text-foreground">Codebase</span>
+            </button>
+            <button
+              type="button"
+              data-layer="1"
+              aria-pressed="true"
+              class="layer-tab flex min-h-11 cursor-pointer flex-col items-center justify-center bg-accent-bg/45 px-2 py-1.5 font-mono text-xs transition-colors active:scale-95 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary"
+            >
+              <span class="text-accent-fg">02</span>
+              <span class="font-medium text-foreground">Audit</span>
+            </button>
+            <button
+              type="button"
+              data-layer="2"
+              aria-pressed="false"
+              class="layer-tab flex min-h-11 cursor-pointer flex-col items-center justify-center px-2 py-1.5 font-mono text-xs transition-colors active:scale-95 hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-primary"
+            >
+              <span class="text-muted">03</span>
+              <span class="font-medium text-foreground">AI Agent</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Compact Run A / Run B Prompt Modal (keeps hero 100% single-screen & non-scrollable) -->
+  <div
+    id="prompt-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="prompt-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-background/85 p-4 backdrop-blur-xs"
+  >
+    <div class="flex max-h-[86dvh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-border bg-surface">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-subtle px-4 py-3">
+        <div class="flex items-center gap-2">
+          <h2 id="prompt-modal-title" class="text-sm font-semibold text-foreground">Run A / Run B Prompts</h2>
+          <span class="rounded border border-border bg-background px-2 py-0.5 font-mono text-xs text-muted">v3.0.1</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div role="group" aria-label="Select prompt" class="inline-flex rounded-md border border-border bg-background p-0.5">
+            <button type="button" data-modal-tab="a" aria-pressed="true" class="modal-tab inline-flex min-h-9 cursor-pointer items-center rounded bg-primary px-3 text-xs font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Run A
+            </button>
+            <button type="button" data-modal-tab="b" aria-pressed="false" class="modal-tab inline-flex min-h-9 cursor-pointer items-center rounded px-3 text-xs font-medium text-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              Run B
+            </button>
+          </div>
+          <button
+            id="btn-copy-active-prompt"
+            type="button"
+            class="inline-flex min-h-9 cursor-pointer items-center rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Copy Run A
+          </button>
+          <button
+            id="btn-close-prompts"
+            type="button"
+            aria-label="Close prompt dialog"
+            class="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center rounded-md border border-border bg-background font-mono text-xs text-muted hover:border-border-strong hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            &times;
+          </button>
+        </div>
       </div>
 
-      <div class="overflow-hidden rounded-lg border border-border bg-surface">
-        <div class="flex items-center justify-between border-b border-border bg-surface-subtle px-4 py-2 text-xs text-muted">
-          <span class="font-mono">prompt · run-a · v3.0.1</span>
-          <span class="font-mono">README.md exact sync</span>
-        </div>
-        <pre class="max-h-96 overflow-auto p-4 font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap break-words"><code id="prompt-run-a">Run the josiah-dev-skills audit on this project. Do NOT modify any application source code, UI, styles, or config. The only changes allowed are creating files in docs/reports/ and adding docs/reports/ to this project's .gitignore (create the file if it does not exist).
+      <div class="flex-1 overflow-auto p-4">
+        <pre data-modal-panel="a" class="font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap break-words"><code id="prompt-run-a">Run the josiah-dev-skills audit on this project. Do NOT modify any application source code, UI, styles, or config. The only changes allowed are creating files in docs/reports/ and adding docs/reports/ to this project's .gitignore (create the file if it does not exist).
 
 1. INSTALL (pinned): Clone https://github.com/josiahdev1/josiah-dev-skills into your agent skills folder, preferably a global skills folder or any folder outside this project. If your agent only supports a project-level folder (.agent/skills, .claude/skills, .agents/skills, .cursor/skills), use it, but keep it out of this project's git by adding its path to .git/info/exclude (not .gitignore). Check out tag v3.0.1 and verify with `git describe --tags --exact-match`. If an existing install is not exactly v3.0.1, replace it. If you cannot confirm exactly v3.0.1, STOP and ask me. Never commit the skills folder. Skim any .cjs script before running it. Below, &lt;skills-dir&gt; means the folder you cloned into.
 
@@ -227,35 +328,8 @@
 6. UI/UX AUDIT (report-only): Run `node &lt;skills-dir&gt;/frontend-design/scripts/ui-ux-scan.cjs &lt;this-project&gt;` (read-only by default). A scanner hit is not a finding until you verify it in the source. Complete &lt;skills-dir&gt;/frontend-design/docs/ui-ux-audit/CHECKLIST.md, use HOW_TO_FIND.md to verify issues, and write docs/reports/UI_UX_AUDIT_REPORT.md using REPORT_TEMPLATE.md. List runtime checks (keyboard walkthrough, 320/390/768/1440px viewports, zoom, contrast, screen reader) as needs_validation with exact steps for me. Do not start the app unless I say so. Strictly read-only on UI code.
 
 7. QA HANDOFF &amp; SUMMARY: Do NOT claim to have run QA locally. Print a QA handoff checklist for me covering CodeRabbit Verify (`@coderabbitai verify` on a PR, hosted public beta) and explicitly mark 320/390/768/1440px viewports, keyboard navigation, and Supabase RLS cross-tenant isolation tests as "unverified in CodeRabbit Verify". Summarize the detected stack, confirmed security findings, needs_validation items, CodeRabbit status, UI/UX findings, anything not inspected, and the report file paths. Remind me not to commit or share docs/reports/.</code></pre>
-      </div>
-    </section>
 
-    <section id="run-b" aria-labelledby="run-b-heading" class="space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="min-w-0">
-          <h2 id="run-b-heading" class="text-lg font-semibold tracking-tight text-foreground">
-            Run B: Fix Confirmed Security Issues Only
-          </h2>
-          <p class="text-sm text-muted">
-            Run after reading the Run A reports. Works on a new local branch, fixes only <code class="font-mono text-xs text-foreground">confirmed</code> findings, and adds regression tests.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          data-copy-target="prompt-run-b"
-          class="copy-btn inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          <span>Copy Run B</span>
-        </button>
-      </div>
-
-      <div class="overflow-hidden rounded-lg border border-border bg-surface">
-        <div class="flex items-center justify-between border-b border-border bg-surface-subtle px-4 py-2 text-xs text-muted">
-          <span class="font-mono">prompt · run-b · v3.0.1</span>
-          <span class="font-mono">README.md exact sync</span>
-        </div>
-        <pre class="max-h-96 overflow-auto p-4 font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap break-words"><code id="prompt-run-b">Fix the confirmed security issues from my Run A reports in this project, using josiah-dev-skills tag v3.0.1.
+        <pre data-modal-panel="b" class="hidden font-mono text-xs leading-relaxed text-foreground whitespace-pre-wrap break-words"><code id="prompt-run-b">Fix the confirmed security issues from my Run A reports in this project, using josiah-dev-skills tag v3.0.1.
 
 1. CHECK INPUTS (do not skip any check):
    - If docs/reports/findings.json or docs/reports/REPORT.md is missing, STOP and tell me to run Run A first. Do not re-audit.
@@ -275,228 +349,657 @@
 
 5. SUMMARY &amp; HANDOFF: Show (a) each fixed finding with commit SHA, file paths, and regression test, (b) findings you did not fix and why (including stale ones), (c) failures remaining versus the baseline, (d) migration files I need to review, (e) the UI/UX issues from docs/reports/UI_UX_AUDIT_REPORT.md for me to handle separately, and (f) the optional CodeRabbit handoff commands for me to run myself (do NOT run them unless I explicitly opt in): `coderabbit review --agent --base &lt;branch&gt;` locally after pushing/reviewing, and the PR comment `@coderabbitai verify` (noting that 320/390/768/1440px viewports, keyboard navigation, and Supabase RLS cross-tenant isolation tests are unverified in CodeRabbit Verify).</code></pre>
       </div>
+    </div>
+  </div>
 
-      <div class="rounded-lg border border-border bg-surface p-4 sm:p-5">
-        <h3 class="text-sm font-semibold text-foreground">If the agent stops</h3>
-        <p class="mt-1 text-sm text-muted">Stopping is expected in these cases. It is the safety check working, not a bug.</p>
-        <ul class="mt-2.5 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted">
-          <li><strong class="font-medium text-foreground">Stops at the version check:</strong> the release tag <code class="font-mono text-xs text-foreground">v3.0.1</code> could not be confirmed. Make sure you have internet access for the clone and that the agent checked out tag <code class="font-mono text-xs text-foreground">v3.0.1</code>, then tell it to continue.</li>
-          <li><strong class="font-medium text-foreground">Run B says "run Run A first":</strong> the reports are not in this project folder. Run A and Run B must run in the same project, on the same computer.</li>
-          <li><strong class="font-medium text-foreground">Run B says the reports failed validation or are out of date:</strong> run Run A again, then Run B.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="skills" aria-labelledby="skills-heading" class="space-y-3">
-      <div>
-        <h2 id="skills-heading" class="text-lg font-semibold tracking-tight text-foreground">
-          Included Skills
-        </h2>
-        <p class="text-sm text-muted">
-          Loaded on demand per phase. Supabase skills activate automatically only when Supabase is detected.
-        </p>
-      </div>
-
-      <div class="overflow-x-auto rounded-lg border border-border bg-surface">
-        <table class="w-full border-collapse text-left text-sm">
-          <thead>
-            <tr class="border-b border-border bg-surface-subtle text-xs font-semibold text-muted">
-              <th scope="col" class="px-4 py-3">Skill</th>
-              <th scope="col" class="px-4 py-3">Focus</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-border text-sm">
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">SKILL.md</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Master orchestrator (<code class="font-mono text-xs text-foreground">josiah-dev-skills</code>), grounded stack routing &amp; audit order</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/engineering-skills/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">engineering-skills</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Full-stack architecture, canonical build-time security boundaries, validation, testing &amp; CI/CD</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/frontend-design/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">frontend-design</a>
-              </td>
-              <td class="px-4 py-3 text-muted">UI/UX craft, WCAG accessibility, responsive layouts, conditional Tailwind v4 / <code class="font-mono text-xs text-foreground">shadcn/ui</code> &amp; report-only UI/UX scanner</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/web-backend-engineering/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">web-backend-engineering</a>
-              </td>
-              <td class="px-4 py-3 text-muted">APIs, auth/sessions, rate limiting, caching, queues &amp; multi-stack backend engineering</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/mobile-engineering/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">mobile-engineering</a>
-              </td>
-              <td class="px-4 py-3 text-muted">React Native/Expo, Flutter, iOS/Android, offline/local state, permissions, hardware &amp; builds</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/security-audit/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">security-audit</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Cloudflare-driven 6-phase security audit, 14 upstream handbooks, read-only scanner &amp; <code class="font-mono text-xs text-foreground">docs/reports/</code> output</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/security-audit-plus/GAP-MATRIX.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">security-audit-plus</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Sync-safe delta handbooks: variant analysis, fail-open audit, Git history, CI supply chain, ASVS 5.0 / CVSS v4.0 gate &amp; stack checklists</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/coderabbitai/skills" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">CodeRabbit (synced, opt-in)</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Synced from <code class="font-mono text-xs text-foreground">coderabbitai/skills</code> (MIT): <code class="font-mono text-xs text-foreground">code-review</code>, <code class="font-mono text-xs text-foreground">autofix</code>, <code class="font-mono text-xs text-foreground">coderabbit-secure</code>, <code class="font-mono text-xs text-foreground">coderabbit-config</code>, <code class="font-mono text-xs text-foreground">coderabbit-setup</code> + <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/docs/.coderabbit.yaml" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-4">docs/.coderabbit.yaml</a> <em class="text-foreground">(opt-in only — sends code to CodeRabbit's hosted service)</em></td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/supabase/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">supabase</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Supabase Auth, RLS/Storage security, CLI, MCP &amp; migrations <em class="text-foreground">(auto-activated when Supabase is used)</em></td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/supabase-postgres-best-practices/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">supabase-postgres-best-practices</a>
-              </td>
-              <td class="px-4 py-3 text-muted">30+ Postgres indexing, RLS performance, pooling &amp; query rules <em class="text-foreground">(auto-activated when Supabase/Postgres is used)</em></td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/supabase-realtime-data/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">supabase-realtime-data</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Authorized Realtime channels, subscription filters &amp; <code class="font-mono text-xs text-foreground">@supabase/ssr</code> <em class="text-foreground">(auto-activated when Realtime is used)</em></td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/github-writing-templates/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">github-writing-templates</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Concise PR descriptions, TDDs/RFCs, bug reports &amp; tickets</td>
-            </tr>
-            <tr>
-              <td class="px-4 py-3 align-top font-mono text-xs whitespace-nowrap">
-                <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/github-stacked-prs/SKILL.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">github-stacked-prs</a>
-              </td>
-              <td class="px-4 py-3 text-muted">Stacked PR workflow using <code class="font-mono text-xs text-foreground">gh-stack</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <footer id="credits" aria-labelledby="credits-heading" class="border-t border-border pt-8 pb-6 space-y-4">
-      <h2 id="credits-heading" class="text-lg font-semibold tracking-tight text-foreground">
-        Credits &amp; Attribution
-      </h2>
-
-      <ul class="space-y-2 text-sm leading-relaxed text-muted">
-        <li>
-          <strong class="font-medium text-foreground">Josiah (Josiah Danielle Gallenero)</strong> —
-          <code class="font-mono text-xs text-foreground">engineering-skills</code>,
-          <code class="font-mono text-xs text-foreground">frontend-design</code>,
-          <code class="font-mono text-xs text-foreground">web-backend-engineering</code>,
-          <code class="font-mono text-xs text-foreground">mobile-engineering</code>,
-          <code class="font-mono text-xs text-foreground">security-audit-plus</code>,
-          <code class="font-mono text-xs text-foreground">docs/.coderabbit.yaml</code>, and the
-          <code class="font-mono text-xs text-foreground">josiah-dev-skills</code> orchestrator.
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">Cloudflare</strong>
-          (<a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">cloudflare/security-audit-skill</a>) —
-          <code class="font-mono text-xs text-foreground">security-audit</code> trusted base, extended locally with multi-stack scanners, validators, and sync-safe delta handbooks in <code class="font-mono text-xs text-foreground">security-audit-plus/</code>.
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">Trail of Bits</strong> — research methodology inspiration (variant analysis and invariant-driven auditing).
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">OWASP ASVS 5.0</strong> — application security verification standard reference.
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">Supabase</strong>
-          (<a href="https://github.com/supabase/agent-skills" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">supabase/agent-skills</a>) —
-          <code class="font-mono text-xs text-foreground">supabase</code>,
-          <code class="font-mono text-xs text-foreground">supabase-postgres-best-practices</code>, and
-          <code class="font-mono text-xs text-foreground">supabase-realtime-data</code> (auto-activated when Supabase is used).
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">Proyecto 26</strong>
-          (<a href="https://github.com/proyecto26/github-skills" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">proyecto26/github-skills</a>) —
-          <code class="font-mono text-xs text-foreground">github-writing-templates</code> and
-          <code class="font-mono text-xs text-foreground">github-stacked-prs</code> (MIT).
-        </li>
-        <li>
-          <strong class="font-medium text-foreground">CodeRabbit</strong>
-          (<a href="https://github.com/coderabbitai/skills" target="_blank" rel="noopener noreferrer" class="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">coderabbitai/skills</a>) —
-          synced MIT-licensed CLI review skills (opt-in only; sends code to CodeRabbit's hosted service).
-        </li>
-      </ul>
-
-      <p class="text-xs text-muted">
-        <em>No endorsement by Cloudflare, Trail of Bits, OWASP, Supabase, Proyecto 26, or CodeRabbit is implied.</em>
-      </p>
-
-      <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-muted">
-        <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/LICENSE" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">LICENSE (MIT)</a>
-        <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">THIRD_PARTY_NOTICES.md</a>
-        <a href="https://github.com/josiahdev1/josiah-dev-skills/blob/v3.0.1/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">CHANGELOG.md</a>
-      </div>
-    </footer>
-  </main>
-
-  <div id="copy-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
+  <!-- Prompt Modal Logic -->
   <script>
     (function () {
-      const statusEl = document.getElementById("copy-status");
-      const buttons = document.querySelectorAll(".copy-btn");
+      const modal = document.getElementById("prompt-modal");
+      const openBtn = document.getElementById("btn-open-prompts");
+      const closeBtn = document.getElementById("btn-close-prompts");
+      const copyBtn = document.getElementById("btn-copy-active-prompt");
+      const tabs = document.querySelectorAll(".modal-tab");
+      const panelA = document.querySelector('[data-modal-panel="a"]');
+      const panelB = document.querySelector('[data-modal-panel="b"]');
+      let activeTab = "a";
 
-      async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return;
-        }
-        const area = document.createElement("textarea");
-        area.value = text;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        document.body.removeChild(area);
+      function setTab(tab) {
+        activeTab = tab;
+        tabs.forEach(function (t) {
+          const on = t.getAttribute("data-modal-tab") === tab;
+          t.setAttribute("aria-pressed", String(on));
+          t.className = "modal-tab inline-flex min-h-9 cursor-pointer items-center rounded px-3 text-xs font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary " +
+            (on ? "bg-primary text-primary-foreground" : "text-muted hover:text-foreground");
+        });
+        panelA.classList.toggle("hidden", tab !== "a");
+        panelB.classList.toggle("hidden", tab !== "b");
+        if (copyBtn) copyBtn.textContent = tab === "a" ? "Copy Run A" : "Copy Run B";
       }
 
-      buttons.forEach(function (btn) {
-        const labelEl = btn.querySelector("span");
-        const originalLabel = labelEl ? labelEl.textContent : btn.textContent;
-        let resetTimer = null;
+      function openModal() {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        if (closeBtn) closeBtn.focus();
+      }
 
-        btn.addEventListener("click", async function () {
-          const targetId = btn.getAttribute("data-copy-target");
-          const codeEl = targetId ? document.getElementById(targetId) : null;
-          if (!codeEl) return;
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        if (openBtn) openBtn.focus();
+      }
 
-          try {
-            await copyText(codeEl.textContent);
-            if (labelEl) labelEl.textContent = "Copied";
-            if (statusEl) statusEl.textContent = originalLabel + " copied to clipboard.";
-          } catch {
-            if (labelEl) labelEl.textContent = "Copy failed";
-            if (statusEl) statusEl.textContent = "Unable to copy prompt automatically.";
-          }
+      if (openBtn) openBtn.addEventListener("click", openModal);
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      if (modal) {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+          closeModal();
+        }
+      });
 
-          if (resetTimer) clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
-            if (labelEl) labelEl.textContent = originalLabel;
-          }, 2000);
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          setTab(t.getAttribute("data-modal-tab"));
         });
       });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async function () {
+          const codeEl = document.getElementById(activeTab === "a" ? "prompt-run-a" : "prompt-run-b");
+          if (!codeEl) return;
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(codeEl.textContent);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = codeEl.textContent;
+              ta.setAttribute("readonly", "");
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand("copy");
+              document.body.removeChild(ta);
+            }
+            copyBtn.textContent = "Copied";
+            setTimeout(function () {
+              copyBtn.textContent = activeTab === "a" ? "Copy Run A" : "Copy Run B";
+            }, 1800);
+          } catch {
+            copyBtn.textContent = "Copy failed";
+          }
+        });
+      }
     })();
+  </script>
+
+  <!-- Super-Advanced Three.js PBR 3-Layer Trust Architecture -->
+  <script type="module">
+    const canvas = document.getElementById("purpose-3d-canvas");
+    const fallback = document.getElementById("purpose-3d-fallback");
+    const modeLabel = document.getElementById("stage-mode");
+    const readoutEl = document.getElementById("layer-readout");
+    const explodeBtn = document.getElementById("btn-explode");
+    const layerTabs = Array.from(document.querySelectorAll(".layer-tab"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const LAYER_INFO = [
+      {
+        code: "01 Codebase",
+        text: "Local repo manifests (package.json, supabase/, src/) inspected strictly read-only."
+      },
+      {
+        code: "02 Audit",
+        text: "Read-only scanner + Cloudflare 6-phase + delta gates filter unverified paths."
+      },
+      {
+        code: "03 AI Agent",
+        text: "Executes safely on verified findings only, with branch-isolated Run B fixes."
+      }
+    ];
+
+    let activeLayer = 1; // Default focus: 02 Audit
+    let exploded = false;
+
+    function updateLayerUI(idx) {
+      activeLayer = idx;
+      layerTabs.forEach(function (btn, i) {
+        const isActive = i === idx;
+        btn.setAttribute("aria-pressed", String(isActive));
+        btn.classList.toggle("bg-accent-bg/45", isActive);
+        const numSpan = btn.querySelector("span:first-child");
+        if (numSpan) {
+          numSpan.className = isActive ? "text-accent-fg" : "text-muted";
+        }
+      });
+      if (readoutEl) {
+        const info = LAYER_INFO[idx];
+        readoutEl.innerHTML = '<span class="text-accent-fg">' + info.code + "</span> &mdash; " + info.text;
+      }
+    }
+
+    try {
+      if (!canvas) throw new Error("Canvas missing");
+      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance"
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.18;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      if (fallback) fallback.classList.add("hidden");
+      if (modeLabel) modeLabel.textContent = reducedMotion ? "WebGL Static" : "WebGL PBR";
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.set(0, 2.55, 7.6);
+      camera.lookAt(0, 0.1, 0);
+
+      // Studio PBR Lighting
+      scene.add(new THREE.HemisphereLight(0xf4f4f5, 0x18181b, 0.72));
+
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.25);
+      keyLight.position.set(4.5, 7.5, 5.0);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 20;
+      keyLight.shadow.camera.left = -4.5;
+      keyLight.shadow.camera.right = 4.5;
+      keyLight.shadow.camera.top = 4.5;
+      keyLight.shadow.camera.bottom = -4.5;
+      keyLight.shadow.bias = -0.0005;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xa1a1aa, 1.15);
+      rimLight.position.set(-5.0, 3.2, -4.5);
+      scene.add(rimLight);
+
+      const emeraldLight = new THREE.PointLight(0x10b981, 2.2, 8.5, 1.8);
+      emeraldLight.position.set(0, 0.15, 0.8);
+      scene.add(emeraldLight);
+
+      // Subtle ground contact shadow receiver
+      const shadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(12, 12),
+        new THREE.ShadowMaterial({ opacity: 0.38 })
+      );
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = -2.25;
+      shadowPlane.receiveShadow = true;
+      scene.add(shadowPlane);
+
+      // Main Interactive Rig
+      const rig = new THREE.Group();
+      scene.add(rig);
+
+      // Helper: Beveled architectural slab geometry
+      function createBeveledSlab(width, depth, height, bevel) {
+        const hw = width / 2 - bevel;
+        const hd = depth / 2 - bevel;
+        const r = 0.12;
+        const shape = new THREE.Shape();
+        shape.moveTo(-hw + r, -hd);
+        shape.lineTo(hw - r, -hd);
+        shape.quadraticCurveTo(hw, -hd, hw, -hd + r);
+        shape.lineTo(hw, hd - r);
+        shape.quadraticCurveTo(hw, hd, hw - r, hd);
+        shape.lineTo(-hw + r, hd);
+        shape.quadraticCurveTo(-hw, hd, -hw, hd - r);
+        shape.lineTo(-hw, -hd + r);
+        shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: height,
+          bevelEnabled: true,
+          bevelThickness: bevel,
+          bevelSize: bevel,
+          bevelSegments: 3
+        });
+        geo.rotateX(-Math.PI / 2);
+        geo.center();
+        return geo;
+      }
+
+      // ============================================================
+      // LAYER 01 — 01 Codebase (Beveled Obsidian Foundation + Traces)
+      // ============================================================
+      const layer01 = new THREE.Group();
+      const baseMat = new THREE.MeshStandardMaterial({
+        color: 0x1c1c21,
+        roughness: 0.62,
+        metalness: 0.38
+      });
+      const baseSlab = new THREE.Mesh(createBeveledSlab(3.4, 3.4, 0.22, 0.045), baseMat);
+      baseSlab.castShadow = true;
+      baseSlab.receiveShadow = true;
+      layer01.add(baseSlab);
+
+      const baseEdge = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(3.38, 0.24, 3.38)),
+        new THREE.LineBasicMaterial({ color: 0x52525b, transparent: true, opacity: 0.65 })
+      );
+      layer01.add(baseEdge);
+
+      // Recessed circuit / manifest trace lines on top surface
+      const tracePts = [];
+      const tY = 0.165;
+      for (let i = -1.2; i <= 1.21; i += 0.6) {
+        tracePts.push(new THREE.Vector3(-1.35, tY, i), new THREE.Vector3(1.35, tY, i));
+        tracePts.push(new THREE.Vector3(i, tY, -1.35), new THREE.Vector3(i, tY, 1.35));
+      }
+      const traceGeo = new THREE.BufferGeometry().setFromPoints(tracePts);
+      const traceLines = new THREE.LineSegments(
+        traceGeo,
+        new THREE.LineBasicMaterial({ color: 0x3f3f46, transparent: true, opacity: 0.85 })
+      );
+      layer01.add(traceLines);
+
+      // 4 Corner Anchor Pins
+      const pinGeo = new THREE.CylinderGeometry(0.065, 0.075, 0.16, 16);
+      const pinMat = new THREE.MeshStandardMaterial({ color: 0x71717a, roughness: 0.3, metalness: 0.85 });
+      [[-1.38, -1.38], [1.38, -1.38], [1.38, 1.38], [-1.38, 1.38]].forEach(function ([x, z]) {
+        const pin = new THREE.Mesh(pinGeo, pinMat);
+        pin.position.set(x, 0.18, z);
+        pin.castShadow = true;
+        layer01.add(pin);
+      });
+      rig.add(layer01);
+
+      // ============================================================
+      // LAYER 02 — 02 Audit (Machined Dark-Glass Gate + Laser Sweep)
+      // ============================================================
+      const layer02 = new THREE.Group();
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0a201a,
+        roughness: 0.14,
+        metalness: 0.12,
+        transmission: 0.52,
+        thickness: 0.35,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.12,
+        transparent: true,
+        opacity: 0.84
+      });
+      const auditSlab = new THREE.Mesh(createBeveledSlab(2.85, 2.85, 0.16, 0.035), glassMat);
+      auditSlab.castShadow = true;
+      auditSlab.receiveShadow = true;
+      layer02.add(auditSlab);
+
+      const auditRim = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(2.86, 0.18, 2.86)),
+        new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 })
+      );
+      layer02.add(auditRim);
+
+      // Micro-grid scan plane
+      const auditGrid = new THREE.GridHelper(2.6, 10, 0x10b981, 0x134e3a);
+      auditGrid.position.y = 0.12;
+      auditGrid.material.transparent = true;
+      auditGrid.material.opacity = 0.42;
+      layer02.add(auditGrid);
+
+      // Laser / scan sweep bar moving smoothly across X
+      const scanBar = new THREE.Mesh(
+        new THREE.BoxGeometry(0.055, 0.025, 2.66),
+        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.92 })
+      );
+      scanBar.position.y = 0.135;
+      layer02.add(scanBar);
+
+      const scanTrail = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.45, 2.64),
+        new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.16, side: THREE.DoubleSide })
+      );
+      scanTrail.rotation.x = -Math.PI / 2;
+      scanTrail.position.y = 0.128;
+      layer02.add(scanTrail);
+      rig.add(layer02);
+
+      // ============================================================
+      // LAYER 03 — 03 AI Agent (Brushed Slate Deck + Precision Gyro)
+      // ============================================================
+      const layer03 = new THREE.Group();
+      const deckMat = new THREE.MeshStandardMaterial({
+        color: 0x27272a,
+        roughness: 0.34,
+        metalness: 0.68
+      });
+      const agentDeck = new THREE.Mesh(createBeveledSlab(2.15, 2.15, 0.18, 0.04), deckMat);
+      agentDeck.castShadow = true;
+      agentDeck.receiveShadow = true;
+      layer03.add(agentDeck);
+
+      const deckRim = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(2.16, 0.2, 2.16)),
+        new THREE.LineBasicMaterial({ color: 0xd4d4d8, transparent: true, opacity: 0.6 })
+      );
+      layer03.add(deckRim);
+
+      // Articulated Precision Gyro-Core (counter-rotating gimbal rings + solid prism)
+      const gyroGroup = new THREE.Group();
+      gyroGroup.position.y = 0.72;
+
+      const outerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.56, 0.032, 16, 48),
+        new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.22, metalness: 0.88 })
+      );
+      outerRing.castShadow = true;
+      gyroGroup.add(outerRing);
+
+      const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.42, 0.026, 16, 48),
+        new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.28, metalness: 0.72, emissive: 0x064e3b, emissiveIntensity: 0.45 })
+      );
+      innerRing.rotation.x = Math.PI / 2;
+      gyroGroup.add(innerRing);
+
+      const corePrism = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.24, 0),
+        new THREE.MeshPhysicalMaterial({ color: 0xf4f4f5, roughness: 0.16, metalness: 0.85, clearcoat: 1.0 })
+      );
+      corePrism.castShadow = true;
+      gyroGroup.add(corePrism);
+
+      // Pedestal collar connecting deck to gyro
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.34, 0.16, 24),
+        new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.4, metalness: 0.75 })
+      );
+      pedestal.position.y = 0.18;
+      layer03.add(pedestal);
+      layer03.add(gyroGroup);
+      rig.add(layer03);
+
+      // ============================================================
+      // 4 Optical Conduits + Instanced Data Packets
+      // ============================================================
+      const conduitCoords = [
+        [-0.78, -0.78],
+        [0.78, -0.78],
+        [0.78, 0.78],
+        [-0.78, 0.78]
+      ];
+      const conduitMat = new THREE.MeshPhysicalMaterial({
+        color: 0x52525b,
+        roughness: 0.18,
+        metalness: 0.25,
+        transparent: true,
+        opacity: 0.42
+      });
+      const conduitGeo = new THREE.CylinderGeometry(0.032, 0.032, 1, 12);
+      const conduits = conduitCoords.map(function ([x, z]) {
+        const m = new THREE.Mesh(conduitGeo, conduitMat);
+        m.position.set(x, 0, z);
+        rig.add(m);
+        return m;
+      });
+
+      // Instanced Data Packets (16 packets traveling upward; 25% deflect at Layer 02)
+      const PACKET_COUNT = 16;
+      const packetGeo = new THREE.BoxGeometry(0.095, 0.095, 0.095);
+      const packetMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.35 });
+      const packetMesh = new THREE.InstancedMesh(packetGeo, packetMat, PACKET_COUNT);
+      rig.add(packetMesh);
+
+      const packets = [];
+      for (let i = 0; i < PACKET_COUNT; i++) {
+        packets.push({
+          conduitIdx: i % 4,
+          progress: (i / PACKET_COUNT),
+          speed: 0.22 + (i % 3) * 0.045,
+          blocked: i % 4 === 3 // 25% unverified/blocked packets deflect at Audit gate
+        });
+      }
+
+      const dummy = new THREE.Object3D();
+      const colNeutral = new THREE.Color(0xd4d4d8);
+      const colVerified = new THREE.Color(0x34d399);
+      const colBlocked = new THREE.Color(0xf59e0b);
+
+      // Layer Y positions (animated between stacked & exploded)
+      const layerGroups = [layer01, layer02, layer03];
+      const layerMats = [baseMat, glassMat, deckMat];
+      const currentY = [-1.25, 0.0, 1.22];
+
+      function getTargetPositions() {
+        const spread = exploded ? 1.58 : 1.18;
+        return [-spread, 0.0, spread];
+      }
+
+      function updateConduits() {
+        const bottomY = layer01.position.y + 0.1;
+        const topY = layer03.position.y - 0.08;
+        const h = Math.max(0.2, topY - bottomY);
+        const midY = (bottomY + topY) / 2;
+        conduits.forEach(function (c) {
+          c.scale.y = h;
+          c.position.y = midY;
+        });
+      }
+
+      function updatePackets(dt) {
+        const y0 = layer01.position.y + 0.16;
+        const y1 = layer02.position.y;
+        const y2 = layer03.position.y - 0.12;
+
+        for (let i = 0; i < PACKET_COUNT; i++) {
+          const p = packets[i];
+          if (!reducedMotion) {
+            p.progress = (p.progress + dt * p.speed) % 1;
+          }
+          const [cx, cz] = conduitCoords[p.conduitIdx];
+          let x = cx;
+          let z = cz;
+          let y = y0 + (y2 - y0) * p.progress;
+          let scale = 1.0;
+
+          if (p.progress < 0.48) {
+            packetMesh.setColorAt(i, colNeutral);
+          } else if (p.blocked) {
+            // Deflect cleanly outward at the 02 Audit gate and shrink out
+            const t = Math.min(1, (p.progress - 0.48) / 0.28);
+            const dirX = Math.sign(cx) || 1;
+            const dirZ = Math.sign(cz) || 1;
+            x = cx + dirX * t * 0.62;
+            z = cz + dirZ * t * 0.62;
+            y = y1 + Math.sin(t * Math.PI) * 0.14 - t * 0.18;
+            scale = Math.max(0.001, 1 - t);
+            packetMesh.setColorAt(i, colBlocked);
+          } else {
+            packetMesh.setColorAt(i, colVerified);
+          }
+
+          dummy.position.set(x, y, z);
+          dummy.rotation.set(p.progress * Math.PI * 2, p.progress * Math.PI * 3, 0);
+          dummy.scale.setScalar(scale);
+          dummy.updateMatrix();
+          packetMesh.setMatrixAt(i, dummy.matrix);
+        }
+        packetMesh.instanceMatrix.needsUpdate = true;
+        if (packetMesh.instanceColor) packetMesh.instanceColor.needsUpdate = true;
+      }
+
+      // Interactive Drag-to-Orbit + Pointer Parallax + Layer Camera Focus
+      let rotY = -0.62;
+      let rotX = 0.18;
+      let targetRotY = -0.62;
+      let targetRotX = 0.18;
+      let hoverOffsetX = 0;
+      let hoverOffsetY = 0;
+      let isDragging = false;
+      let lastX = 0;
+      let lastY = 0;
+
+      const LAYER_CAM = [
+        { camY: 1.55, lookY: -0.95, rotX: 0.14 },
+        { camY: 2.35, lookY: 0.05, rotX: 0.18 },
+        { camY: 3.1, lookY: 1.05, rotX: 0.24 }
+      ];
+      let currentCamY = 2.35;
+      let currentLookY = 0.05;
+
+      function focusLayer(idx) {
+        updateLayerUI(idx);
+        targetRotX = LAYER_CAM[idx].rotX;
+        if (reducedMotion) renderOnce();
+      }
+
+      layerTabs.forEach(function (btn) {
+        const idx = Number(btn.getAttribute("data-layer"));
+        btn.addEventListener("click", function () { focusLayer(idx); });
+        btn.addEventListener("mouseenter", function () {
+          if (!isDragging) focusLayer(idx);
+        });
+      });
+
+      if (explodeBtn) {
+        explodeBtn.addEventListener("click", function () {
+          exploded = !exploded;
+          explodeBtn.setAttribute("aria-pressed", String(exploded));
+          explodeBtn.textContent = exploded ? "Stack" : "Explode";
+          explodeBtn.classList.toggle("border-accent-border", exploded);
+          explodeBtn.classList.toggle("text-accent-fg", exploded);
+          if (reducedMotion) renderOnce();
+        });
+      }
+
+      canvas.addEventListener("pointerdown", function (e) {
+        isDragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener("pointermove", function (e) {
+        const rect = canvas.getBoundingClientRect();
+        if (isDragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetRotY += dx * 0.0095;
+          targetRotX = Math.max(-0.25, Math.min(0.68, targetRotX + dy * 0.0065));
+          if (reducedMotion) renderOnce();
+        } else if (rect.width && rect.height) {
+          hoverOffsetY = ((e.clientX - rect.left) / rect.width - 0.5) * 0.24;
+          hoverOffsetX = ((e.clientY - rect.top) / rect.height - 0.5) * 0.12;
+        }
+      });
+
+      function endDrag(e) {
+        isDragging = false;
+        if (e && canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+      canvas.addEventListener("pointerup", endDrag);
+      canvas.addEventListener("pointercancel", endDrag);
+      canvas.addEventListener("pointerleave", function () {
+        hoverOffsetX = 0;
+        hoverOffsetY = 0;
+      });
+
+      function resize() {
+        const parent = canvas.parentElement;
+        const w = Math.max(1, Math.floor(parent ? parent.clientWidth : 480));
+        const h = Math.max(1, Math.floor(parent ? parent.clientHeight : 360));
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.fov = w < 380 ? 41 : 34;
+        camera.updateProjectionMatrix();
+        renderer.render(scene, camera);
+      }
+
+      function applyState(dt, elapsed) {
+        const targets = getTargetPositions();
+        const lerp = reducedMotion ? 1 : Math.min(1, dt * 7);
+
+        for (let i = 0; i < 3; i++) {
+          const focusLift = (i === activeLayer ? 0.1 : 0);
+          currentY[i] += (targets[i] + focusLift - currentY[i]) * lerp;
+          layerGroups[i].position.y = currentY[i];
+
+          // Subtle highlight on focused slab, gentle dim on inactive slabs
+          const mat = layerMats[i];
+          const targetEmissive = i === activeLayer ? (i === 1 ? 0x0b3b2c : 0x18181b) : 0x000000;
+          if (mat.emissive) mat.emissive.setHex(targetEmissive);
+        }
+
+        // Subtle gyro elevation when Layer 03 is focused
+        const gyroTargetY = activeLayer === 2 ? 0.86 : 0.72;
+        gyroGroup.position.y += (gyroTargetY - gyroGroup.position.y) * lerp;
+
+        if (!reducedMotion) {
+          outerRing.rotation.z += dt * 0.55;
+          outerRing.rotation.x += dt * 0.25;
+          innerRing.rotation.y -= dt * 0.85;
+          corePrism.rotation.y += dt * 0.65;
+          corePrism.rotation.x += dt * 0.35;
+
+          const scanX = Math.sin(elapsed * 1.35) * 1.22;
+          scanBar.position.x = scanX;
+          scanTrail.position.x = scanX - Math.cos(elapsed * 1.35) * 0.18;
+        }
+
+        updateConduits();
+        updatePackets(dt);
+
+        const camCfg = LAYER_CAM[activeLayer];
+        currentCamY += (camCfg.camY - currentCamY) * lerp;
+        currentLookY += (camCfg.lookY - currentLookY) * lerp;
+        camera.position.y = currentCamY;
+        camera.lookAt(0, currentLookY, 0);
+
+        rotY += (targetRotY + hoverOffsetY - rotY) * (reducedMotion ? 1 : Math.min(1, dt * 8));
+        rotX += (targetRotX + hoverOffsetX - rotX) * (reducedMotion ? 1 : Math.min(1, dt * 8));
+        rig.rotation.y = rotY;
+        rig.rotation.x = rotX;
+      }
+
+      function renderOnce() {
+        applyState(0.016, 0);
+        renderer.render(scene, camera);
+      }
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      updateLayerUI(activeLayer);
+      renderOnce();
+
+      if (!reducedMotion) {
+        let lastTime = performance.now();
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          applyState(dt, now * 0.001);
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(animate);
+      }
+    } catch {
+      if (canvas) canvas.classList.add("hidden");
+      if (modeLabel) modeLabel.textContent = "3D Isometric";
+      layerTabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          updateLayerUI(Number(btn.getAttribute("data-layer")));
+        });
+      });
+      updateLayerUI(activeLayer);
+    }
   </script>
 </body>
 </html>

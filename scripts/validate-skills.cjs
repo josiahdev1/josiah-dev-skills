@@ -379,7 +379,7 @@ if (fs.existsSync(readmePath) && fs.existsSync(pkgPath)) {
     checks.push(`README prompt guard: Run A & Run B blocks valid, pinned to ${expectedTag}, ${skillsDirPaths.size} <skills-dir> paths verified`);
   }
 
-  // 11. Validate README.md <-> index.html Run A / Run B exact parity (after HTML unescaping)
+  // 11. Validate README.md <-> index.html Run A / Run B exact parity when prompts are embedded in index.html
   const indexPath = path.join(REPO_ROOT, "index.html");
   if (fs.existsSync(indexPath) && runAMatch && runBMatch) {
     const indexContent = fs.readFileSync(indexPath, "utf8");
@@ -395,25 +395,29 @@ if (fs.existsSync(readmePath) && fs.existsSync(pkgPath)) {
     const htmlRunAMatch = indexContent.match(/<code id="prompt-run-a">([\s\S]*?)<\/code>/);
     const htmlRunBMatch = indexContent.match(/<code id="prompt-run-b">([\s\S]*?)<\/code>/);
 
-    if (!htmlRunAMatch) {
-      errors.push("[index.html Parity] Missing <code id=\"prompt-run-a\"> block in index.html");
-    } else if (unescapeHtml(htmlRunAMatch[1]) !== runAMatch[1].replace(/\r\n/g, "\n")) {
-      errors.push("[index.html Parity] Run A prompt in index.html differs from README.md");
-    }
+    if (!htmlRunAMatch && !htmlRunBMatch) {
+      checks.push("index.html check: hero-only landing page (Run A & Run B prompts hosted in README.md)");
+    } else {
+      if (!htmlRunAMatch) {
+        errors.push("[index.html Parity] Missing <code id=\"prompt-run-a\"> block in index.html");
+      } else if (unescapeHtml(htmlRunAMatch[1]) !== runAMatch[1].replace(/\r\n/g, "\n")) {
+        errors.push("[index.html Parity] Run A prompt in index.html differs from README.md");
+      }
 
-    if (!htmlRunBMatch) {
-      errors.push("[index.html Parity] Missing <code id=\"prompt-run-b\"> block in index.html");
-    } else if (unescapeHtml(htmlRunBMatch[1]) !== runBMatch[1].replace(/\r\n/g, "\n")) {
-      errors.push("[index.html Parity] Run B prompt in index.html differs from README.md");
-    }
+      if (!htmlRunBMatch) {
+        errors.push("[index.html Parity] Missing <code id=\"prompt-run-b\"> block in index.html");
+      } else if (unescapeHtml(htmlRunBMatch[1]) !== runBMatch[1].replace(/\r\n/g, "\n")) {
+        errors.push("[index.html Parity] Run B prompt in index.html differs from README.md");
+      }
 
-    if (
-      htmlRunAMatch &&
-      htmlRunBMatch &&
-      unescapeHtml(htmlRunAMatch[1]) === runAMatch[1].replace(/\r\n/g, "\n") &&
-      unescapeHtml(htmlRunBMatch[1]) === runBMatch[1].replace(/\r\n/g, "\n")
-    ) {
-      checks.push("index.html prompt parity: Run A & Run B are byte-identical to README.md after HTML unescaping");
+      if (
+        htmlRunAMatch &&
+        htmlRunBMatch &&
+        unescapeHtml(htmlRunAMatch[1]) === runAMatch[1].replace(/\r\n/g, "\n") &&
+        unescapeHtml(htmlRunBMatch[1]) === runBMatch[1].replace(/\r\n/g, "\n")
+      ) {
+        checks.push("index.html prompt parity: Run A & Run B are byte-identical to README.md after HTML unescaping");
+      }
     }
   }
 }
