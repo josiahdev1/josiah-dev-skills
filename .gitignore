@@ -32,6 +32,10 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Local Agent Installer Artifacts
+skills-lock.json
+.agents/
+
 # OS & Editor Noise
 .DS_Store
 Thumbs.db
