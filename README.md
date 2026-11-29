@@ -6,54 +6,61 @@ Modular web, mobile, full-stack, and website security audit skills installed loc
 
 ## How to Use (Copy & Paste)
 
-1. Click the **Copy** icon on **Run A (Audit & Reports Only)** first, then **Run B (Fix Confirmed Issues Only)** after reviewing the reports.
-2. Replace `<TAG_OR_SHA>` with a pinned release tag or commit SHA (never track an unpinned default branch for security tooling).
-3. Open your project in **Antigravity, Claude Code, OpenCode, Codex, or Cursor** and paste it.
+Works with any AI coding agent that can read files, edit files, and run shell commands: **Antigravity, Codex, OpenCode, Cursor, Claude Code**, and similar. A plain chat website cannot clone repos or scan your project, so it will not work there.
 
-> **Warning:** `docs/reports/` is listed in `.gitignore` — **do not commit `docs/reports/` to a public repository**, as security findings and exploit scenarios should remain private until remediated.
+**Before you start**
+- Install `git` and Node.js 18 or newer.
+- Open your project in your agent's workspace.
+- Commit or back up your work first.
+- Your code stays on your machine. Reports are written locally to `docs/reports/`.
 
-### Run A — Audit & Reports Only (Read-Only on Source Code)
+**Steps**
+1. Copy **Run A** and paste it into your agent. It only reads your code and writes reports. It does not change your source code.
+2. Read the reports in `docs/reports/` yourself.
+3. If you agree with the findings, copy **Run B** and paste it in the same project folder. It fixes only confirmed security issues, on a new branch.
+
+> **Warning:** `docs/reports/` lists your project's vulnerabilities. Never commit it or share it publicly.
+
+### Run A: Audit & Reports Only (no source code changes)
 
 ```text
-Clone https://github.com/josiahdev1/skills and check out <TAG_OR_SHA> (and clone https://github.com/cloudflare/security-audit-skill and check out c1c8a8c if syncing upstream) locally in this workspace—no Docker. Do NOT modify application source code in Run A.
+Run the josiah-dev-skills audit on this project. Do NOT modify any application source code, UI, styles, or config. The only changes allowed are creating files in docs/reports/ and adding one line to this project's .gitignore.
 
-1. Verify Pin, Local Install & Script Review:
-   - First verify that `<TAG_OR_SHA>` is a concrete release tag or commit SHA. If `<TAG_OR_SHA>` is still a placeholder, STOP and ask me which tag or commit SHA to check out before continuing.
-   - Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder); if missing or outdated, clone the repo and check out the pinned tag or SHA.
-   - Skim any `.cjs` script before executing it, and call the scanner with its read-only default (`node security-audit/engine-scanner.cjs <target-dir>`).
-2. Prepare Target `.gitignore`: Add `docs/reports/` to this target project's `.gitignore` and verify it is ignored (`git check-ignore docs/reports/`) before writing any report files.
-3. Auto-Detect Stack & Load Skills On Demand: Inspect the workspace directly (handling monorepos per workspace/package) to detect web, mobile, backend, full-stack, and Supabase signals. Read the root `SKILL.md` orchestrator first, then load only the sub-skill `SKILL.md` files needed for the current phase.
-4. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `docs/reports/coverage-ledger.json` so work can resume across sessions). Do NOT execute target code unless a no-network, read-only sandbox is available; otherwise record the blocker as `needs_validation`. Include a `## Detected Stack` section with file-path evidence at the top of `docs/reports/REPORT.md`, and write:
-   - `docs/reports/REPORT.md`
-   - `docs/reports/FINDINGS-DETAIL.md`
-   - `docs/reports/NEEDS-VALIDATION.md`
-   Definitions & Redaction Rules:
-   - A finding is **confirmed** ONLY if it has a concrete `file:line`, a reachable code path, and a clear exploit scenario.
-   - Anything lacking source/local proof is `needs_validation` and must NEVER be auto-fixed.
-   - **Redact all secret values** in every report: show only a short non-sensitive prefix (e.g., first 4–6 chars + `...[REDACTED]`) and the `file:line` location. Never print full keys, tokens, or passwords.
-5. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Run `node frontend-design/scripts/ui-ux-scan.cjs <target-dir>` (read-only default), verify every candidate in source, complete `frontend-design/docs/ui-ux-audit/CHECKLIST.md`, and write findings using `frontend-design/docs/ui-ux-audit/REPORT_TEMPLATE.md` to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
-6. Summary: Display a concise summary of the detected stack, confirmed security findings, `needs_validation` items, and reported UI/UX issues in your final response. Do NOT commit `docs/reports/` publicly.
+1. INSTALL (pinned): Clone https://github.com/josiahdev1/skills into your agent skills folder (.agent/skills, .claude/skills, .agents/skills, .cursor/skills, or a global skills folder), never into this project's source tree, and check out tag v2.0.0. If an existing install is not exactly v2.0.0, replace it. Verify with `git describe --tags --exact-match`. If you cannot confirm exactly v2.0.0, STOP and ask me. Do not add the skills folder to this project's git commits. Skim any .cjs script before running it. Below, <skills-dir> means the folder you cloned into.
+
+2. PROTECT THE REPORTS: Add `docs/reports/` to this project's .gitignore and verify with `git check-ignore docs/reports/`. If it is not ignored, STOP and tell me.
+
+3. DETECT STACK: Read <skills-dir>/SKILL.md first. Inspect this project's manifests (package.json, composer.json, pyproject.toml, requirements.txt, *.csproj, pubspec.yaml, app.json, eas.json, supabase/config.toml) to detect web, mobile, backend, full-stack, and Supabase. Handle monorepos per workspace. Load only the sub-skills needed for each phase.
+
+4. SECURITY AUDIT: Follow <skills-dir>/security-audit/SKILL.md in full audit mode, in chunks by area, tracking progress in docs/reports/coverage-ledger.json so work can resume across sessions. Run `node <skills-dir>/security-audit/engine-scanner.cjs <this-project>` (read-only by default). Do NOT execute this project's code, install dependencies, or make network calls unless a no-network, read-only sandbox is available; otherwise record that as a needs_validation blocker.
+   Write to docs/reports/: REPORT.md (it must start with a "## Detected Stack" section listing evidence file paths), FINDINGS-DETAIL.md, NEEDS-VALIDATION.md, findings.json, coverage-ledger.json.
+   Rules:
+   - Verdicts are only confirmed, needs_validation, or rejected.
+   - A finding is confirmed ONLY with a concrete file:line, a reachable code path, and a clear exploit scenario. Anything without that proof is needs_validation, gets no severity, and must never be auto-fixed.
+   - Redact every secret value: show only a short prefix plus ...[REDACTED] and the file:line. Never print full keys, tokens, or passwords.
+
+5. UI/UX AUDIT (report-only): Run `node <skills-dir>/frontend-design/scripts/ui-ux-scan.cjs <this-project>` (read-only by default). A scanner hit is not a finding until you verify it in the source. Complete <skills-dir>/frontend-design/docs/ui-ux-audit/CHECKLIST.md, use HOW_TO_FIND.md to verify issues, and write docs/reports/UI_UX_AUDIT_REPORT.md using REPORT_TEMPLATE.md. List runtime checks (keyboard walkthrough, 320/390/768/1440px viewports, zoom, contrast, screen reader) as needs_validation with exact steps for me. Do not start the app unless I say so. Strictly read-only on UI code.
+
+6. SUMMARY: Show the detected stack, confirmed security findings, needs_validation items, UI/UX findings, anything not inspected, and the report file paths. Remind me not to commit or share docs/reports/.
 ```
 
-### Run B — Fix Confirmed Security Issues Only (After Reviewing Run A Reports)
+### Run B: Fix Confirmed Security Issues Only (after reading the Run A reports)
 
 ```text
-Using the reports already generated in `docs/reports/` from Run A (with https://github.com/josiahdev1/skills checked out at <TAG_OR_SHA> locally—no Docker):
+Fix the confirmed security issues from my Run A reports in this project, using josiah-dev-skills tag v2.0.0.
 
-1. Preconditions, Branching & Baseline:
-   - If `docs/reports/` is missing, STOP immediately and tell me to run Run A first.
-   - Create a dedicated git branch before editing any code (never commit directly to `main`).
-   - Run the project's own lint, typecheck, test, and build tooling BEFORE making any edits and record the baseline of existing failures.
-2. Fix Confirmed Findings Only:
-   - Read `docs/reports/REPORT.md` and `docs/reports/FINDINGS-DETAIL.md`.
-   - Fix ONLY **confirmed** security vulnerabilities (concrete `file:line`, reachable code path, clear exploit scenario). **NEVER** auto-fix `NEEDS_VALIDATION` items.
-   - **Database safety:** Never apply migrations or alter RLS/policies against a live database—only write local migration files for human review.
-   - **UI safety:** No visual or styling changes; minimal component code changes are allowed only when required for a security fix (e.g., preventing XSS).
-   - Commit each fix separately with a clear commit message, and add or update a regression test for each fixed finding (noting the test in the report).
-3. Verify Against Baseline & Summary:
-   - Re-run the project's own lint, typecheck, test, and build tooling only after the baseline was recorded, and compare against the recorded baseline.
-   - **NEVER** weaken lint rules, loosen `tsconfig`/types, or skip/delete tests to get green. Report any pre-existing or unfixable failures transparently.
-   - Display a clear summary of (a) every fixed confirmed security issue (with commit SHA, file paths, and regression tests), (b) any unresolved or pre-existing verification failures, and (c) the reported UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md`.
+1. CHECK INPUTS: If docs/reports/findings.json or docs/reports/REPORT.md is missing, STOP and tell me to run Run A first. Do not re-audit. Confirm the installed skills are exactly tag v2.0.0 (`git describe --tags --exact-match` in the skills folder); if not, STOP and ask me.
+
+2. SAFE START: Create a new local git branch for this work. Never commit to main and never push. Run lint, typecheck, tests, and build using this project's own tooling, and record every existing failure as the baseline BEFORE editing anything.
+
+3. FIX: Read docs/reports/REPORT.md, FINDINGS-DETAIL.md, and findings.json. Fix ONLY findings with verdict confirmed. NEVER fix needs_validation or rejected items. For each fix: make the smallest change at the last trusted decision point, add or update a regression test, and commit separately with a clear message.
+   - Database: never apply migrations or change RLS/policies on a live database. Write migration files only, for me to review.
+   - UI: no visual or styling changes. Minimal component edits are allowed only when a security fix requires it (for example, preventing XSS). Do not act on UI/UX report items.
+   - Do not install new dependencies without asking me first.
+
+4. VERIFY HONESTLY: Re-run lint, typecheck, tests, and build and compare to the baseline. Never disable lint rules, loosen tsconfig, skip tests, or delete tests to get green. Report pre-existing and unfixable failures as they are.
+
+5. SUMMARY: Show (a) each fixed finding with commit SHA, file paths, and regression test, (b) findings you did not fix and why, (c) failures remaining versus the baseline, (d) migration files I need to review, and (e) the UI/UX issues from docs/reports/UI_UX_AUDIT_REPORT.md for me to handle separately.
 ```
 
 ---
