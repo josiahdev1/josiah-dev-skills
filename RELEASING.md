@@ -12,7 +12,7 @@ Maintainer release checklist. Do not include this file inside user-facing copy-p
    ```bash
    node scripts/validate-skills.cjs
    ```
-2. **Verify repository visibility:** In GitHub **Settings → General → Danger Zone**, confirm `josiahdev1/skills` is set to **Public**.
+2. **Verify repository visibility:** In GitHub **Settings → General → Danger Zone**, confirm `josiahdev1/josiah-dev-skills` is set to **Public**.
 3. **Push `main`:**
    ```bash
    git push origin main

@@ -3,12 +3,12 @@ name: josiah-dev-skills
 description: "Entry-point router for Josiah Dev Skills. Load this first on any web, mobile, backend, full-stack, or security audit task to detect the project stack and route on demand to the right specialized sub-skill."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
-  repository: "https://github.com/josiahdev1/skills"
+  repository: "https://github.com/josiahdev1/josiah-dev-skills"
 ---
 
 # Josiah Dev Skills (`josiah-dev-skills`) — Master Orchestrator
 
-> **Maintainer:** Josiah Danielle Gallenero (**Josiah**) · **Repository:** `https://github.com/josiahdev1/skills`
+> **Maintainer:** Josiah Danielle Gallenero (**Josiah**) · **Repository:** `https://github.com/josiahdev1/josiah-dev-skills`
 
 This repository is a unified, local-first suite of agent skills for **all web development, mobile development, backend/API engineering, database/Supabase optimization, GitHub workflows, and defensive security auditing** across modern tech stacks (**Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/Express/NestJS, Python/FastAPI/Django, ASP.NET Core, React Native/Expo, Flutter, iOS/Android, PostgreSQL, MySQL, MongoDB, and Supabase**).
 

@@ -3,9 +3,9 @@
 /**
  * josiah-dev-skills lightweight local CLI (zero external dependencies)
  * Usage:
- *   npx github:josiahdev1/skills
- *   npx github:josiahdev1/skills --validate
- *   npx github:josiahdev1/skills --install [target-dir]
+ *   npx github:josiahdev1/josiah-dev-skills
+ *   npx github:josiahdev1/josiah-dev-skills --validate
+ *   npx github:josiahdev1/josiah-dev-skills --install [target-dir]
  */
 
 const fs = require("node:fs");
@@ -50,11 +50,11 @@ if (installIdx !== -1) {
   process.exit(0);
 }
 
-console.log("josiah-dev-skills (https://github.com/josiahdev1/skills)");
+console.log("josiah-dev-skills (https://github.com/josiahdev1/josiah-dev-skills)");
 console.log("Included skills:");
 for (const dir of SKILL_DIRS) {
   console.log(`  - ${dir}`);
 }
 console.log("\nCommands:");
-console.log("  npx github:josiahdev1/skills --install [dir]   Copy all skills into .agent/skills (or custom dir)");
-console.log("  npx github:josiahdev1/skills --validate        Run full repository skill & security validators");
+console.log("  npx github:josiahdev1/josiah-dev-skills --install [dir]   Copy all skills into .agent/skills (or custom dir)");
+console.log("  npx github:josiahdev1/josiah-dev-skills --validate        Run full repository skill & security validators");

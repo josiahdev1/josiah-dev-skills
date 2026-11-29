@@ -9,7 +9,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/josiahdev1/skills.git"
+    "url": "https://github.com/josiahdev1/josiah-dev-skills.git"
+  },
+  "homepage": "https://josiahdev1.github.io/josiah-dev-skills/",
+  "bugs": {
+    "url": "https://github.com/josiahdev1/josiah-dev-skills/issues"
   },
   "scripts": {
     "validate": "node scripts/validate-skills.cjs",
