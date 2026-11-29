@@ -33,9 +33,11 @@ Universal UI/UX engineering standards for responsive **web and mobile** interfac
 ---
 
 ## 2. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)
-When auditing an existing application's UI/UX, **this phase is strictly read-only on UI code**: do **NOT** modify any UI components, layouts, CSS, or styling files.
-- Verify `docs/reports/` is in the target project's `.gitignore` before writing `docs/reports/UI_UX_AUDIT_REPORT.md`.
-- *(Task 12 adds the standalone read-only scanner, checklist, and canonical `REPORT_TEMPLATE.md` under `frontend-design/docs/ui-ux-audit/`.)*
+When auditing an existing application's UI/UX, **this phase is strictly read-only on UI code**—do **NOT** edit components, layouts, CSS, or styles.
+1. Run the static scanner (`node frontend-design/scripts/ui-ux-scan.cjs <target-dir>`), then open the source code around each candidate and classify it as `confirmed`, `needs_validation`, or `rejected` (a scanner hit is NOT a finding until verified; see [docs/ui-ux-audit/HOW_TO_FIND.md](docs/ui-ux-audit/HOW_TO_FIND.md)).
+2. Work through [docs/ui-ux-audit/CHECKLIST.md](docs/ui-ux-audit/CHECKLIST.md) for areas static analysis cannot see.
+3. Verify `docs/reports/` is in the target's `.gitignore` (add it if needed), then write `docs/reports/UI_UX_AUDIT_REPORT.md` using [docs/ui-ux-audit/REPORT_TEMPLATE.md](docs/ui-ux-audit/REPORT_TEMPLATE.md). Even if there are zero confirmed issues, still write the report with coverage and `"No confirmed issues"`.
+4. Full procedure and limits: [docs/ui-ux-audit/README.md](docs/ui-ux-audit/README.md).
 
 ---
 

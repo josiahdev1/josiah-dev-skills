@@ -193,6 +193,19 @@ for (const runner of auditRunners) {
   }
 }
 
+// 4b. Run UI/UX scanner unit test suite
+const uiUxTestFile = path.join(REPO_ROOT, "frontend-design", "scripts", "ui-ux-scan.test.cjs");
+if (!fs.existsSync(uiUxTestFile)) {
+  errors.push("[UI/UX Tests] Missing frontend-design/scripts/ui-ux-scan.test.cjs");
+} else {
+  const uiRes = spawnSync(process.execPath, ["--test", uiUxTestFile], { encoding: "utf8" });
+  if (uiRes.status !== 0) {
+    errors.push(`[UI/UX Tests] Failed: frontend-design/scripts/ui-ux-scan.test.cjs\n${uiRes.stdout}\n${uiRes.stderr}`);
+  } else {
+    checks.push("UI/UX scanner test suite passed: frontend-design/scripts/ui-ux-scan.test.cjs");
+  }
+}
+
 // 5. Syntax-check all .cjs files with `node --check`
 const cjsFiles = allFiles.filter((f) => f.endsWith(".cjs"));
 for (const cjsFile of cjsFiles) {

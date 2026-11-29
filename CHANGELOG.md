@@ -8,6 +8,8 @@ All notable changes to `josiah-dev-skills` are documented in this file.
 - `.github/workflows/sync-cloudflare-security-audit.yml`: preserves local Win32 validator patches via `security-audit/patches/*.patch`, records `security-audit/UPSTREAM_SHA`, and includes `git diff --stat` in PR bodies (PR-only, no auto-merge).
 - `security-audit/engine-scanner.test.cjs`: unit tests verifying default read-only behavior, zero secret-value printing, and `--generate-blueprint` opt-in.
 - `frontend-design/references/shadcn-nextjs.md`: conditional `shadcn/ui` + Tailwind CSS v4 reference loaded only when `components.json` / `shadcn/ui` is detected.
+- `frontend-design/scripts/ui-ux-scan.cjs` and `frontend-design/scripts/ui-ux-scan.test.cjs`: zero-dependency, read-only-by-default UI/UX static scanner (23 web & mobile rules) with unit tests.
+- `frontend-design/docs/ui-ux-audit/` (`README.md`, `HOW_TO_FIND.md`, `CHECKLIST.md`, `REPORT_TEMPLATE.md`): report-only UI/UX audit playbook, runtime check guide, 20-area coverage checklist, and canonical report template.
 - `.gitattributes` (`* text=auto eol=lf`) and LF line-ending normalization across all text and `.cjs` shebang files.
 - `LICENSE`, `THIRD_PARTY_NOTICES.md`, and `CHANGELOG.md`.
 

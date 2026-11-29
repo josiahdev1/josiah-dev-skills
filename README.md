@@ -31,7 +31,7 @@ Clone https://github.com/josiahdev1/skills and check out <TAG_OR_SHA> (and clone
    - A finding is **confirmed** ONLY if it has a concrete `file:line`, a reachable code path, and a clear exploit scenario.
    - Anything lacking source/local proof is `needs_validation` and must NEVER be auto-fixed.
    - **Redact all secret values** in every report: show only a short non-sensitive prefix (e.g., first 4–6 chars + `...[REDACTED]`) and the `file:line` location. Never print full keys, tokens, or passwords.
-5. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect frontend/mobile UI against `frontend-design/SKILL.md` (and `mobile-engineering/SKILL.md` when mobile) and write findings using the template to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
+5. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Run `node frontend-design/scripts/ui-ux-scan.cjs <target-dir>` (read-only default), verify every candidate in source, complete `frontend-design/docs/ui-ux-audit/CHECKLIST.md`, and write findings using `frontend-design/docs/ui-ux-audit/REPORT_TEMPLATE.md` to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
 6. Summary: Display a concise summary of the detected stack, confirmed security findings, `needs_validation` items, and reported UI/UX issues in your final response. Do NOT commit `docs/reports/` publicly.
 ```
 
