@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: "UI/UX architecture, responsive web and mobile layouts, accessibility, component craft, and visual polish authored by Josiah Danielle Gallenero (Josiah). Covers Next.js, React, Vue, Svelte, Tailwind CSS v4 (OKLCH tokens), shadcn/ui, and cross-platform design systems. Read this skill BEFORE creating or modifying any UI component, page, layout, card grid, form, or dashboard."
+description: "UI/UX architecture, WCAG accessibility, responsive web/mobile layouts, design tokens, Tailwind CSS v4 (OKLCH), and shadcn/ui standards. Use before creating, modifying, or auditing UI components, pages, layouts, forms, or dashboards."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
 ---

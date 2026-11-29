@@ -1,6 +1,6 @@
 ---
 name: josiah-dev-skills
-description: "Josiah Dev Skills (josiah-dev-skills) — Master orchestrator skill for web development, mobile engineering, multi-stack backend engineering, UI/UX design, GitHub PR/spec workflows, Supabase/Postgres, and defensive security auditing. Automatically routes tasks across Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/NestJS, Python/FastAPI, ASP.NET Core, React Native/Expo, SQL/NoSQL, and Supabase."
+description: "Entry-point router for Josiah Dev Skills. Load this first on any web, mobile, backend, full-stack, or security audit task to detect the project stack and route on demand to the right specialized sub-skill."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
   repository: "https://github.com/josiahdev1/skills"
@@ -12,7 +12,9 @@ metadata:
 
 This repository is a unified, local-first suite of agent skills for **all web development, mobile development, backend/API engineering, database/Supabase optimization, GitHub workflows, and defensive security auditing** across modern tech stacks (**Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/Express/NestJS, Python/FastAPI/Django, ASP.NET Core, React Native/Expo, Flutter, iOS/Android, PostgreSQL, MySQL, MongoDB, and Supabase**).
 
-When working on any repository, read this routing guide first and load every sub-skill that applies to the task.
+**Load on demand:** Read this routing guide first, then read **only the sub-skills needed for the current phase** rather than loading every skill upfront.
+
+**Context-Budget Rule:** For medium or large codebases, audit in focused chunks by area (e.g., auth/sessions, APIs/Server Actions, database/RLS, frontend/mobile UI, config/dependencies) and track completed vs. pending units in `coverage-ledger.json` so work can pause and resume cleanly across sessions without losing coverage.
 
 > **Conditional Supabase Activation:** Load `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data` **automatically whenever the target project uses Supabase** (e.g., `@supabase/supabase-js`, `@supabase/ssr`, `supabase/config.toml`, or Supabase env vars). They are **never required** on non-Supabase projects.
 
@@ -34,7 +36,7 @@ Inspect repository manifests directly—never guess the stack from memory. For *
 
 ## Automatic End-to-End Audit & Remediation Flow
 
-1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load every matching sub-skill from the routing matrix below automatically.
+1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load sub-skills on demand for each phase from the routing matrix below.
 2. **Security Audit to `docs/reports/`**: Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, and `docs/reports/NEEDS_VALIDATION.md`.
 3. **Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)**: Audit frontend/mobile UI against [frontend-design/SKILL.md](frontend-design/SKILL.md) (and [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) when mobile) and write all findings to `docs/reports/UI_UX_AUDIT_REPORT.md` **strictly without modifying any UI/UX, layout, or styling code**.
 4. **Auto-Fix Security Only & Verify**: Read `docs/reports/`, fix **only** confirmed security vulnerabilities cleanly in source code (leaving UI/UX and styling untouched), verify typecheck/lint/tests/build pass with zero errors, and display both the fixed security issues and the reported UI/UX issues in the final response.

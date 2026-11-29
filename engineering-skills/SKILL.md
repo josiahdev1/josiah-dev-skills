@@ -1,6 +1,6 @@
 ---
 name: engineering-skills
-description: "Universal full-stack software engineering standards authored by Josiah Danielle Gallenero (Josiah) for web, backend, and mobile applications (Next.js, React/Vue/Svelte, Laravel/PHP, Node.js/NestJS, Python/FastAPI, ASP.NET Core, React Native/Expo, PostgreSQL/MySQL/MongoDB, and Supabase). Use when designing architecture, API/server security, database models, validation, testing, CI/CD, or performance optimization."
+description: "Cross-cutting software architecture, Server/Client boundaries, input validation, testing strategy, CI/CD, and code quality standards. Use for system design, refactoring, test architecture, or release engineering across any stack."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
 ---

@@ -1,6 +1,6 @@
 ---
 name: supabase-realtime-data
-description: "Supabase Realtime architecture, authorized channel/subscription filters, @supabase/ssr client helpers, and graceful fallback patterns for Next.js + Supabase applications. Use when implementing live subscriptions (postgres_changes, Broadcast, Presence), configuring browser/server/middleware Supabase clients, or auditing Realtime access controls."
+description: "Supabase Realtime subscriptions (postgres_changes, Broadcast, Presence), authorized channel filters, @supabase/ssr client helpers, and reconnect/fallback patterns. Use when implementing or auditing live Realtime channels."
 metadata:
   author: "Supabase & Josiah Danielle Gallenero (Josiah)"
   upstream: "https://github.com/supabase/agent-skills"

@@ -1,6 +1,6 @@
 ---
 name: web-backend-engineering
-description: "Web and backend engineering standards covering APIs, auth/sessions, rate limiting, caching, servers, and multi-stack architectures (Next.js, React, Vue, Svelte, Laravel/PHP, Node.js/NestJS/Express, Python/FastAPI/Django, ASP.NET Core, PostgreSQL, MySQL, MongoDB). Use when designing REST/RPC/GraphQL APIs, server security, caching, rate limiting, queues, database access, or deployment pipelines."
+description: "Backend and API engineering rules for REST/RPC/GraphQL services, auth/sessions, caching, rate limiting, queues, and SQL/NoSQL data access across Node/NestJS, Laravel, Django/FastAPI, ASP.NET Core, and web server routes."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
 ---

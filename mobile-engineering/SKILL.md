@@ -1,6 +1,6 @@
 ---
 name: mobile-engineering
-description: "Mobile engineering standards for React Native, Expo, Flutter, iOS, and Android apps covering offline/local state, secure credential storage, deep links, permissions, hardware APIs (camera, GPS, notifications, biometrics), performance, and mobile builds. Use when building or reviewing mobile screens, navigation, native integrations, or release pipelines."
+description: "Mobile engineering standards for React Native, Expo, Flutter, iOS, and Android apps: offline/local state, Keychain/Keystore secret storage, deep links, device permissions, hardware APIs, 60/120fps performance, and mobile builds."
 metadata:
   author: "Josiah Danielle Gallenero (Josiah)"
 ---
