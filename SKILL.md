@@ -19,8 +19,9 @@ When working on any repository, read this routing guide first and load every sub
 ## Automatic End-to-End Audit & Remediation Flow
 
 1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load every matching sub-skill from the routing matrix below automatically.
-2. **Audit to `docs/reports/`**: Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, and `docs/reports/NEEDS_VALIDATION.md`.
-3. **Auto-Fix & Verify**: Read `docs/reports/`, fix every confirmed vulnerability cleanly in source code using the matching engineering, frontend/mobile, backend, and Supabase skills, verify typecheck/lint/tests/build pass with zero errors, and display a clear summary of all fixed issues in the final response.
+2. **Security Audit to `docs/reports/`**: Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/SECURITY_AUDIT_REPORT.md`, `docs/reports/FINDINGS_DETAIL.md`, and `docs/reports/NEEDS_VALIDATION.md`.
+3. **Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)**: Audit frontend/mobile UI against [frontend-design/SKILL.md](frontend-design/SKILL.md) (and [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) when mobile) and write all findings to `docs/reports/UI_UX_AUDIT_REPORT.md` **strictly without modifying any UI/UX, layout, or styling code**.
+4. **Auto-Fix Security Only & Verify**: Read `docs/reports/`, fix **only** confirmed security vulnerabilities cleanly in source code (leaving UI/UX and styling untouched), verify typecheck/lint/tests/build pass with zero errors, and display both the fixed security issues and the reported UI/UX issues in the final response.
 
 ---
 

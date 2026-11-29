@@ -8,19 +8,20 @@ Modular web, mobile, full-stack, and website security audit skills installed loc
 
 1. Click the **Copy** icon on the prompt box below.
 2. Open your project in **Antigravity, Claude Code, OpenCode, Codex, or Cursor** and paste it.
-3. The agent automatically installs `https://github.com/josiahdev1/skills` + Cloudflare's `security-audit-skill`, audits your project into `docs/reports/`, fixes every confirmed vulnerability, verifies your build/tests, and summarizes everything fixed.
+3. The agent automatically installs `https://github.com/josiahdev1/skills` + Cloudflare's `security-audit-skill`, writes security reports + a report-only UI/UX audit into `docs/reports/`, fixes only confirmed security vulnerabilities (without touching UI/UX or styling), verifies your build/tests, and summarizes both the fixed security issues and reported UI/UX issues.
 
 ```text
 Install & run https://github.com/josiahdev1/skills (and sync Cloudflare's https://github.com/cloudflare/security-audit-skill) locally in this workspace—no Docker.
 
 1. Auto-Install & Sync Locally: Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder). Install or sync `https://github.com/josiahdev1/skills` and `https://github.com/cloudflare/security-audit-skill` locally if missing or outdated—do not ask me to run manual commands first.
 2. Auto-Detect Stack & Load Skills: Inspect the workspace directly to detect whether this project is web, mobile, backend, or full-stack (and whether Supabase is used). Read the root `SKILL.md` orchestrator first, then load all matching sub-skill `SKILL.md` files automatically—do not ask me to describe the stack or files.
-3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code end-to-end (routes, APIs, controllers/Server Actions, middleware, auth/sessions/OTPs/CSRF/cookies/rate limits, access control/IDOR/RBAC/mass assignment, SQL/NoSQL/command/template injection, XSS/SVG/HTML/exports, SSRF/open redirects, secrets/`.env`/client-bundle exposure, security headers/CORS, error/stack-trace leaks, dependency advisories, and Supabase RLS/`service_role`/Storage/Realtime checks when Supabase is present). Write the structured reports to:
+3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code end-to-end (routes, APIs, controllers/Server Actions, middleware, auth/sessions/OTPs/CSRF/cookies/rate limits, access control/IDOR/RBAC/mass assignment, SQL/NoSQL/command/template injection, XSS/SVG/HTML/exports, SSRF/open redirects, secrets/`.env`/client-bundle exposure, security headers/CORS, error/stack-trace leaks, dependency advisories, and Supabase RLS/`service_role`/Storage/Realtime checks when Supabase is present). Write structured reports to:
    - `docs/reports/SECURITY_AUDIT_REPORT.md`
    - `docs/reports/FINDINGS_DETAIL.md`
    - `docs/reports/NEEDS_VALIDATION.md`
-4. Auto-Fix From `docs/reports/`: Automatically read `docs/reports/` and fix every confirmed vulnerability cleanly in the source code (preserving intended functionality and applying the matching engineering, UI, mobile, backend, and Supabase skills).
-5. Verify & Summarize: Run typecheck, lint, tests, and production build until all pass with zero errors, then display a clear summary of every fixed issue (with file paths and verification results) in your final response.
+4. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect the frontend/mobile UI against `frontend-design/SKILL.md` (responsive layout/overflow, WCAG accessibility, semantic tokens/contrast, zero-CLS skeletons, component craft, mobile safe areas) and document all findings in `docs/reports/UI_UX_AUDIT_REPORT.md`. **STRICTLY REPORT-ONLY: do NOT modify any UI/UX, layout, component styling, or CSS code.**
+5. Auto-Fix Confirmed Security Vulnerabilities Only: Read `docs/reports/` and fix ONLY confirmed security vulnerabilities cleanly in the source code (preserving intended functionality and leaving all UI/UX and styling untouched).
+6. Verify & Summarize: Run typecheck, lint, tests, and production build until all pass with zero errors, then display a clear summary of BOTH (a) all fixed security issues with file paths and verification results, and (b) all reported UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md` in your final response.
 ```
 
 ---
