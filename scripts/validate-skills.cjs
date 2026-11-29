@@ -312,6 +312,74 @@ for (const file of allFiles) {
 }
 checks.push(`Shebang LF check: ${shebangCount} shebang file(s) verified LF-only`);
 
+// 10. Validate README.md Run A / Run B prompt blocks, tag-version pin, and <skills-dir>/ paths
+const readmePath = path.join(REPO_ROOT, "README.md");
+const pkgPath = path.join(REPO_ROOT, "package.json");
+if (fs.existsSync(readmePath) && fs.existsSync(pkgPath)) {
+  const readmeContent = fs.readFileSync(readmePath, "utf8");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  const expectedTag = `v${pkg.version}`;
+
+  const runAMatch = readmeContent.match(/### Run A[^\n]*\r?\n\r?\n```text\r?\n([\s\S]*?)\r?\n```/);
+  const runBMatch = readmeContent.match(/### Run B[^\n]*\r?\n\r?\n```text\r?\n([\s\S]*?)\r?\n```/);
+
+  if (!runAMatch) {
+    errors.push("[README Prompts] Missing '### Run A' ```text``` prompt block in README.md");
+  }
+  if (!runBMatch) {
+    errors.push("[README Prompts] Missing '### Run B' ```text``` prompt block in README.md");
+  }
+
+  const promptBlocks = [
+    { label: "Run A", body: runAMatch ? runAMatch[1] : "" },
+    { label: "Run B", body: runBMatch ? runBMatch[1] : "" },
+  ];
+
+  for (const { label, body } of promptBlocks) {
+    if (!body) continue;
+    for (const forbidden of ["<TAG_OR_SHA>", "<COMMIT_SHA_OR_TAG>"]) {
+      if (body.includes(forbidden)) {
+        errors.push(`[README Prompts] Forbidden placeholder '${forbidden}' found in ${label} prompt block`);
+      }
+    }
+    if (/\bTODO\b/.test(body)) {
+      errors.push(`[README Prompts] Forbidden 'TODO' found in ${label} prompt block`);
+    }
+    const tagMatches = body.match(/\bv\d+\.\d+\.\d+\b/g) || [];
+    if (tagMatches.length === 0) {
+      errors.push(`[README Prompts] No pinned semver tag (expected ${expectedTag}) found in ${label} prompt block`);
+    } else {
+      for (const foundTag of tagMatches) {
+        if (foundTag !== expectedTag) {
+          errors.push(`[README Prompts] Tag '${foundTag}' in ${label} prompt block does not match package.json (${expectedTag})`);
+        }
+      }
+    }
+  }
+
+  if (runAMatch) {
+    const runABody = runAMatch[1];
+    const skillsDirPaths = new Set();
+    for (const m of runABody.matchAll(/<skills-dir>\/([A-Za-z0-9._\/-]+)/g)) {
+      skillsDirPaths.add(m[1].replace(/[.,;:)\]]+$/, ""));
+    }
+    // Also verify sibling ui-ux-audit docs referenced by filename in Run A step 5
+    const uiUxDocsDir = "frontend-design/docs/ui-ux-audit";
+    for (const docName of ["HOW_TO_FIND.md", "REPORT_TEMPLATE.md"]) {
+      if (runABody.includes(docName)) {
+        skillsDirPaths.add(`${uiUxDocsDir}/${docName}`);
+      }
+    }
+    for (const relPath of skillsDirPaths) {
+      const resolved = path.join(REPO_ROOT, relPath);
+      if (!fs.existsSync(resolved)) {
+        errors.push(`[README Prompts] Referenced path under <skills-dir>/ does not exist: ${relPath}`);
+      }
+    }
+    checks.push(`README prompt guard: Run A & Run B blocks valid, pinned to ${expectedTag}, ${skillsDirPaths.size} <skills-dir> paths verified`);
+  }
+}
+
 console.log("=== Next.js + Supabase Skills Repository Validation ===");
 for (const c of checks) {
   console.log(`  [OK] ${c}`);
