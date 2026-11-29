@@ -18,8 +18,16 @@ This repository (`josiah-dev-skills`) incorporates and extends open-source agent
 
 ---
 
-## 4. External Tooling & Methodology References (Not Vendored)
-- **CodeRabbit** (`https://github.com/coderabbitai/skills`, `https://docs.coderabbit.ai/cli`, `https://www.coderabbit.ai/verify`) — Referenced externally for opt-in CLI code review (`coderabbit review --agent`) and hosted PR verification (`@coderabbitai verify`). No CodeRabbit skill files are vendored in this repository; `docs/.coderabbit.yaml` is a custom configuration template (`custom — not from Cloudflare/CodeRabbit`).
+## 4. CodeRabbit — `coderabbitai/skills`
+- **Upstream Repository:** https://github.com/coderabbitai/skills
+- **Tracked Upstream Commit:** see [CODERABBIT_UPSTREAM_SHA](CODERABBIT_UPSTREAM_SHA) (`f0c27e8b1c8f0bf9e51dd30d55ae4d1effef5071`)
+- **License:** MIT License, Copyright (c) 2026 CodeRabbit AI
+- **Included Synced Folders:** `autofix/`, `code-review/`, `coderabbit-config/`, `coderabbit-secure/`, `coderabbit-setup/` (unmodified upstream copies, synced weekly via PR-gated `.github/workflows/sync-coderabbit-skills.yml`).
+- **Usage Note:** Opt-in only; CodeRabbit CLI/PR review sends code to CodeRabbit's hosted service. `docs/.coderabbit.yaml` is a custom configuration template (`custom — not from Cloudflare/CodeRabbit`).
+
+---
+
+## 5. Methodology & Standards References
 - **Trail of Bits** & **OWASP ASVS 5.0 / CVSS v4.0** — Referenced as methodology and standards inspiration in `security-audit-plus/`.
 - No endorsement by Cloudflare, CodeRabbit, Trail of Bits, OWASP, Supabase, or Proyecto 26 is implied.
 

@@ -91,7 +91,7 @@ Stopping is expected in these cases. It is the safety check working, not a bug.
 | [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) | React Native/Expo, Flutter, iOS/Android, offline/local state, permissions, hardware & builds |
 | [security-audit/SKILL.md](security-audit/SKILL.md) | Cloudflare-driven 6-phase security audit, 14 upstream handbooks, read-only `engine-scanner.cjs` & `docs/reports/` output |
 | [security-audit-plus/GAP-MATRIX.md](security-audit-plus/GAP-MATRIX.md) | Sync-safe delta handbooks (`custom — not from Cloudflare/CodeRabbit`): variant analysis, fail-open audit, Git history, CI supply chain, ASVS 5.0 / CVSS v4.0 gate, threat model & stack checklists |
-| **CodeRabbit (external)** | Opt-in CLI code review (`coderabbit review --agent`) & PR agentic QA (`@coderabbitai verify`) via [`coderabbitai/skills`](https://github.com/coderabbitai/skills) (`npx skills add coderabbitai/skills`) + [docs/.coderabbit.yaml](docs/.coderabbit.yaml) template |
+| **CodeRabbit (synced, opt-in)** | Synced from [`coderabbitai/skills`](https://github.com/coderabbitai/skills) (MIT, see [CODERABBIT_UPSTREAM_SHA](CODERABBIT_UPSTREAM_SHA)): [code-review/SKILL.md](code-review/SKILL.md), [autofix/SKILL.md](autofix/SKILL.md), [coderabbit-secure/SKILL.md](coderabbit-secure/SKILL.md), [coderabbit-config/SKILL.md](coderabbit-config/SKILL.md), [coderabbit-setup/SKILL.md](coderabbit-setup/SKILL.md) + [docs/.coderabbit.yaml](docs/.coderabbit.yaml) *(opt-in only — sends code to CodeRabbit's hosted service)* |
 | [supabase/SKILL.md](supabase/SKILL.md) | Supabase Auth, RLS/Storage security, CLI, MCP & migrations *(auto-activated when Supabase is used)* |
 | [supabase-postgres-best-practices/SKILL.md](supabase-postgres-best-practices/SKILL.md) | 30+ Postgres indexing, RLS performance, pooling & query rules *(auto-activated when Supabase/Postgres is used)* |
 | [supabase-realtime-data/SKILL.md](supabase-realtime-data/SKILL.md) | Authorized Realtime channels, subscription filters & `@supabase/ssr` *(auto-activated when Supabase Realtime is used)* |
@@ -108,7 +108,7 @@ Stopping is expected in these cases. It is the safety check working, not a bug.
 - **OWASP ASVS 5.0** — application security verification standard reference.
 - **Supabase** ([`supabase/agent-skills`](https://github.com/supabase/agent-skills)) — `supabase`, `supabase-postgres-best-practices`, and `supabase-realtime-data` (auto-activated when Supabase is used).
 - **Proyecto 26** ([`proyecto26/github-skills`](https://github.com/proyecto26/github-skills)) — `github-writing-templates` and `github-stacked-prs` (MIT).
-- **CodeRabbit** ([`coderabbitai/skills`](https://github.com/coderabbitai/skills)) — external CLI and review conventions (opt-in only; not vendored).
+- **CodeRabbit** ([`coderabbitai/skills`](https://github.com/coderabbitai/skills)) — synced MIT-licensed CLI review skills (`autofix`, `code-review`, `coderabbit-config`, `coderabbit-secure`, `coderabbit-setup`; opt-in only, sends code to CodeRabbit's hosted service).
 
 *No endorsement by Cloudflare, Trail of Bits, OWASP, Supabase, Proyecto 26, or CodeRabbit is implied.*
 
