@@ -21,6 +21,8 @@ coverage/
 *.tsbuildinfo
 
 # Local Test, Audit & Temporary Artifacts
+# Do NOT commit docs/reports/ publicly — contains private security findings
+docs/reports/
 temp-sample-*.json
 TARGET_CODEBASE_ASSESSMENT.md
 GENERATED_MIGRATION_BLUEPRINT.md

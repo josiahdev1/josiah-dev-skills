@@ -6,22 +6,49 @@ Modular web, mobile, full-stack, and website security audit skills installed loc
 
 ## How to Use (Copy & Paste)
 
-1. Click the **Copy** icon on the prompt box below.
-2. Open your project in **Antigravity, Claude Code, OpenCode, Codex, or Cursor** and paste it.
-3. The agent automatically installs `https://github.com/josiahdev1/skills` + Cloudflare's `security-audit-skill`, writes security reports + a report-only UI/UX audit into `docs/reports/`, fixes only confirmed security vulnerabilities (without touching UI/UX or styling), verifies your build/tests, and summarizes both the fixed security issues and reported UI/UX issues.
+1. Click the **Copy** icon on either **Run A (Audit & Reports Only)** or **Run B (Fix Confirmed Issues Only)** below.
+2. Replace `<COMMIT_SHA_OR_TAG>` with a pinned commit SHA or release tag (never track an unpinned default branch for security tooling).
+3. Open your project in **Antigravity, Claude Code, OpenCode, Codex, or Cursor** and paste it.
+
+> **Warning:** `docs/reports/` is listed in `.gitignore` — **do not commit `docs/reports/` to a public repository**, as security findings and exploit scenarios should remain private until remediated.
+
+### Run A — Audit & Reports Only (Read-Only on Source Code)
 
 ```text
-Install & run https://github.com/josiahdev1/skills (and sync Cloudflare's https://github.com/cloudflare/security-audit-skill) locally in this workspace—no Docker.
+Install & run https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> (and Cloudflare's https://github.com/cloudflare/security-audit-skill@c1c8a8c) locally in this workspace—no Docker. Do NOT modify application source code in Run A.
 
-1. Auto-Install & Sync Locally: Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder). Install or sync `https://github.com/josiahdev1/skills` and `https://github.com/cloudflare/security-audit-skill` locally if missing or outdated—do not ask me to run manual commands first.
-2. Auto-Detect Stack & Load Skills: Inspect the workspace directly to detect whether this project is web, mobile, backend, or full-stack (and whether Supabase is used). Read the root `SKILL.md` orchestrator first, then load all matching sub-skill `SKILL.md` files automatically—do not ask me to describe the stack or files.
-3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code end-to-end (routes, APIs, controllers/Server Actions, middleware, auth/sessions/OTPs/CSRF/cookies/rate limits, access control/IDOR/RBAC/mass assignment, SQL/NoSQL/command/template injection, XSS/SVG/HTML/exports, SSRF/open redirects, secrets/`.env`/client-bundle exposure, security headers/CORS, error/stack-trace leaks, dependency advisories, and Supabase RLS/`service_role`/Storage/Realtime checks when Supabase is present). Write structured reports to:
+1. Pinned Local Install & Script Review: Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder). Install or sync only at the pinned tag/commit SHA above—never pull an unpinned default branch. Skim any `.cjs` script before executing it, and run scanners strictly read-only.
+2. Auto-Detect Stack & Load Skills On Demand: Inspect the workspace directly (handling monorepos per workspace/package) to detect web, mobile, backend, full-stack, and Supabase signals. Read the root `SKILL.md` orchestrator first, then load only the sub-skill `SKILL.md` files needed for the current phase.
+3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `coverage-ledger.json` so work can resume across sessions). Include a **Detected Stack** section with file-path evidence at the top of `docs/reports/SECURITY_AUDIT_REPORT.md`, and write:
    - `docs/reports/SECURITY_AUDIT_REPORT.md`
    - `docs/reports/FINDINGS_DETAIL.md`
    - `docs/reports/NEEDS_VALIDATION.md`
-4. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect the frontend/mobile UI against `frontend-design/SKILL.md` (responsive layout/overflow, WCAG accessibility, semantic tokens/contrast, zero-CLS skeletons, component craft, mobile safe areas) and document all findings in `docs/reports/UI_UX_AUDIT_REPORT.md`. **STRICTLY REPORT-ONLY: do NOT modify any UI/UX, layout, component styling, or CSS code.**
-5. Auto-Fix Confirmed Security Vulnerabilities Only: Read `docs/reports/` and fix ONLY confirmed security vulnerabilities cleanly in the source code (preserving intended functionality and leaving all UI/UX and styling untouched).
-6. Verify & Summarize: Run typecheck, lint, tests, and production build until all pass with zero errors, then display a clear summary of BOTH (a) all fixed security issues with file paths and verification results, and (b) all reported UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md` in your final response.
+   Definitions & Redaction Rules:
+   - A finding is **confirmed** ONLY if it has a concrete `file:line`, a reachable code path, and a clear exploit scenario.
+   - Anything lacking source/local proof is `needs_validation` and must NEVER be auto-fixed.
+   - **Redact all secret values** in every report: show only a short non-sensitive prefix (e.g., first 4–6 chars + `...[REDACTED]`) and the `file:line` location. Never print full keys, tokens, or passwords.
+4. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect frontend/mobile UI against `frontend-design/SKILL.md` (and `mobile-engineering/SKILL.md` when mobile) and write findings using the fixed report template to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
+5. Summary: Display a concise summary of the detected stack, confirmed security findings, `needs_validation` items, and reported UI/UX issues in your final response. Do NOT commit `docs/reports/` publicly.
+```
+
+### Run B — Fix Confirmed Security Issues Only (After Reviewing Run A Reports)
+
+```text
+Using the reports already generated in `docs/reports/` from Run A (with https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> installed locally—no Docker):
+
+1. Baseline & Safe Branching:
+   - Create a dedicated git branch before editing any code (never commit directly to `main`).
+   - Record a baseline of all existing lint, typecheck, test, and build failures BEFORE making any edits.
+2. Fix Confirmed Findings Only:
+   - Read `docs/reports/SECURITY_AUDIT_REPORT.md` and `docs/reports/FINDINGS_DETAIL.md`.
+   - Fix ONLY **confirmed** security vulnerabilities (concrete `file:line`, reachable code path, clear exploit scenario). **NEVER** auto-fix `NEEDS_VALIDATION` items.
+   - **Database safety:** Never apply migrations or alter RLS/policies against a live database—only write local migration files for human review.
+   - **UI safety:** No visual or styling changes; minimal component code changes are allowed only when required for a security fix (e.g., preventing XSS).
+   - Commit each fix separately with a clear commit message, and add or update a regression test for each fixed finding (noting the test in the report).
+3. Honest Verification & Summary:
+   - Re-run lint, typecheck, tests, and production build and compare against the recorded baseline.
+   - **NEVER** disable lint rules, loosen `tsconfig`, or skip/delete tests to get green. Report any pre-existing or unfixable failures transparently.
+   - Display a clear summary of (a) every fixed confirmed security issue (with commit SHA, file paths, and regression tests), (b) any unresolved or pre-existing verification failures, and (c) the reported UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md`.
 ```
 
 ---
@@ -30,7 +57,7 @@ Install & run https://github.com/josiahdev1/skills (and sync Cloudflare's https:
 
 | Skill | Focus |
 | :--- | :--- |
-| [SKILL.md](SKILL.md) | Master orchestrator (`josiah-dev-skills`) & automatic stack routing |
+| [SKILL.md](SKILL.md) | Master orchestrator (`josiah-dev-skills`) & grounded stack routing |
 | [engineering-skills/SKILL.md](engineering-skills/SKILL.md) | Full-stack architecture, security boundaries, validation, testing & CI/CD |
 | [frontend-design/SKILL.md](frontend-design/SKILL.md) | UI/UX, responsive web & mobile layouts, WCAG accessibility, Tailwind v4 & `shadcn/ui` |
 | [web-backend-engineering/SKILL.md](web-backend-engineering/SKILL.md) | APIs, auth/sessions, rate limiting, caching, servers & multi-stack backends |
