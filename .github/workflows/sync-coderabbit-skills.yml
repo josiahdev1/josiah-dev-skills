@@ -1,0 +1,144 @@
+name: Sync CodeRabbit Skills
+
+on:
+  schedule:
+    # Run every Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync-coderabbit-skills:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout skills repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Clone upstream coderabbitai/skills
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/upstream-coderabbit-skills
+          git clone --depth 1 --branch main https://github.com/coderabbitai/skills.git /tmp/upstream-coderabbit-skills
+          UPSTREAM_SHA=$(git -C /tmp/upstream-coderabbit-skills rev-parse --short HEAD)
+          UPSTREAM_SHA_FULL=$(git -C /tmp/upstream-coderabbit-skills rev-parse HEAD)
+          echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
+          echo "UPSTREAM_SHA_FULL=${UPSTREAM_SHA_FULL}" >> "$GITHUB_ENV"
+
+      - name: Discover and sync upstream skill folders
+        run: |
+          set -euo pipefail
+          UPSTREAM_SKILLS_DIR="/tmp/upstream-coderabbit-skills/skills"
+          if [ ! -d "$UPSTREAM_SKILLS_DIR" ]; then
+            echo "Upstream skills/ directory not found" >&2
+            exit 1
+          fi
+
+          DISCOVERED=()
+          for dir in "$UPSTREAM_SKILLS_DIR"/*/; do
+            [ -d "$dir" ] || continue
+            skill_name=$(basename "$dir")
+            if [ -f "${dir}SKILL.md" ]; then
+              DISCOVERED+=("$skill_name")
+              mkdir -p "./${skill_name}"
+              rsync -av --delete \
+                --exclude='.git' \
+                --exclude='.github' \
+                "$dir" "./${skill_name}/"
+            fi
+          done
+
+          IFS=,
+          SKILLS_CSV="${DISCOVERED[*]}"
+          unset IFS
+
+          cat > CODERABBIT_UPSTREAM_SHA <<EOF
+          sha=${UPSTREAM_SHA_FULL}
+          repo=https://github.com/coderabbitai/skills
+          license=MIT
+          skills=${SKILLS_CSV}
+          EOF
+          sed -i 's/^          //' CODERABBIT_UPSTREAM_SHA
+          echo "SYNCED_SKILLS=${SKILLS_CSV}" >> "$GITHUB_ENV"
+
+      - name: Scan synced skills with engine-scanner and risky-instruction checks
+        run: |
+          set -euo pipefail
+          SCAN_OUT="/tmp/coderabbit-scan-report.txt"
+          : > "$SCAN_OUT"
+          IFS=',' read -r -a SKILL_LIST <<< "$SYNCED_SKILLS"
+          for s in "${SKILL_LIST[@]}"; do
+            echo "=== engine-scanner: ${s} ===" >> "$SCAN_OUT"
+            node security-audit/engine-scanner.cjs "./${s}" >> "$SCAN_OUT" || true
+          done
+
+          RISK_OUT="/tmp/coderabbit-risk-flags.txt"
+          : > "$RISK_OUT"
+          for s in "${SKILL_LIST[@]}"; do
+            grep -rnE '(curl[^|]*\|\s*(ba)?sh|wget[^|]*\|\s*(ba)?sh|coderabbit\s+auth\s+login|API_KEY|ACCESS_TOKEN|GITHUB_TOKEN|send.*code|upload.*diff)' "./${s}" >> "$RISK_OUT" || true
+          done
+          if [ ! -s "$RISK_OUT" ]; then
+            echo "No risky instruction patterns matched." > "$RISK_OUT"
+          fi
+
+          {
+            echo "SCAN_SUMMARY<<EOF"
+            head -n 80 "$SCAN_OUT"
+            echo "EOF"
+            echo "RISK_FLAGS<<EOF"
+            head -n 80 "$RISK_OUT"
+            echo "EOF"
+            echo "DIFF_SUMMARY<<EOF"
+            git diff --stat -- "${SKILL_LIST[@]}" CODERABBIT_UPSTREAM_SHA || true
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Run repository validators
+        run: node scripts/validate-skills.cjs
+
+      - name: Create Pull Request if upstream changes were detected (PR-only, no auto-merge)
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/sync-coderabbit-skills
+          delete-branch: true
+          commit-message: "chore(coderabbit): sync upstream coderabbitai/skills (${{ env.UPSTREAM_SHA }})"
+          title: "chore(coderabbit): sync upstream coderabbitai/skills (${{ env.UPSTREAM_SHA }})"
+          body: |
+            Automated weekly sync from [`coderabbitai/skills`](https://github.com/coderabbitai/skills) (`main` @ `${{ env.UPSTREAM_SHA }}`).
+
+            ### Synced Skills
+            `${{ env.SYNCED_SKILLS }}` (recorded in `CODERABBIT_UPSTREAM_SHA`).
+
+            ### Diff Summary
+            ```text
+            ${{ env.DIFF_SUMMARY }}
+            ```
+
+            ### Risky Instruction Review Flags (Manual Review Required)
+            Check for `curl | sh`, `coderabbit auth login`, token handling, or code sent over the network without explicit opt-in:
+            ```text
+            ${{ env.RISK_FLAGS }}
+            ```
+
+            ### Engine Scanner Summary (Read-Only)
+            ```text
+            ${{ env.SCAN_SUMMARY }}
+            ```
+
+            ### Validation
+            - `node scripts/validate-skills.cjs` passed on `ubuntu-latest`.
+            - PR-only workflow: review and merge manually (never auto-merge).
+          labels: |
+            automated-sync
+            coderabbit
