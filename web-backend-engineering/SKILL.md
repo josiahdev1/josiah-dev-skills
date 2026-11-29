@@ -28,19 +28,14 @@ Stack-agnostic engineering standards for building maintainable, high-throughput,
 ---
 
 ## 3. Databases & Data Access (PostgreSQL, MySQL, MongoDB, SQLite)
-- **Parameterized Queries Only**: Never concatenate user input into SQL (`DB::raw`, `queryRawUnsafe`, string-interpolated queries) or NoSQL filter objects (guard against MongoDB `$ne`/`$gt` operator injection).
-- **Schema Integrity & Migrations**: Enforce `NOT NULL`, unique constraints, foreign keys, and check constraints at the database level. Commit reversible, ordered migrations (Supabase CLI, Prisma, Drizzle, Laravel Migrations, Alembic, EF Core).
-- **Query Performance**: Index foreign keys and frequent filter/sort columns (composite and partial indexes), eliminate N+1 queries via eager loading/joins/batching, use cursor/keyset pagination for large collections, and pool connections with bounded timeouts.
+- Follow build-time SQL/NoSQL parameterization, N+1 prevention, and migration rules in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md) (and [../supabase-postgres-best-practices/SKILL.md](../supabase-postgres-best-practices/SKILL.md) for Postgres).
+- Enforce `NOT NULL`, unique constraints, foreign keys, and check constraints at the database layer, and use cursor/keyset pagination with bounded connection pool timeouts for high-volume endpoints.
 
 ---
 
 ## 4. Authentication, Sessions & Web Security
-- **Verified Identity on Every Request**: Verify session cookies or JWT signatures, issuer, audience, and expiration server-side on every protected route. Never trust client-supplied user IDs, roles, or editable user metadata for authorization.
-- **Tenant & Object-Level Authorization (BOLA / IDOR)**: Enforce ownership and tenant scoping in both application middleware/policies and database Row-Level Security (where supported).
-- **Web Defense Baseline**:
-  - **CSRF & Cookies**: Use `HttpOnly`, `Secure`, `SameSite=Lax/Strict` session cookies and framework CSRF protection/origin checks on state-changing requests.
-  - **CORS & Redirects**: Configure explicit origin allowlists (never `*` with credentials) and restrict redirect parameters (`next`, `returnTo`) to relative paths.
-  - **SSRF & Uploads**: Validate outbound URLs against private/metadata IP ranges (`169.254.169.254`, RFC1918) and store user uploads in isolated object storage with strict MIME/size limits.
+- Follow canonical build-time rules for server-side auth verification, IDOR/BOLA, CSRF, open redirects, SSRF, and secret quarantine in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md).
+- **Backend-Specific Controls**: Configure explicit CORS origin allowlists (never `*` with credentials), enforce `HttpOnly`/`Secure`/`SameSite` cookie attributes on session cookies, and isolate user file uploads in object storage with MIME/size validation.
 
 ---
 

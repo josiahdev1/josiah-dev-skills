@@ -14,15 +14,12 @@ Guidance for building secure, resilient Realtime subscriptions and `@supabase/ss
 
 ## 1. Environment Variables & SSR Client Setup
 
-- **Public (Client-Safe) Variables**:
-  - `NEXT_PUBLIC_SUPABASE_URL`: Target Supabase project URL (e.g., `https://<project-ref>.supabase.co`).
-  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`): Public publishable/anon key only.
-- **Server-Only Secret Quarantine**:
-  - **Never** expose `SUPABASE_SERVICE_ROLE_KEY` in `NEXT_PUBLIC_*`, client components, or browser bundles. Keep service-role clients strictly in server-only modules (`import "server-only"`) and only when RLS bypass is explicitly required and audited.
+- Follow canonical secret quarantine (`NEXT_PUBLIC_*` vs. `SUPABASE_SERVICE_ROLE_KEY`) and server-side `getUser()` rules in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md) and [../supabase/SKILL.md](../supabase/SKILL.md).
+- **Public Client Variables**: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (or legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`).
 - **Standard `@supabase/ssr` Client Utilities**:
-  - **Browser Client** (`src/utils/supabase/client.ts` or `src/lib/supabase/client.ts`): Uses `createBrowserClient` for client components and Realtime channels.
-  - **Server Client** (`src/utils/supabase/server.ts` or `src/lib/supabase/server.ts`): Uses `createServerClient` with `cookies()` from `next/headers` for Server Components, Server Actions, and Route Handlers.
-  - **Session Refresh Middleware / Proxy** (`src/utils/supabase/middleware.ts` invoked via `src/middleware.ts` or Next.js 16 `src/proxy.ts`): Refreshes auth cookies via `supabase.auth.getUser()` on every request so SSR and Realtime receive valid, up-to-date JWTs.
+  - **Browser Client** (`src/utils/supabase/client.ts` or `src/lib/supabase/client.ts`): `createBrowserClient` for client components and Realtime channels.
+  - **Server Client** (`src/utils/supabase/server.ts` or `src/lib/supabase/server.ts`): `createServerClient` with `cookies()` from `next/headers`.
+  - **Session Refresh Middleware / Proxy** (`src/utils/supabase/middleware.ts` invoked via `src/middleware.ts` or Next.js 16 `src/proxy.ts`): refreshes auth cookies so SSR and Realtime receive valid JWTs.
 
 ---
 

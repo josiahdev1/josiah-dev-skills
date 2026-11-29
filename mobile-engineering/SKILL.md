@@ -54,7 +54,8 @@ Production standards for building secure, responsive, offline-resilient mobile a
 ---
 
 ## 6. Mobile Security & Release Builds
-- **Zero Embedded Secrets**: Never bundle server secrets, admin keys, or `SUPABASE_SERVICE_ROLE_KEY` into mobile binaries (APK/IPA files are trivially decompiled). Route privileged operations through authenticated backend APIs.
+- Follow canonical build-time secret quarantine and API security rules in [../engineering-skills/SKILL.md](../engineering-skills/SKILL.md).
+- **Zero Embedded Binary Secrets**: Never bundle admin keys or server credentials into mobile binaries (APK/IPA files are trivially decompiled); route privileged calls through authenticated backend APIs.
 - **WebView & IPC Hardening**: Disable arbitrary file access and untrusted JavaScript bridges in WebViews; restrict loaded origins to HTTPS allowlists.
 - **Signing & Release Pipelines**: Keep keystores, provisioning profiles, and signing certificates outside Git (managed via EAS Secrets / CI vaults). Enable code shrinking/obfuscation (R8/ProGuard) on Android release builds, test release builds on physical devices, and verify OTA updates (e.g., EAS Update) only target compatible native runtime versions.
 

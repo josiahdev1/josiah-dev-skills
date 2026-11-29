@@ -66,9 +66,6 @@ Inspect repository manifests directly—never guess the stack from memory. For *
 
 ---
 
-## Cross-Stack Engineering & Security Invariants
-
-1. **Server, Edge & API Boundaries**: Authenticate every protected endpoint/action server-side, enforce object/tenant-level authorization (BOLA/IDOR prevention), validate all inputs with strict schemas, quarantine secrets from client/mobile bundles, and prevent SQL/NoSQL injection, XSS, CSRF, SSRF, and open redirects.
-2. **Mobile & Local Data Safety**: Store auth tokens strictly in hardware-backed secure storage (Keychain / Keystore / `expo-secure-store`), validate all deep links and WebView origins, request device permissions just-in-time, and keep animations/lists smooth on the UI thread.
-3. **Database, RLS & Realtime Integrity**: Enable strict Row-Level Security (`USING` + `WITH CHECK`, `(select auth.uid())`) on exposed Supabase/Postgres tables, index foreign keys and query paths, avoid N+1 queries, scope Realtime subscriptions with RLS + explicit filters, and clean up channels on unmount.
-4. **Defensive Audit Discipline**: Run [security-audit/audit-all.cjs](security-audit/audit-all.cjs) and [security-audit/engine-scanner.cjs](security-audit/engine-scanner.cjs) where applicable; keep `needs_validation` items ungraded (no severity) until verified by bounded local/source evidence.
+## Canonical Rule Sources
+- **Build-time engineering & security rules** (auth/session verification, IDOR/BOLA, secret quarantine, input validation, SQL/SSRF/open-redirect/XSS/CSRF defenses, RLS, N+1, migrations): [engineering-skills/SKILL.md](engineering-skills/SKILL.md).
+- **Audit-time security checklist & scanners**: [security-audit/SKILL.md](security-audit/SKILL.md).
