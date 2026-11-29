@@ -34,12 +34,18 @@ Inspect repository manifests directly—never guess the stack from memory. For *
 
 **Mandatory Report Header:** Every `docs/reports/REPORT.md` MUST begin with a `## Detected Stack` section listing each detected stack (and each workspace/package in a monorepo) alongside exact evidence file paths (e.g., `apps/web/package.json`, `supabase/config.toml`).
 
-## Automatic End-to-End Audit & Remediation Flow
+## Two-Phase Audit & Remediation Flow
 
+### Run A — Audit & Reports Only (Read-Only on Source Code)
 1. **Auto-Detect Stack**: Inspect the workspace directly to detect whether it is web, mobile, backend, or full-stack (and whether Supabase is used), then load sub-skills on demand for each phase from the routing matrix below.
-2. **Security Audit to `docs/reports/`**: First add `docs/reports/` to the target project's `.gitignore` and verify it is ignored. Run the full security and vulnerability audit using [security-audit/SKILL.md](security-audit/SKILL.md) and write structured reports to `docs/reports/REPORT.md`, `docs/reports/FINDINGS-DETAIL.md`, and `docs/reports/NEEDS-VALIDATION.md`.
-3. **Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)**: Audit frontend/mobile UI against [frontend-design/SKILL.md](frontend-design/SKILL.md) (and [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) when mobile) and write all findings to `docs/reports/UI_UX_AUDIT_REPORT.md` **strictly without modifying any UI/UX, layout, or styling code**.
-4. **Auto-Fix Security Only & Verify**: Read `docs/reports/`, fix **only** confirmed security vulnerabilities cleanly in source code (leaving UI/UX and styling untouched), verify typecheck/lint/tests/build pass with zero errors, and display both the fixed security issues and the reported UI/UX issues in the final response.
+2. **Prepare `docs/reports/`**: Add `docs/reports/` to the target project's `.gitignore` and verify it is ignored (`git check-ignore docs/reports/`).
+3. **Security Audit (`docs/reports/`)**: Run the read-only scanner (`node security-audit/engine-scanner.cjs <target-dir>`) and full security audit using [security-audit/SKILL.md](security-audit/SKILL.md). Never execute target code unless a no-network, read-only sandbox is available; otherwise record the blocker as `needs_validation`. Write `docs/reports/REPORT.md` (starting with `## Detected Stack`), `docs/reports/FINDINGS-DETAIL.md`, and `docs/reports/NEEDS-VALIDATION.md`.
+4. **Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`)**: Audit frontend/mobile UI using [frontend-design/SKILL.md](frontend-design/SKILL.md) (and [mobile-engineering/SKILL.md](mobile-engineering/SKILL.md) when mobile) and write findings to `docs/reports/UI_UX_AUDIT_REPORT.md` **strictly without modifying any UI/UX, layout, or styling code**.
+
+### Run B — Fix Confirmed Security Issues Only (After Reviewing Run A)
+1. **Preconditions & Baseline**: If `docs/reports/` is missing, stop and instruct the user to run Run A first. Create a dedicated git branch and record a baseline of the project's existing lint, typecheck, test, and build results before editing any code.
+2. **Fix Confirmed Findings Only**: Read `docs/reports/REPORT.md` and `docs/reports/FINDINGS-DETAIL.md`. Fix **only** confirmed security vulnerabilities cleanly (never auto-fix `needs_validation`, never apply migrations or RLS changes to a live database, no visual/styling changes except minimal security-required component edits such as XSS fixes). Commit each fix separately with a regression test.
+3. **Verify Against Baseline**: Re-run the project's lint, typecheck, test, and build tooling and compare against the recorded baseline; never weaken lint rules, loosen types, or skip/delete tests. Report fixed security issues, any pre-existing/unfixable verification failures, and the UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md`.
 
 ---
 

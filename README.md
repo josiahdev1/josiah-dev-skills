@@ -6,8 +6,8 @@ Modular web, mobile, full-stack, and website security audit skills installed loc
 
 ## How to Use (Copy & Paste)
 
-1. Click the **Copy** icon on either **Run A (Audit & Reports Only)** or **Run B (Fix Confirmed Issues Only)** below.
-2. Replace `<COMMIT_SHA_OR_TAG>` with a pinned commit SHA or release tag (never track an unpinned default branch for security tooling).
+1. Click the **Copy** icon on **Run A (Audit & Reports Only)** first, then **Run B (Fix Confirmed Issues Only)** after reviewing the reports.
+2. Replace `<TAG_OR_SHA>` with a pinned release tag or commit SHA (never track an unpinned default branch for security tooling).
 3. Open your project in **Antigravity, Claude Code, OpenCode, Codex, or Cursor** and paste it.
 
 > **Warning:** `docs/reports/` is listed in `.gitignore` — **do not commit `docs/reports/` to a public repository**, as security findings and exploit scenarios should remain private until remediated.
@@ -15,11 +15,15 @@ Modular web, mobile, full-stack, and website security audit skills installed loc
 ### Run A — Audit & Reports Only (Read-Only on Source Code)
 
 ```text
-Install & run https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> (and Cloudflare's https://github.com/cloudflare/security-audit-skill@c1c8a8c) locally in this workspace—no Docker. Do NOT modify application source code in Run A.
+Clone https://github.com/josiahdev1/skills and check out <TAG_OR_SHA> (and clone https://github.com/cloudflare/security-audit-skill and check out c1c8a8c if syncing upstream) locally in this workspace—no Docker. Do NOT modify application source code in Run A.
 
-1. Pinned Local Install & Script Review: Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder). Install or sync only at the pinned tag/commit SHA above—never pull an unpinned default branch. Skim any `.cjs` script before executing it, and run scanners strictly read-only.
-2. Auto-Detect Stack & Load Skills On Demand: Inspect the workspace directly (handling monorepos per workspace/package) to detect web, mobile, backend, full-stack, and Supabase signals. Read the root `SKILL.md` orchestrator first, then load only the sub-skill `SKILL.md` files needed for the current phase.
-3. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `docs/reports/coverage-ledger.json` so work can resume across sessions). Include a **Detected Stack** section with file-path evidence at the top of `docs/reports/REPORT.md`, and write:
+1. Verify Pin, Local Install & Script Review:
+   - First verify that `<TAG_OR_SHA>` is a concrete release tag or commit SHA. If `<TAG_OR_SHA>` is still a placeholder, STOP and ask me which tag or commit SHA to check out before continuing.
+   - Check your local agent skills path (`.agent/skills`, `.claude/skills`, `.agents/skills`, `.cursor/skills`, or global skills folder); if missing or outdated, clone the repo and check out the pinned tag or SHA.
+   - Skim any `.cjs` script before executing it, and call the scanner with its read-only default (`node security-audit/engine-scanner.cjs <target-dir>`).
+2. Prepare Target `.gitignore`: Add `docs/reports/` to this target project's `.gitignore` and verify it is ignored (`git check-ignore docs/reports/`) before writing any report files.
+3. Auto-Detect Stack & Load Skills On Demand: Inspect the workspace directly (handling monorepos per workspace/package) to detect web, mobile, backend, full-stack, and Supabase signals. Read the root `SKILL.md` orchestrator first, then load only the sub-skill `SKILL.md` files needed for the current phase.
+4. Full Security & Vulnerability Audit (`docs/reports/`): Audit the real source code in chunks by area (tracking progress in `docs/reports/coverage-ledger.json` so work can resume across sessions). Do NOT execute target code unless a no-network, read-only sandbox is available; otherwise record the blocker as `needs_validation`. Include a `## Detected Stack` section with file-path evidence at the top of `docs/reports/REPORT.md`, and write:
    - `docs/reports/REPORT.md`
    - `docs/reports/FINDINGS-DETAIL.md`
    - `docs/reports/NEEDS-VALIDATION.md`
@@ -27,27 +31,28 @@ Install & run https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> (and Clou
    - A finding is **confirmed** ONLY if it has a concrete `file:line`, a reachable code path, and a clear exploit scenario.
    - Anything lacking source/local proof is `needs_validation` and must NEVER be auto-fixed.
    - **Redact all secret values** in every report: show only a short non-sensitive prefix (e.g., first 4–6 chars + `...[REDACTED]`) and the `file:line` location. Never print full keys, tokens, or passwords.
-4. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect frontend/mobile UI against `frontend-design/SKILL.md` (and `mobile-engineering/SKILL.md` when mobile) and write findings using the fixed report template to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
-5. Summary: Display a concise summary of the detected stack, confirmed security findings, `needs_validation` items, and reported UI/UX issues in your final response. Do NOT commit `docs/reports/` publicly.
+5. Report-Only UI/UX Audit (`docs/reports/UI_UX_AUDIT_REPORT.md`): Inspect frontend/mobile UI against `frontend-design/SKILL.md` (and `mobile-engineering/SKILL.md` when mobile) and write findings using the template to `docs/reports/UI_UX_AUDIT_REPORT.md`. Strictly read-only on UI code.
+6. Summary: Display a concise summary of the detected stack, confirmed security findings, `needs_validation` items, and reported UI/UX issues in your final response. Do NOT commit `docs/reports/` publicly.
 ```
 
 ### Run B — Fix Confirmed Security Issues Only (After Reviewing Run A Reports)
 
 ```text
-Using the reports already generated in `docs/reports/` from Run A (with https://github.com/josiahdev1/skills@<COMMIT_SHA_OR_TAG> installed locally—no Docker):
+Using the reports already generated in `docs/reports/` from Run A (with https://github.com/josiahdev1/skills checked out at <TAG_OR_SHA> locally—no Docker):
 
-1. Baseline & Safe Branching:
+1. Preconditions, Branching & Baseline:
+   - If `docs/reports/` is missing, STOP immediately and tell me to run Run A first.
    - Create a dedicated git branch before editing any code (never commit directly to `main`).
-   - Record a baseline of all existing lint, typecheck, test, and build failures BEFORE making any edits.
+   - Run the project's own lint, typecheck, test, and build tooling BEFORE making any edits and record the baseline of existing failures.
 2. Fix Confirmed Findings Only:
    - Read `docs/reports/REPORT.md` and `docs/reports/FINDINGS-DETAIL.md`.
    - Fix ONLY **confirmed** security vulnerabilities (concrete `file:line`, reachable code path, clear exploit scenario). **NEVER** auto-fix `NEEDS_VALIDATION` items.
    - **Database safety:** Never apply migrations or alter RLS/policies against a live database—only write local migration files for human review.
    - **UI safety:** No visual or styling changes; minimal component code changes are allowed only when required for a security fix (e.g., preventing XSS).
    - Commit each fix separately with a clear commit message, and add or update a regression test for each fixed finding (noting the test in the report).
-3. Honest Verification & Summary:
-   - Re-run lint, typecheck, tests, and production build and compare against the recorded baseline.
-   - **NEVER** disable lint rules, loosen `tsconfig`, or skip/delete tests to get green. Report any pre-existing or unfixable failures transparently.
+3. Verify Against Baseline & Summary:
+   - Re-run the project's own lint, typecheck, test, and build tooling only after the baseline was recorded, and compare against the recorded baseline.
+   - **NEVER** weaken lint rules, loosen `tsconfig`/types, or skip/delete tests to get green. Report any pre-existing or unfixable failures transparently.
    - Display a clear summary of (a) every fixed confirmed security issue (with commit SHA, file paths, and regression tests), (b) any unresolved or pre-existing verification failures, and (c) the reported UI/UX issues from `docs/reports/UI_UX_AUDIT_REPORT.md`.
 ```
 
