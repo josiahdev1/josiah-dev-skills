@@ -57,7 +57,6 @@ jobs:
           rsync -av --delete \
             --exclude='.git' \
             --exclude='.github' \
-            --exclude='templates/' \
             --exclude='patches/' \
             --exclude='UPSTREAM_SHA' \
             --exclude='audit-all.cjs' \

@@ -168,17 +168,9 @@ for (const file of allFiles) {
 }
 checks.push(`Secret hygiene check: scanned ${allFiles.length} repository files`);
 
-// 4. Run security-audit unified pipeline (root + template)
+// 4. Run security-audit unified pipeline
 const auditRunners = [
   path.join(REPO_ROOT, "security-audit", "audit-all.cjs"),
-  path.join(
-    REPO_ROOT,
-    "security-audit",
-    "templates",
-    "next-supabase-enterprise-engine",
-    "scripts",
-    "audit-all.cjs"
-  ),
 ];
 
 for (const runner of auditRunners) {

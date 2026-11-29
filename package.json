@@ -14,8 +14,7 @@
   "scripts": {
     "validate": "node scripts/validate-skills.cjs",
     "test": "node scripts/validate-skills.cjs",
-    "audit": "node security-audit/audit-all.cjs",
-    "audit:template": "node security-audit/templates/next-supabase-enterprise-engine/scripts/audit-all.cjs"
+    "audit": "node security-audit/audit-all.cjs"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -1,7 +1,7 @@
 # Next.js + Supabase Enterprise Engine
 ### Production-Grade Architecture, Row-Level Security, Cloudflare Perimeter, & Zero-CLS Design System
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14+-black.svg)](https://nextjs.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%2016-green.svg)](https://supabase.com/)
 [![Cloudflare](https://img.shields.io/badge/Cloudflare-WAF%20%26%20Turnstile-orange.svg)](https://www.cloudflare.com/)
@@ -128,7 +128,7 @@ npm run audit
 ### What `npm run audit` Does Simultaneously:
 1. **Internal Regression Tests**: Executes 65 automated tests verifying validation invariants.
 2. **Service-Role Quarantine Scan**: Scans `app/`, `components/`, and `modules/` to guarantee zero exposure of `SUPABASE_SERVICE_ROLE_KEY`.
-3. **Findings Schema Validation**: Validates security findings against [report-schema.json](scripts/report-schema.json).
+3. **Findings Schema Validation**: Validates security findings against [report-schema.json](../../security-audit/report-schema.json).
 4. **Coverage Ledger Validation**: Validates coverage records against coverage invariants.
 
 ```
@@ -217,4 +217,4 @@ next-supabase-enterprise-engine/
 
 ## 7. License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **MIT License** — see the [LICENSE](../../LICENSE) file for details.

@@ -11,7 +11,7 @@ This repository (`josiah-dev-skills`) incorporates and extends open-source agent
 - **Local Modifications:**
   - Appended a multi-stack website-safety checklist, finding template, false-positive checklist, fix-verification rule, and companion links to `security-audit/SKILL.md`.
   - Added Windows (`win32`) safe file-open fallback (`lstatSync` + `fstatSync` identity/symlink verification) to `validate-findings.cjs` and `validate-coverage-ledger.cjs` while preserving POSIX `O_NOFOLLOW | O_NONBLOCK`.
-  - Added local scripts (`audit-all.cjs`, `engine-scanner.cjs` with `--read-only` support), local `security-audit/README.md`, and `security-audit/templates/next-supabase-enterprise-engine/`.
+  - Added local scripts (`audit-all.cjs`, `engine-scanner.cjs` read-only by default, `engine-scanner.test.cjs`), local `security-audit/README.md`, and moved the Next.js + Supabase boilerplate to `examples/next-supabase-enterprise-engine/`.
   - Added `.github/workflows/sync-cloudflare-security-audit.yml` for PR-gated weekly upstream sync.
 
 ---
