@@ -20,7 +20,8 @@
     "test": "node scripts/validate-skills.cjs",
     "test:ui-ux": "node --test frontend-design/scripts/ui-ux-scan.test.cjs",
     "test:scanner": "node --test security-audit/engine-scanner.test.cjs",
-    "audit": "node security-audit/audit-all.cjs"
+    "audit": "node security-audit/audit-all.cjs",
+    "sync:global": "node scripts/sync-global-skills.cjs"
   },
   "engines": {
     "node": ">=18.0.0"
