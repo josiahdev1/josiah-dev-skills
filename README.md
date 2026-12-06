@@ -70,22 +70,6 @@ Fix the confirmed security issues from my Run A reports in this project, using j
 5. SUMMARY, QUALITY GATES & HANDOFF: Output a **"Verified Before & After Results" Quality Gates** table (Before Hardening vs. After Hardening vs. Status) covering TypeScript (`tsc --noEmit`), Lint, Unit & Regression Test Suites, Live Route & RBAC Integration (passed count + `0 leftover DB rows` when live localhost testing was enabled), Production Build (`npm run build`), and Live Chrome DevTools Checks (`/chrome-devtools`, `/cookie-debugging`, `/a11y-debugging`, `/debug-optimize-lcp`, `/memory-leak-debugging` when enabled). Then show (a) each fixed finding with commit SHA, file paths, and regression test, (b) findings you did not fix and why (including stale ones), (c) failures remaining versus the baseline, (d) migration files I need to review, (e) the UI/UX issues from docs/reports/UI_UX_AUDIT_REPORT.md for me to handle separately, and (f) the optional CodeRabbit handoff commands for me to run myself (do NOT run them unless I explicitly opt in): `coderabbit review --agent --base <branch>` locally after pushing/reviewing, and the PR comment `@coderabbitai verify` (noting that 320/390/768/1440px viewports, keyboard navigation, and Supabase RLS cross-tenant isolation tests are unverified in CodeRabbit Verify).
 ```
 
-### Optional: Multi-Role Live Localhost Swarm (`/teamwork` or `/swarm`)
-
-For multi-role web apps running locally (`http://localhost:3000`) with **Chrome DevTools** and **Playwright** installed, invoke `/teamwork` (or `/swarm`) in Antigravity and paste this prompt (uses dummy test accounts only — never production):
-
-```text
-Run a read-only security + live localhost QA swarm on this project using josiah-dev-skills (tag v3.1.0) against http://localhost:3000. Do NOT modify application source code; write reports only to docs/reports/ (add docs/reports/ to .gitignore and verify with `git check-ignore docs/reports/` first). Never test against production or real user data.
-
-Split the work across 4 parallel workers (follow security-audit-plus/DYNAMIC-BROWSER-AUDIT.md):
-1. static-auditor: Run engine-scanner.cjs, Cloudflare security-audit/SKILL.md, and security-audit-plus/ delta checks (variant sweep, fail-open, history, CI/supply chain).
-2. role-anon: Using Chrome DevTools + Playwright, test unauthenticated access to all protected routes/APIs/Server Actions, security headers, CORS reflection, and SSR/RSC data leaks.
-3. role-user-idor: Using isolated Playwright contexts for dummy User A and User B, verify cross-tenant IDOR & Supabase RLS isolation, Set-Cookie flags (HttpOnly/Secure/SameSite), localStorage/sessionStorage secrets, and post-logout session replay.
-4. role-staff-qa: Using Chrome DevTools + Playwright (DYNAMIC-BROWSER-AUDIT.md + frontend-design/docs/ui-ux-audit/PLAYWRIGHT_QA.md), verify staff/admin RBAC/BFLA boundaries and 320/390/768/1440px responsive UI/UX, touch targets, broken images, keyboard focus, and zero console/network errors.
-
-Coordinator: consolidate all findings into docs/reports/REPORT.md (starting with ## Detected Stack), FINDINGS-DETAIL.md, NEEDS-VALIDATION.md, findings.json, coverage-ledger.json, run-metadata.json, findings-extensions.md, and ticket-ready UI_UX_AUDIT_REPORT.md. Redact every secret (first 4 + last 2 chars, length, file:line) and validate with validate-findings.cjs and validate-coverage-ledger.cjs.
-```
-
 ### If the agent stops
 
 Stopping is expected in these cases. It is the safety check working, not a bug.
