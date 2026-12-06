@@ -2,6 +2,17 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [v3.1.0]
+
+### Added
+- Full **Chrome DevTools MCP 5-skill suite** integration (`chrome-devtools`, `cookie-debugging`, `a11y-debugging`, `debug-optimize-lcp`, `memory-leak-debugging`) in `security-audit-plus/DYNAMIC-BROWSER-AUDIT.md` and `frontend-design/docs/ui-ux-audit/PLAYWRIGHT_QA.md`, with explicit **Headed (visible Chrome) vs. Headless** prompt choice and human-in-the-loop sign-in support.
+- Full **Live Route, CRUD & Multi-Role RBAC Regression Matrix** with mandatory `0 leftover DB rows` teardown verification.
+- Structured **"Verified Before & After Results" Quality Gates Table** in Run B (`TypeScript`, `Lint`, `Unit & Regression Suites`, `Live Route & RBAC Integration + 0 leftover DB rows`, `Production Build`, and `Live Chrome DevTools Cookie/A11y/LCP/Heap Memory Check`).
+- **Multi-Role Swarm Playbook (`/teamwork` / `/swarm`)** in `security-audit-plus/DYNAMIC-BROWSER-AUDIT.md` and copy-pasteable 4-worker Swarm prompt in `README.md`.
+
+### Changed
+- Bumped `package.json`, `README.md`, `index.html`, `RELEASING.md`, and `SKILL.md` to `v3.1.0` with exact byte-identical Run A / Run B parity between `README.md` and `index.html`.
+
 ## [v3.0.2]
 
 ### Added
