@@ -2,11 +2,11 @@
 
 Maintainer release checklist. Do not include this file inside user-facing copy-paste prompts.
 
-> **Important:** Both `README.md` and `index.html` prompts (Run A and Run B) require agents to verify `git describe --tags --exact-match` against the pinned release tag (`v3.0.1`). Agents will intentionally **stop at the pin check** until that tag exists on GitHub.
+> **Important:** Both `README.md` and `index.html` prompts (Run A and Run B) require agents to verify `git describe --tags --exact-match` against the pinned release tag (`v3.0.2`). Agents will intentionally **stop at the pin check** until that tag exists on GitHub.
 
 ---
 
-## Release Publish Checklist (`v3.0.1`)
+## Release Publish Checklist (`v3.0.2`)
 
 1. **Validate locally:**
    ```bash
@@ -19,12 +19,12 @@ Maintainer release checklist. Do not include this file inside user-facing copy-p
    ```
 4. **Create and push the matching release tag** (must match `package.json` `"version"`, `README.md`, and `index.html`):
    ```bash
-   git tag v3.0.1
-   git push origin v3.0.1
+   git tag v3.0.2
+   git push origin v3.0.2
    ```
 5. **Smoke-test from a fresh clone in a different project:**
    - Open a separate application repository (never run Run A or Run B inside `josiah-dev-skills` itself) in a fresh AI agent session.
-   - Paste **Run A** from the GitHub `README.md`, confirm it checks out `v3.0.1` cleanly and writes `docs/reports/`, then review the reports and test **Run B**.
+   - Paste **Run A** from the GitHub `README.md`, confirm it checks out `v3.0.2` cleanly and writes `docs/reports/`, then review the reports and test **Run B**.
 6. **Verify Run B stop-guard:** In a project without `docs/reports/`, paste **Run B** and confirm the agent stops immediately and instructs you to run **Run A** first.
 
 ---

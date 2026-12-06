@@ -2,6 +2,17 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [v3.0.2]
+
+### Added
+- `security-audit-plus/DYNAMIC-BROWSER-AUDIT.md`: opt-in live **localhost** dynamic security verification pairing Chrome DevTools + Playwright (multi-role isolated RBAC/IDOR contexts, live network/RSC payloads, cookies, storage, headers, CORS, session logout replay, and `needs_validation` → `confirmed`/`rejected` promotion).
+- `frontend-design/docs/ui-ux-audit/PLAYWRIGHT_QA.md`: unified mobile/tablet/desktop (`320px`–`1920px`) live Playwright QA playbook merged into `frontend-design/` with ticket-ready `docs/reports/UI_UX_AUDIT_REPORT.md` handoff.
+- `scripts/sync-global-skills.cjs` (`npm run sync:global`): cross-platform (Windows, macOS, Linux) auto-discovering sync for Antigravity/Gemini, Claude Code, Codex, OpenCode, Cursor, and `.agents` (with `--all`, `--target=...`, and `--install-hooks`).
+
+### Changed
+- `index.html`: single-screen `h-dvh` 3D PBR 3-Layer Trust Architecture hero (`01 Codebase → 02 Audit → 03 AI Agent`) with emblem/favicons, SEO/JSON-LD/Open Graph/Twitter metadata, and verbatim Run A / Run B copy modal.
+- `README.md`, `index.html`, `SKILL.md`, `security-audit/SKILL.md`, `security-audit/README.md`, `security-audit-plus/GAP-MATRIX.md`, `package.json`, and `RELEASING.md`: bumped to `v3.0.2` and added Run A Step 4(e) opt-in live localhost dynamic verification.
+
 ## [v3.0.1]
 
 ### Added
