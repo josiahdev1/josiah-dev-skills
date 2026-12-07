@@ -2,6 +2,16 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [v3.1.1]
+
+### Added
+- **1-Command Global Slash Skills (Zero Copy-Paste):**
+  - `josiah-audit/SKILL.md` (`/josiah-audit`): runs the complete **Run A** audit automatically, detects project stacks, loads all matching `josiah-dev-skills` sub-skills, auto-loads installed Chrome DevTools skills (`chrome-devtools`, `cookie-debugging`, `a11y-debugging`, `debug-optimize-lcp`, `memory-leak-debugging`, `troubleshooting`) and `playwright`, and explicitly authorizes the `swarm` tool when parallel localhost testing is approved — no extra manual `/slash` chips needed.
+  - `josiah-fix/SKILL.md` (`/josiah-fix`): runs the complete **Run B** remediation & before/after re-verification automatically with the same zero-extra-slash-command activation and Before/After Severity Scoreboard + Quality Gates output.
+
+### Changed
+- Updated `SKILL.md`, `README.md`, `index.html`, `package.json`, and `RELEASING.md` to `v3.1.1`, adding `/josiah-audit` and `/josiah-fix` documentation while preserving byte-identical Run A / Run B copy-paste prompts between `README.md` and `index.html`.
+
 ## [v3.1.0]
 
 ### Added
