@@ -14,6 +14,9 @@ const { spawnSync } = require("node:child_process");
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const SKILL_DIRS = [
+  "josiah-audit",
+  "josiah-fix",
+  "launchgate",
   "engineering-skills",
   "frontend-design",
   "web-backend-engineering",

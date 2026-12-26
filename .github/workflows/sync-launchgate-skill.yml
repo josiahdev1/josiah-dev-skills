@@ -1,0 +1,101 @@
+name: Sync LaunchGate Skill
+
+on:
+  schedule:
+    # Run every Monday at 00:00 UTC
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  sync-launchgate-skill:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout skills repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '20'
+
+      - name: Clone upstream josiahdev1/launchgate
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/upstream-launchgate
+          git clone --depth 1 --branch main https://github.com/josiahdev1/launchgate.git /tmp/upstream-launchgate
+          UPSTREAM_SHA=$(git -C /tmp/upstream-launchgate rev-parse --short HEAD)
+          UPSTREAM_SHA_FULL=$(git -C /tmp/upstream-launchgate rev-parse HEAD)
+          echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
+          echo "UPSTREAM_SHA_FULL=${UPSTREAM_SHA_FULL}" >> "$GITHUB_ENV"
+
+      - name: Sync launchgate/SKILL.md and update SHA pin
+        run: |
+          set -euo pipefail
+          UPSTREAM_SKILL="/tmp/upstream-launchgate/SKILL.md"
+          if [ ! -f "$UPSTREAM_SKILL" ]; then
+            echo "Upstream SKILL.md not found in josiahdev1/launchgate" >&2
+            exit 1
+          fi
+
+          mkdir -p ./launchgate
+          cp "$UPSTREAM_SKILL" ./launchgate/SKILL.md
+
+          cat > LAUNCHGATE_UPSTREAM_SHA <<EOF
+          sha=${UPSTREAM_SHA_FULL}
+          repo=https://github.com/josiahdev1/launchgate
+          files=launchgate/SKILL.md
+          EOF
+          sed -i 's/^          //' LAUNCHGATE_UPSTREAM_SHA
+
+      - name: Scan synced skill with engine-scanner
+        run: |
+          set -euo pipefail
+          SCAN_OUT="/tmp/launchgate-scan-report.txt"
+          node security-audit/engine-scanner.cjs ./launchgate > "$SCAN_OUT" || true
+
+          {
+            echo "SCAN_SUMMARY<<EOF"
+            head -n 80 "$SCAN_OUT"
+            echo "EOF"
+            echo "DIFF_SUMMARY<<EOF"
+            git diff --stat -- launchgate/SKILL.md LAUNCHGATE_UPSTREAM_SHA || true
+            echo "EOF"
+          } >> "$GITHUB_ENV"
+
+      - name: Run repository validators
+        run: node scripts/validate-skills.cjs
+
+      - name: Create Pull Request if upstream changes were detected (PR-only, no auto-merge)
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/sync-launchgate-skill
+          delete-branch: true
+          commit-message: "chore(launchgate): sync upstream launchgate/SKILL.md (${{ env.UPSTREAM_SHA }})"
+          title: "chore(launchgate): sync upstream launchgate/SKILL.md (${{ env.UPSTREAM_SHA }})"
+          body: |
+            Automated weekly sync of `SKILL.md` from [`josiahdev1/launchgate`](https://github.com/josiahdev1/launchgate) (`main` @ `${{ env.UPSTREAM_SHA }}`).
+
+            ### Diff Summary
+            ```text
+            ${{ env.DIFF_SUMMARY }}
+            ```
+
+            ### Engine Scanner Summary (Read-Only)
+            ```text
+            ${{ env.SCAN_SUMMARY }}
+            ```
+
+            ### Validation
+            - `node scripts/validate-skills.cjs` passed on `ubuntu-latest`.
+            - PR-only workflow: review and merge manually (never auto-merge).
+          labels: |
+            automated-sync
+            launchgate

@@ -41,7 +41,7 @@ const AGENT_TARGETS = [
   { id: "agents", label: "Shared Agents (.agents)", detectDir: path.join(HOME, ".agents"), skillsDir: path.join(HOME, ".agents", "skills") },
 ];
 
-const SKIP_TOP_LEVEL = new Set([".git", "node_modules", "image", ".agents", "docs"]);
+const SKIP_TOP_LEVEL = new Set([".git", "node_modules", "image", ".agents", "docs", "josiah-dev-skills"]);
 const EXTRA_SYNC_DIRS = ["security-audit-plus"];
 
 function mirrorDir(src, dst, skipSet = new Set()) {
@@ -141,10 +141,17 @@ function main() {
     return;
   }
 
+  const repoReal = fs.realpathSync(REPO_ROOT);
   const skillDirs = discoverSkillDirs();
   for (const target of targets) {
     fs.mkdirSync(target.skillsDir, { recursive: true });
-    mirrorDir(REPO_ROOT, path.join(target.skillsDir, "josiah-dev-skills"), new Set([".git", "node_modules", "image", ".agents"]));
+    const targetReal = fs.realpathSync(target.skillsDir);
+    const rel = path.relative(repoReal, targetReal);
+    if (rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel))) {
+      console.log(`[sync-global-skills] ${target.label}: skipped (${target.skillsDir} resolves to this repository itself)`);
+      continue;
+    }
+    mirrorDir(REPO_ROOT, path.join(target.skillsDir, "josiah-dev-skills"), new Set([".git", "node_modules", "image", ".agents", "josiah-dev-skills"]));
     for (const dirName of skillDirs) {
       mirrorDir(path.join(REPO_ROOT, dirName), path.join(target.skillsDir, dirName));
     }

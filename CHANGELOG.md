@@ -2,6 +2,14 @@
 
 All notable changes to `josiah-dev-skills` are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **`launchgate` Pre-Deployment Security & Hygiene Scanner Integration:**
+  - Added `launchgate/SKILL.md` synced from [`josiahdev1/launchgate`](https://github.com/josiahdev1/launchgate) (without vendoring the CLI source repo) and pinned upstream commit in `LAUNCHGATE_UPSTREAM_SHA`.
+  - Added PR-gated weekly GitHub Actions sync workflow `.github/workflows/sync-launchgate-skill.yml`.
+- Wired `launchgate scan <target-dir> --format json` into `SKILL.md` (Step 3 + Skill Routing Matrix), `josiah-audit/SKILL.md` (Run A Step 2.2), `josiah-fix/SKILL.md` (Run B Step 4 verification), `README.md`, `index.html`, and `scripts/cli.cjs`.
+
 ## [v3.1.1]
 
 ### Added
